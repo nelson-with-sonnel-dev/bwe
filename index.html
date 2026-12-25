@@ -78,7 +78,7 @@ img.px,img.pxs{image-rendering:pixelated}
 .hero .hd{transform-origin:62px 82px;animation:nod 2.4s ease-in-out infinite}@keyframes nod{50%{transform:translateY(.8px) rotate(-1.2deg)}}
 .hero .armF{transform-origin:73.5px 99px;animation:sway 2.4s ease-in-out infinite}@keyframes sway{50%{transform:rotate(-3deg)}}
 .hero .armB{transform-origin:51px 99px;animation:sway2 2.4s ease-in-out infinite}@keyframes sway2{50%{transform:rotate(3deg)}}
-.hero .legF{transform-origin:68.4px 112px}.hero .legB{transform-origin:58.6px 110px}
+.hero .legF{transform-origin:58.2px 112px}.hero .legB{transform-origin:68.6px 112px}
 .hero .cape{transform-origin:62px 89px;animation:capesway 2.2s ease-in-out infinite}@keyframes capesway{50%{transform:skewX(-5deg) rotate(2deg)}}
 .hero .hairB{transform-origin:62px 40px;animation:hairsway 2.4s ease-in-out infinite}@keyframes hairsway{50%{transform:rotate(1.2deg)}}
 .hero .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.3s infinite}@keyframes blink{0%,93%,97%,100%{transform:none}95%{transform:scaleY(.1)}}
@@ -941,9 +941,17 @@ const MAPS = [
   {n:'Cape Warth',cp:2730,mod:4.8,theme:'darkcoast',mobs:['Zombie Warrior','Zombie Protector','Skeleton Archer','Fire Sprite'],pets:['Zombie Protector'],boss:{n:'Zombie Overlord',sp:'Zombie Warrior'}},
   {n:'Wyl',cp:3795,mod:5.2,theme:'ruins',mobs:['Warrior of Ruins','Archer of Ruins','Mage of Ruins','Protector of Ruins'],pets:['Warrior of Ruins','Archer of Ruins'],boss:{n:'Guardian of Ruins',sp:'Protector of Ruins'}},
   {n:'Vaith',cp:7277,mod:5.6,theme:'celestial',mobs:['Warrior of Ruins','Mage of Ruins','Protector of Ruins','Holy Unicorn','Prairie Unicorn'],pets:['Holy Unicorn','Prairie Unicorn'],boss:{n:'Unicorn Sovereign',sp:'Holy Unicorn'}},
-  {n:'???',cp:26000,mod:6.0,theme:'abyss',mobs:['Holy Unicorn','Prairie Unicorn','Dark Dragon','Shining Dragon','Prairie Dragon'],pets:['Holy Unicorn','Prairie Unicorn','Dark Dragon','Shining Dragon','Prairie Dragon'],boss:{n:'???',sp:'Dark Dragon',hidden:true}}
+  {n:'???',cp:26000,mod:6.0,theme:'abyss',mobs:['Holy Unicorn','Prairie Unicorn','Dark Dragon','Shining Dragon','Prairie Dragon'],pets:['Holy Unicorn','Prairie Unicorn','Dark Dragon','Shining Dragon','Prairie Dragon'],boss:{n:'Nyxthar, the Hollow Star',sp:'Dark Dragon',hidden:true}}
 ];
 const ELITE_PRE = ['Fierce','Savage','Ancient','Raging','Cursed','Giant','Vicious','Dread'];
+/* elite affixes: each changes how the fight plays */
+const ELITE_AFF = {vamp:{n:'Vampiric',d:'heals 25% of the damage it deals'},frenzy:{n:'Frenzied',d:'25% chance to strike twice'},armor:{n:'Armored',d:'+12% protection'},regen:{n:'Regenerating',d:'heals 2.5% HP every turn'},thorn:{n:'Thorned',d:'reflects 6% of damage you deal'}};
+/* region boss signature moves, cycled every 4 turns: slam (telegraphed 2.6x hit), summon (minion shield),
+   barrier (-60% damage taken for 2 turns), drain (next hit heals it), poison (DoT on you), frenzy (double attacks) */
+const BOSS_MECH = [['frenzy'],['summon'],['poison','summon'],['frenzy','drain'],['slam'],['summon','slam'],['barrier','poison'],['slam','frenzy'],
+  ['summon','slam'],['drain','barrier','summon'],['barrier','frenzy'],['slam','barrier'],['poison','drain','summon'],['barrier','slam','frenzy'],['drain','barrier','slam'],['slam','drain','summon','frenzy','poison']];
+const BOSS_SKILL_N = {slam:'Crushing Blow',summon:'Call Minions',barrier:'Stone Skin',drain:'Life Drain',poison:'Venom',frenzy:'Frenzy'};
+const artSlug=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
 let MON = {hp:42,hpExp:3.0,atk:[2.6,6],atkExp:1.6};
 function mapProt(t){return Math.min(3+t*3.3,55);}
 function makeMonster(mi,kind){
@@ -951,16 +959,31 @@ function makeMonster(mi,kind){
   const boss=kind==='boss',elite=kind==='elite';
   const spn=boss?M.boss.sp:pick(M.mobs);
   const sp=SPECIES[spn],A=ARCH[sp.arch];
-  const km={hp:boss?(t===15?12:8):elite?2.2:1,atk:boss?1.7:elite?1.35:1,rew:boss?18:elite?3:1,cp:boss?5:elite?2:1};
+  const emp=boss&&(G.map.bossWins[mi]||0)>=3;   /* beaten 3+ times: the boss returns Empowered */
+  const km={hp:(boss?(t===15?16:10):elite?2.2:1)*(emp?1.5:1),atk:(boss?1.85:elite?1.35:1)*(emp?1.3:1),rew:(boss?18:elite?3:1)*(emp?1.6:1),cp:(boss?5:elite?2:1)*(emp?1.5:1)};
+  const aff=elite?shuffle(Object.keys(ELITE_AFF)).slice(0,mi>=8?2:1):null;
   const hp=Math.round(MON.hp*Math.pow(r,MON.hpExp)*v*A.hp*km.hp);
-  return {kind,sp:spn,arch:sp.arch,name:boss?M.boss.n:elite?`${pick(ELITE_PRE)} ${spn}`:spn,hidden:boss&&M.boss.hidden,
+  return {kind,sp:spn,arch:sp.arch,name:boss?(emp?'Empowered ':'')+(M.boss.hidden&&!(G.map.bossWins[mi]>0)?'???':M.boss.n):elite?`${aff.map(a=>ELITE_AFF[a].n).join(' ')} ${spn}`:spn,hidden:boss&&M.boss.hidden,
+    aff,emp,art:boss?'boss_'+artSlug(M.boss.n):null,mech:boss?(BOSS_MECH[mi]||[]).slice():null,mi:0,barrier:0,armT:0,frzT:0,drainT:0,tele:0,ph:0,
     hp,hpMax:hp,
     atkMin:MON.atk[0]*Math.pow(r,MON.atkExp)*v*A.atk*km.atk,atkMax:MON.atk[1]*Math.pow(r,MON.atkExp)*v*A.atk*km.atk,
-    def:0.5*r,prot:mapProt(t)*A.prot+(boss?5:0),crit:(4+t*.8)*A.crit,magic:!!A.magic,
+    def:0.5*r,prot:mapProt(t)*A.prot+(boss?5:0)+(aff&&aff.includes('armor')?12:0),crit:(4+t*.8)*A.crit,magic:!!A.magic,
     cp:Math.round(M.cp*v*km.cp),lv:Math.max(1,Math.round(LV[t]+irnd(0,6))),
     xp:Math.max(1,Math.round(6*Math.pow(r,1.1)*v*km.rew*(1+M.mod*.05))),
     gold:Math.max(1,Math.round(2*Math.pow(r,1.1)*v*km.rew)),
     poison:0,poisonStacks:0,burn:0,burnT:0,corr:0,frozen:0,stun:0};
+}
+
+/* special encounters: treasure mimic, golden jelly (escapes), rift tyrant (roaming world boss) */
+function makeEncounter(mi,type){
+  if(type==='mimic'){const m=makeMonster(mi,'elite');m.aff=['vamp'];m.name='Gilded Mimic';m.art='boss_gilded_mimic';m.enc='mimic';
+    m.hp=m.hpMax=Math.round(m.hpMax*1.4);m.gold*=8;m.xp*=3;return m;}
+  if(type==='jelly'){const m=makeMonster(mi,'normal');m.kind='elite';m.sp='Sprout Slime';m.arch='beast';m.magic=false;m.name='Golden Jelly';m.enc='jelly';
+    m.art='body_slime';m.tint='sepia(1) saturate(5) hue-rotate(-8deg) brightness(1.15)';
+    m.hp=m.hpMax=Math.round(m.hpMax*3);m.atkMin*=.35;m.atkMax*=.35;m.gold*=30;m.xp*=4;return m;}
+  const m=makeMonster(mi,'boss');m.name='Rift Tyrant';m.art='boss_rift_tyrant';m.hidden=false;m.enc='rift';m.emp=false;
+  m.hp=m.hpMax=Math.round(m.hpMax*2.2);m.atkMin*=1.25;m.atkMax*=1.25;m.crit+=8;m.mech=['slam','summon','frenzy','barrier'];
+  m.lv+=8;m.cp=Math.round(m.cp*1.8);m.xp*=3;m.gold*=3;return m;
 }
 
 /* pets: power is a share of the hero's own, so pets stay useful at every stage */
@@ -1292,13 +1315,39 @@ function setTitle(id){if(!G.titles.unlocked[id])return;G.titles.active=G.titles.
 const rollPhys=()=>rnd(S.physMin,S.physMax);
 const rollMag=()=>rnd(S.magMin,S.magMax);
 function spawn(){
-  let kind='normal';
-  if(meter()>=BOSS_KILLS&&(G.opts.autoBoss||B.wantBoss))kind='boss';else if(chance(6))kind='elite';
-  B.wantBoss=false;B.m=makeMonster(G.map.cur,kind);B.round=0;B.soulUsed=false;
-  B.p.hp=S.hpMax;const p=activePet();B.pet=p;B.petS=p?petStats(p):null;B.petHp=p?B.petS.hp:0;
-  if(!G.opts.compactLog||kind!=='normal')HOOK.log(`<b>${esc(B.m.name)}</b> appears! <span class="dim">Lv.${B.m.lv} · CP ${fmt(B.m.cp)}</span>`,kind==='boss'?'boss':kind==='elite'?'elite':'sys');
-  if(kind==='boss')HOOK.vfx('bossin');
+  let kind='normal',enc=null;const mi=G.map.cur;
+  if(meter()>=BOSS_KILLS&&(G.opts.autoBoss||B.wantBoss))kind='boss';
+  else{const r=Math.random()*100;
+    if(!B.amb){
+      if(mi>=3&&G.rec.kills-(G.rec.riftAt||0)>=150&&r<.35)enc='rift';
+      else if(mi>=1&&r<1.35)enc='mimic';
+      else if(r<2.35)enc='jelly';
+      else if(mi>=1&&r<3.85){B.amb=3;HOOK.log('⚠️ <b>Ambush!</b> A pack closes in: three fights in a row with no time to recover (+60% rewards).','boss');}}
+    if(!enc&&chance(6))kind='elite';}
+  B.wantBoss=false;B.m=enc?makeEncounter(mi,enc):makeMonster(mi,kind);B.round=0;B.soulUsed=false;B.pPsnT=0;
+  let fresh=true;
+  if(B.amb>0&&!enc&&kind!=='boss'){if(B.ambOn)fresh=false;B.ambOn=true;B.amb--;B.m.amb=1;B.m.xp=Math.round(B.m.xp*1.6);B.m.gold=Math.round(B.m.gold*1.6);B.m.name='Ambushing '+B.m.name;}
+  else{B.amb=0;B.ambOn=false;}
+  if(fresh)B.p.hp=S.hpMax;
+  const p=activePet();B.pet=p;B.petS=p?petStats(p):null;B.petHp=p?B.petS.hp:0;
+  const m=B.m,cls=m.kind==='boss'?'boss':m.kind==='elite'?'elite':'sys';
+  if(enc==='mimic')HOOK.log(`💰 A treasure chest… with teeth! A <b>Gilded Mimic</b> attacks! <span class="dim">Lv.${m.lv} · CP ${fmt(m.cp)}</span>`,'elite');
+  else if(enc==='jelly')HOOK.log(`✨ A <b>Golden Jelly</b> wobbles past. Beat it within 6 turns before it escapes!`,'elite');
+  else if(enc==='rift')HOOK.log(`🌀 Reality tears open. The <b>Rift Tyrant</b> steps through! <span class="dim">Lv.${m.lv} · CP ${fmt(m.cp)}</span>`,'boss');
+  else if(!G.opts.compactLog||kind!=='normal'||m.amb)HOOK.log(`<b>${esc(m.name)}</b> appears! <span class="dim">Lv.${m.lv} · CP ${fmt(m.cp)}</span>${m.aff?` <span class="dim">(${m.aff.map(a=>ELITE_AFF[a].d).join('; ')})</span>`:''}${m.emp?' <span class="dim">(Empowered: stronger, richer loot)</span>':''}`,cls);
+  if(m.kind==='boss')HOOK.vfx('bossin');
   HOOK.dirty('battle');HOOK.dirty('monster');
+}
+/* boss signature move; returns true when it uses up the boss's turn */
+function bossSkill(m,k){
+  const n=`<b>${esc(m.name)}</b>`,sn=`<span class="crit">${BOSS_SKILL_N[k]}</span>`;
+  if(k==='slam'){m.tele=1;HOOK.log(`⚠️ ${n} winds up a ${sn}! Next turn it hits for 260%.`,'boss');HOOK.float('m','!!','hurtcrit');return true;}
+  if(k==='summon'){const v=Math.round(m.hpMax*.12);m.barrier+=v;HOOK.log(`🛡️ ${n} uses ${sn}: minions shield it for <b>${fmt(v)}</b>.`,'boss');HOOK.float('m','SHIELD','def');return true;}
+  if(k==='barrier'){m.armT=2;HOOK.log(`🪨 ${n} uses ${sn}: damage taken −60% for 2 turns.`,'boss');return false;}
+  if(k==='drain'){m.drainT=1;HOOK.log(`🩸 ${n} uses ${sn}: its next hit heals it.`,'boss');return false;}
+  if(k==='poison'){B.pPsn=Math.round(S.hpMax*.03);B.pPsnT=4;HOOK.log(`☠️ ${n} uses ${sn}: you lose ${fmt(B.pPsn)} HP per turn for 4 turns.`,'boss');return false;}
+  if(k==='frenzy'){m.frzT=3;HOOK.log(`⚡ ${n} uses ${sn}: it attacks twice for 3 turns.`,'boss');return false;}
+  return false;
 }
 function hitMonster(dmg,o){
   const m=B.m;
@@ -1306,8 +1355,10 @@ function hitMonster(dmg,o){
   dmg*=(1-ep/100);
   dmg*=1+(S.dmg+(m.kind==='boss'?S.boss:0))/100;
   if(o.by!=='pet')dmg*=S.hitMul;
+  if(m.armT>0)dmg*=.4;
   dmg=Math.max(1,Math.round(dmg));
-  m.hp-=dmg;
+  if(m.barrier>0){const a=Math.min(m.barrier,dmg);m.barrier-=a;if(a>=dmg){HOOK.float('m',fmt(a),'def');return a;}m.hp-=dmg-a;}else m.hp-=dmg;
+  if(m.aff&&m.aff.includes('thorn')&&o.by!=='pet'&&B.p.hp>1)B.p.hp=Math.max(1,B.p.hp-Math.round(dmg*.06));
   if(o.by!=='pet'&&S.leech>0&&B.p.hp>0)B.p.hp=Math.min(S.hpMax,B.p.hp+Math.min(dmg*S.leech/100,S.hpMax*.08));
   if(o.by!=='pet'){G.rec.totalDmg+=dmg;if(dmg>G.rec.maxHit)G.rec.maxHit=dmg;}
   HOOK.float('m',fmt(dmg),o.crit?'crit':o.by==='pet'?'pet':o.magic?'mag':'');
@@ -1366,18 +1417,34 @@ function petAct(){
   const hl=petHas(P,'healing');if(hl&&chance(15)){const h=Math.round(S.hpMax*(hl===2?.12:.08));B.p.hp=Math.min(S.hpMax,B.p.hp+h);HOOK.float('p','+'+fmt(h),'heal');}
 }
 function monsterAct(){
-  const m=B.m,p=B.p;
+  const m=B.m;
   if(m.frozen>0){m.frozen--;if(!G.opts.compactLog)HOOK.log(`${esc(m.name)} is frozen solid.`,'dim');return;}
   if(m.stun>0){m.stun--;if(!G.opts.compactLog)HOOK.log(`${esc(m.name)} is stunned.`,'dim');return;}
+  let mult=1;
+  if(m.mech&&m.mech.length){
+    if(!m.ph&&m.hp<=m.hpMax*.5){m.ph=1;m.atkMin*=1.3;m.atkMax*=1.3;HOOK.log(`🔥 <b>${esc(m.name)}</b> is enraged! Attack +30%.`,'boss');HOOK.vfx('bossin');}
+    if(m.ph===1&&m.hp<=m.hpMax*.2&&m.mech.length>=2){m.ph=2;m.crit+=15;m.barrier+=Math.round(m.hpMax*.08);HOOK.log(`💢 <b>${esc(m.name)}</b> makes a last stand: crit +15% and a fresh shield!`,'boss');}
+    if(m.tele){m.tele=0;mult=2.6;HOOK.log(`💥 <b>${esc(m.name)}</b> lands its ${BOSS_SKILL_N.slam}!`,'boss');}
+    else if(B.round%4===0&&bossSkill(m,m.mech[m.mi++%m.mech.length])){HOOK.dirty('monster');return;}
+  }
+  let d=monsterStrike(mult);
+  if(B.p.hp>0){if(m.frzT>0)d+=monsterStrike(1);else if(m.aff&&m.aff.includes('frenzy')&&chance(25))d+=monsterStrike(.8);}
+  if(m.frzT>0)m.frzT--;if(m.armT>0)m.armT--;
+  let h=0;if(d>0){if(m.drainT>0)h+=d*.6;if(m.aff&&m.aff.includes('vamp'))h+=d*.25;}if(m.drainT>0&&!m.tele)m.drainT=0;
+  if(h>0){h=Math.round(h);m.hp=Math.min(m.hpMax,m.hp+h);HOOK.float('m','+'+fmt(h),'heal');}
+  HOOK.dirty('monster');
+}
+function monsterStrike(mult){
+  const m=B.m,p=B.p;
   const petAlive=B.pet&&B.petHp>0,taunt=petAlive?petHas(B.pet,'taunt'):0,toPet=petAlive&&(taunt||chance(30));
-  let raw=rnd(m.atkMin,m.atkMax);const crit=chance(m.crit);if(crit)raw*=1.5;
+  let raw=rnd(m.atkMin,m.atkMax)*mult;const crit=mult===1&&chance(m.crit);if(crit)raw*=1.5;
   if(toPet)HOOK.vfx('matk',{magic:m.magic,pet:true});
-  if(!toPet&&chance(m.magic?S.eva*.5:S.eva)){HOOK.vfx('matk',{magic:m.magic,dodge:true});HOOK.float('p','MISS','miss');if(!G.opts.compactLog)HOOK.log(`💨 You dodge ${esc(m.name)}'s attack!`,'you');return;}
+  if(!toPet&&chance(m.magic?S.eva*.5:S.eva)){HOOK.vfx('matk',{magic:m.magic,dodge:true});HOOK.float('p','MISS','miss');if(!G.opts.compactLog)HOOK.log(`💨 You dodge ${esc(m.name)}'s attack!`,'you');return 0;}
   if(toPet){
     const ps=B.petS;let d=raw*(1-ps.prot/100);if(taunt)d*=taunt===2?.75:.85;d=Math.max(1,Math.round(d));B.petHp=Math.max(0,B.petHp-d);
     HOOK.float('pet',fmt(d),'hurt');if(!G.opts.compactLog)HOOK.log(`${esc(m.name)} hits ${esc(B.pet.name)} for <b>${fmt(d)}</b>`,'enemy');
     const ct=petHas(B.pet,'counter');if(ct&&B.petHp>0&&chance(30)){const f=hitMonster(rnd(ps.atkMin,ps.atkMax)*(ct===2?1:.5),{by:'pet'});if(!G.opts.compactLog)HOOK.log(`🐾 counters for <b>${fmt(f)}</b>`,'pet');}
-    if(B.petHp<=0&&!G.opts.compactLog)HOOK.log(`${esc(B.pet.name)} is knocked out!`,'enemy');return;
+    if(B.petHp<=0&&!G.opts.compactLog)HOOK.log(`${esc(B.pet.name)} is knocked out!`,'enemy');return 0;
   }
   let def=null;for(const sk of shuffle(activeOf('defense'))){if(chance(trigChance(sk))){const mc=sk.id==='counter'?sk.mp(G.skills[sk.id]):0;if(p.mp>=mc){def=sk;p.mp-=mc;break;}}}
   const r=def?G.skills[def.id]:0;
@@ -1386,7 +1453,7 @@ function monsterAct(){
     let cd=raw*L(50,200,r)/100+rollPhys()*L(100,150,r)/100;const cc=critRoll(L(5,10,r));if(cc)cd*=1+S.critMul/100;
     const f=hitMonster(cd,{protIgn:15,crit:cc});HOOK.vfx('counter');
     if(!G.opts.compactLog)HOOK.log(`↩️ You <b>Counterattack</b>${cc?' <span class="crit">CRITICAL</span>':''} for <b>${fmt(f)}</b>!`,'you');
-    HOOK.float('p','COUNTER','def');return;
+    HOOK.float('p','COUNTER','def');return 0;
   }
   let D=S.def,P=S.prot;if(m.magic)D*=.5;
   if(def&&def.id==='defense'){D*=L(1.2,2,r);P=Math.min(90,P+L(10,35,r));HOOK.vfx('guard');}
@@ -1398,17 +1465,22 @@ function monsterAct(){
   if(p.hp>0&&d>G.rec.maxTaken)G.rec.maxTaken=d;
   HOOK.float('p',d>0?fmt(d):'GUARD',crit?'hurtcrit':def?'def':'hurt');
   if(!G.opts.compactLog){let tail='';if(def&&def.id==='defense')tail=' (🛡️ Defense)';if(absorbed>0)tail=` (🔮 ${fmt(absorbed)} absorbed)`;HOOK.log(`${esc(m.name)}${crit?' <span class="crit">CRITICAL</span>':''} hits you for <b>${fmt(d)}</b>${tail}`,'enemy');}
+  return d;
 }
 function round(){
   const m=B.m,p=B.p;B.round++;
   playerAct();if(m.hp<=0)return;
   if(B.pet&&B.petHp>0){petAct();if(m.hp<=0)return;}
   if(S.regen>0&&B.p.hp>0)B.p.hp=Math.min(S.hpMax,B.p.hp+S.hpMax*S.regen/100);
+  if(B.pPsnT>0){const d=Math.max(1,Math.round(B.pPsn*S.takenMul));B.p.hp-=d;B.pPsnT--;HOOK.float('p',fmt(d),'poison');}
+  if(m.aff&&m.aff.includes('regen')&&m.hp<m.hpMax){const h=Math.round(m.hpMax*.025);m.hp=Math.min(m.hpMax,m.hp+h);HOOK.float('m','+'+fmt(h),'heal');}
+  if(m.enc==='jelly'&&B.round>=6){m.fled=true;HOOK.log('💨 The <b>Golden Jelly</b> slips away with its treasure…','dim');return;}
   if(m.poison>0){const d=Math.round(m.poison*(1+S.dot/100));m.hp-=d;G.rec.totalDmg+=d;HOOK.float('m',fmt(d),'poison');}
   if(m.burnT>0){const d=Math.round(m.burn*(1+S.dot/100));m.hp-=d;G.rec.totalDmg+=d;m.burnT--;HOOK.float('m',fmt(d),'burn');}
   if(m.hp<=0)return;
   monsterAct();
   p.mp=Math.min(S.mpMax,p.mp+1+S.mpMax*.006);
+  if(B.p.hp<=0)return;
   if(B.round>=200){p.hp=0;HOOK.log('The battle dragged on too long — you collapse from exhaustion.','enemy');}
 }
 function rollUseDrops(m,mult){
@@ -1427,13 +1499,14 @@ function win(){
   gainXp(m.xp);petGainXp(Math.round(m.xp*.6));
   if(G.eq.weapon&&G.eq.weapon.soul!=null)G.soulCharge=Math.min(1000,G.soulCharge+(m.kind==='boss'?100:m.kind==='elite'?30:10));
   const mi=G.map.cur;
-  if(m.kind==='boss'){
+  const region=m.kind==='boss'&&!m.enc;
+  if(region){
     G.rec.bosses++;G.map.meter[mi]=0;G.map.bossWins[mi]=(G.map.bossWins[mi]||0)+1;
     HOOK.log(`👑 You defeated the Region Boss <b>${esc(m.name)}</b>!`,'boss');
     const sh=irnd(1,3);addEtc('shard|'+mi,sh);HOOK.log(`Got ${sh}× <span class="useitem">${esc(useName('shard|'+mi))}</span>`,'loot');
     if(mi===G.map.unlocked&&mi<MAPS.length-1){G.map.unlocked=mi+1;HOOK.log(`🗺️ New location unlocked: <b>${MAPS[mi+1].n}</b>`,'title');HOOK.toast(`New location unlocked: ${MAPS[mi+1].n}`);}
     if(G.opts.autoAdvance&&G.map.unlocked>mi&&B.clean>=25){G.map.cur=mi+1;B.clean=0;HOOK.log(`Auto-advance: moving on to <b>${MAPS[mi+1].n}</b>.`,'sys');shopRefresh();HOOK.dirty('tab');HOOK.dirty('scene');}
-  }else G.map.meter[mi]=Math.min(BOSS_KILLS,meter()+1);
+  }else if(m.enc!=='rift')G.map.meter[mi]=Math.min(BOSS_KILLS,meter()+1);
   if(!G.opts.compactLog)HOOK.log(`Victory over ${esc(m.name)}: +${fmt(m.xp)} EXP, +${fmt(gold)}g`,'won');
   const lf=1+S.luk/250+MAPS[mi].mod*.05,dm=(1+S.luk/300)*(1+S.drop/100);
   const ec=(m.kind==='boss'?100:m.kind==='elite'?30:6)*dm,nd=m.kind==='boss'?2:1;
@@ -1442,6 +1515,13 @@ function win(){
   if(chance(sc*dm)){const it=dropSetItem(setForTier(mi),mi);if(addToBag(it,'drop'))lootLog(it);}
   if(m.kind==='boss'&&chance(8*dm)){const it=dropSetItem('moon',mi);if(addToBag(it,'drop'))lootLog(it);}
   rollUseDrops(m,(m.kind==='boss'?15:m.kind==='elite'?4:1)*dm);
+  if(m.emp){const it=dropItem(mi,true,lf+1);if(addToBag(it,'drop'))lootLog(it);rollUseDrops(m,10*dm);}
+  if(m.enc==='mimic'){HOOK.log('💰 The Mimic coughs up its hoard!','loot');for(let i=0;i<2;i++){const it=dropItem(mi,false,lf+1);if(addToBag(it,'drop'))lootLog(it);}rollUseDrops(m,6*dm);}
+  if(m.enc==='jelly'){const d=irnd(5,10)*(mi+1);G.dust+=d;addUse('cubeM');if(chance(30))addUse('cubeE');HOOK.log(`✨ The Golden Jelly bursts into ${fmt(gold)}g, ${d} star dust and cubes!`,'loot');}
+  if(m.enc==='rift'){G.rec.riftAt=G.rec.kills;G.rec.rifts=(G.rec.rifts||0)+1;HOOK.log('🌀 You sealed the rift and defeated the <b>Rift Tyrant</b>!','boss');HOOK.toast('Rift Tyrant defeated!');
+    for(let i=0;i<3;i++){const it=dropItem(mi,true,lf+2);if(addToBag(it,'drop'))lootLog(it);}
+    const sh=irnd(4,6);addEtc('shard|'+mi,sh);HOOK.log(`Got ${sh}× <span class="useitem">${esc(useName('shard|'+mi))}</span>`,'loot');
+    G.dust+=25*(mi+1);cosRollDrop('boss');cosRollDrop('boss');rollUseDrops(m,25*dm);}
   const M=MAPS[mi],canPet=m.kind==='boss'||M.pets.includes(m.sp);
   if(canPet){let pc=(m.kind==='boss'?12:m.kind==='elite'?2:0.5)*(1+S.luk/200);
     if(chance(pc)){if(G.pets.length>=G.petMax)HOOK.log(`You could have captured ${esc(m.sp)}, but your pet bag is full.`,'dim');
@@ -1453,12 +1533,15 @@ function lootLog(it){const r=it.pot?it.pot.rank:0;HOOK.log(`Loot: <span style="c
 function lose(){
   const m=B.m;G.rec.deaths++;B.deathStreak++;B.clean=0;
   HOOK.log(`☠️ You were defeated by ${esc(m.name)}. No rewards.`,'enemy');HOOK.vfx('die');
+  if(m.enc==='rift'){G.rec.riftAt=G.rec.kills;HOOK.log('🌀 The Rift Tyrant withdraws into the rift. It will return.','boss');}
+  B.amb=0;B.ambOn=false;B.pPsnT=0;
   B.m=null;B.p.mp=S.mpMax*.5;
   if(G.opts.autoRetreat&&B.deathStreak>=3&&G.map.cur>0){HOOK.log(`You retreat to safer ground after ${B.deathStreak} defeats.`,'sys');G.map.cur--;B.deathStreak=0;HOOK.dirty('tab');HOOK.dirty('scene');}
 }
 function step(){
   if(!B.m){spawn();return ROUND_MS;}
   round();
+  if(B.m.fled){B.m=null;HOOK.dirty('battle');return BETWEEN_MS;}
   if(B.m.hp<=0){win();B.m=null;HOOK.dirty('battle');return BETWEEN_MS;}
   if(B.p.hp<=0){B.p.hp=0;lose();HOOK.dirty('battle');return DEATH_MS;}
   HOOK.dirty('battle');return ROUND_MS;
@@ -1703,9 +1786,9 @@ const IMGU={};
 /* Rosebud-generated art (Nelson's account), fetched once from public storage and cached in IndexedDB for offline play.
    Embedded IMG entries (built from raw_assets/) take priority over these. */
 const REMOTE_BASE='https://storage.googleapis.com/rosebud_assets_storage/';
-const REMOTE={"bg_town":["cea986f3-33e8-4633-b733-05ab56b8831d"],"body_slime":["b20e7805-7821-445e-b22b-228973018be9"],"body_mushroom":["3efdb1c2-564c-4eaa-b325-73f2f365b94e"],"body_rat":["5e181eb6-efbb-4d6b-95c5-8bda5eaaac31"],"body_fox":["0fda924a-3620-4802-be1a-e43f4df0fc61"],"bg_hill":["8c51c7b1-ceb8-497b-9a0c-c924911b5a04"],"body_spider":["f8b2c3d4-4cdb-435b-a65f-5f1b50b663bb"],"bg_coast":["42078fd1-8946-4501-bdc9-b7757caad411"],"body_wolf":["3bd0f43d-1ab8-4498-a448-a60d31072b38"],"bg_forest":["c1ef1ae6-c625-4aa3-a6ff-2cc53ffe048c"],"body_bear":["cc3acb2a-26e8-4534-81b9-86563df0e4da"],"bg_glade":["d3792e97-d3bf-4000-8752-aa4a3b13a8f7"],"body_goblin":["03c4e832-44f7-44a6-b4ec-8cd2c99bff27",1],"bg_snow":["4f73d116-ca0b-4248-92b4-95fb6bd3e133"],"bg_ghost":["f3c04e87-d795-469f-8a35-7228a69a6861"],"body_skeleton":["2db8c8b3-273c-44ac-be08-9c6c854216a4"],"bg_mist":["43aec9e2-db2f-4812-ad60-ae83be908a8b"],"bg_canyon":["dc11c477-4764-4ed7-b1be-072796b5c343"],"body_sprite":["3bb5120f-aa5c-425c-8e74-7eb70c578a79"],"bg_crystal":["14f873c0-41e1-49d1-9bcf-ecd7924d177d"]};
+const REMOTE={"bg_town":["cea986f3-33e8-4633-b733-05ab56b8831d"],"body_slime":["b20e7805-7821-445e-b22b-228973018be9"],"body_mushroom":["3efdb1c2-564c-4eaa-b325-73f2f365b94e"],"body_rat":["5e181eb6-efbb-4d6b-95c5-8bda5eaaac31"],"body_fox":["0fda924a-3620-4802-be1a-e43f4df0fc61"],"bg_hill":["8c51c7b1-ceb8-497b-9a0c-c924911b5a04"],"body_spider":["f8b2c3d4-4cdb-435b-a65f-5f1b50b663bb"],"bg_coast":["42078fd1-8946-4501-bdc9-b7757caad411"],"body_wolf":["3bd0f43d-1ab8-4498-a448-a60d31072b38"],"bg_forest":["c1ef1ae6-c625-4aa3-a6ff-2cc53ffe048c"],"body_bear":["cc3acb2a-26e8-4534-81b9-86563df0e4da"],"bg_glade":["d3792e97-d3bf-4000-8752-aa4a3b13a8f7"],"body_goblin":["03c4e832-44f7-44a6-b4ec-8cd2c99bff27",1],"bg_snow":["4f73d116-ca0b-4248-92b4-95fb6bd3e133"],"bg_ghost":["f3c04e87-d795-469f-8a35-7228a69a6861"],"body_skeleton":["2db8c8b3-273c-44ac-be08-9c6c854216a4"],"bg_mist":["43aec9e2-db2f-4812-ad60-ae83be908a8b"],"bg_canyon":["dc11c477-4764-4ed7-b1be-072796b5c343"],"body_sprite":["3bb5120f-aa5c-425c-8e74-7eb70c578a79"],"bg_crystal":["14f873c0-41e1-49d1-9bcf-ecd7924d177d"],"bg_cave":["5ea57f20-e7e2-420f-99cf-04fce1e7a209"],"bg_ruins":["b0be7605-0ccf-4d01-bd2b-67a5646169df"],"bg_abyss":["945ad87f-1650-4d9b-a204-7abc44bf0c10"],"bg_darkcoast":["32111eb3-ce7e-4e20-8937-edcf194bd65c"],"bg_celestial":["7c8d793a-a84e-4387-a82c-b65b40b9120f"],"body_zombie":["a59644cb-e20d-43e9-82d1-367964e011bd"],"body_ruin":["6e122435-1104-437c-9d7c-95a334f2f568"],"body_unicorn":["9c23bb26-a825-4918-9191-0ce3821c6a9e"],"body_dragon":["69884276-1d40-46eb-99fe-a539a24e88df"],"boss_gilded_mimic":["5bdf21bf-3ff5-4237-94ad-2367c0a35d31"],"boss_rift_tyrant":["14fc7daa-0920-4b95-98fa-459f71413749"],"boss_hidden":["408ee5b4-5f89-40aa-82f2-139200533162"],"boss_rat_king":["c64e5c40-983f-463a-aa71-bf90642cd967"],"boss_giant_spider_queen":["0528f5d7-72a4-4e9d-a691-295b35aa383b"],"boss_goblin_warlord":["517e2b15-e747-4c19-87da-05e600a3c57a"],"boss_bone_lich":["e5ad8323-55cb-40af-b484-5855fcae2055"],"boss_ossuary_golem":["42ccb56a-c80f-418d-bb92-b31acafd7dd1"],"boss_zombie_overlord":["42386631-c6f6-483c-9e92-f9c3e1cfdaef"],"boss_guardian_of_ruins":["687af35c-9696-4885-87a9-accfc3653398"],"boss_unicorn_sovereign":["eb81aca5-89c1-4b57-b910-3c8cd666006e"]};
 /* where the walkable ground line sits in each painted background (fraction of image height) */
-const BG_GROUND={town:.79,hill:.79,coast:.80,forest:.79,glade:.745,snow:.81,ghost:.785,mist:.805,canyon:.78,crystal:.80};
+const BG_GROUND={cave:.79,ruins:.78,abyss:.80,darkcoast:.80,celestial:.815,canyon2:.78,town:.79,hill:.79,coast:.80,forest:.79,glade:.745,snow:.81,ghost:.785,mist:.805,canyon:.78,crystal:.80};
 const TINT_OVR={'Stone Sprite':'saturate(.25) brightness(.8)','Lightning Sprite':'hue-rotate(-115deg) saturate(3) brightness(1.05)','Fire Sprite':'hue-rotate(-150deg) saturate(3.4) brightness(.95)'};
 const FLIP={};let onAsset=null;
 (function(){const src=(typeof IMG!=='undefined')?IMG:{};for(const k in src){try{const d=src[k],i=d.indexOf(',');const mime=d.slice(5,d.indexOf(';'));const bin=atob(d.slice(i+1));const u=new Uint8Array(bin.length);for(let j=0;j<bin.length;j++)u[j]=bin.charCodeAt(j);IMGU[k]=URL.createObjectURL(new Blob([u],{type:mime}));}catch(e){}}})();
@@ -1912,21 +1995,21 @@ const IL='rgba(62,28,16,.62)';
 const SI=`stroke="${IL}" stroke-width="1.1" stroke-linejoin="round"`;
 const HEAD_PATH='M64 22.5 C86.5 22.5 98 35 98 54 C97.8 64 95 72 89 79 C84 84.6 76 88.6 70 88.8 C63.5 88.9 57 86.6 51 83.4 C38.5 77 29.5 67 29.5 54 C29.5 35 41.5 22.5 64 22.5 Z';
 const JAW_LINE='M42.5 79 C45.5 80.8 48.2 82.2 51 83.4 C57 86.6 63.5 88.9 70 88.8 C76 88.6 84 84.6 89 79 C90.4 77.4 91.6 75.8 92.6 74';
-const E1=[62.2,68],E2=[87.6,67.6];          /* back eye, far eye (toward facing side) */
-const MOUTH_X=76.6,MOUTH_Y=83.6;
+const E1=[62,70],E2=[87.4,69.6];          /* back eye, far eye (toward facing side) */
+const MOUTH_X=76.6,MOUTH_Y=85.2;
 /* warm skin shadow, cool cloth shadow (hue-shifted rather than black) */
 function hexMix(a,b,t){const A=parseInt(a.slice(1),16),Bc=parseInt(b.slice(1),16);const c=(s)=>Math.round(((A>>s)&255)*(1-t)+((Bc>>s)&255)*t);return '#'+((1<<24)|(c(16)<<16)|(c(8)<<8)|c(0)).toString(16).slice(1);}
-const skinDeep=s=>hexMix(s,'#94343a',.36),skinShadow=s=>hexMix(s,'#c0503a',.28),skinLight=s=>hexMix(s,'#fffaf0',.45);
-const clothShadow=c=>hexMix(shade(c,-.2),'#3a3a8a',.22),clothLight=c=>hexMix(c,'#ffffff',.35);
+const skinDeep=s=>hexMix(s,'#8c2e38',.46),skinShadow=s=>hexMix(s,'#b8423a',.36),skinLight=s=>hexMix(s,'#fffaf0',.45);
+const clothShadow=c=>hexMix(shade(c,-.28),'#3a3a8a',.24),clothLight=c=>hexMix(c,'#ffffff',.35);
 /* tapered hair lock from two root points to a tip */
 function lock([ax,ay,bx,by,tx,ty,curl]){const c1x=(ax+tx)/2+curl,c1y=(ay+ty)/2,c2x=(bx+tx)/2+curl*.55,c2y=(by+ty)/2;
   return `M${ax} ${ay} Q${c1x} ${c1y} ${tx} ${ty} Q${c2x} ${c2y} ${bx} ${by} Z`;}
 /* broken, diamond-cut highlight clusters following the hair clumps */
-function jagShine(cx,cy,rx,ry,col,segs=[[228,250],[268,292]]){let h='';const L=[.34,.5,.26,.42,.3],W=[1,.75,1.15,.85,.95];
+function jagShine(cx,cy,rx,ry,col,segs=[[228,250],[268,292]]){let h='';const L=[.44,.62,.32,.54,.38],W=[1,.75,1.15,.85,.95];
   const ox=cx,oy=cy-ry*1.35;   /* streaks fan out from the crown like strands */
   segs.forEach(([a0,a1],si)=>{let k=si*2;for(let g=a0;g<=a1+.01;g+=(a1-a0)/2,k++){const a=g*Math.PI/180,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a),ln=Math.min(rx,ry)*L[k%5],wd=Math.max(1.3,rx*.09)*W[k%5];
     let dx=x-ox,dy=y-oy;const m=Math.hypot(dx,dy)||1;dx/=m;dy/=m;const px=-dy,py=dx,f=n=>n.toFixed(1);
-    h+=`<path d="M${f(x+px*wd)} ${f(y+py*wd)} Q${f(x+dx*ln*.5+px*wd*.7)} ${f(y+dy*ln*.5+py*wd*.7)} ${f(x+dx*ln)} ${f(y+dy*ln)} Q${f(x+dx*ln*.45-px*wd*.8)} ${f(y+dy*ln*.45-py*wd*.8)} ${f(x-px*wd)} ${f(y-py*wd)} Q${f(x-dx*1.2)} ${f(y-dy*1.2)} ${f(x+px*wd)} ${f(y+py*wd)} Z" fill="${col}" opacity=".9"/>`;}});
+    h+=`<path d="M${f(x+px*wd)} ${f(y+py*wd)} Q${f(x+dx*ln*.5+px*wd*.7)} ${f(y+dy*ln*.5+py*wd*.7)} ${f(x+dx*ln)} ${f(y+dy*ln)} Q${f(x+dx*ln*.45-px*wd*.8)} ${f(y+dy*ln*.45-py*wd*.8)} ${f(x-px*wd)} ${f(y-py*wd)} Q${f(x-dx*1.2)} ${f(y-dy*1.2)} ${f(x+px*wd)} ${f(y+py*wd)} Z" fill="${col}"/>`;}});
   return h;}
 const FRINGE={
   0:[[37,56,47,43,43,66,-2],[46,42,58,39,55,59,3],[56,39,68,38,68.5,61,3],[66,38,80,40,79,57,4],[78,41,93,47,93,59,3]],
@@ -1941,11 +2024,11 @@ const FRINGE={
   9:[[43,45,58,40,54,51,1],[56,40,72,39,70,50,2],[70,39,88,43,86,51,2]]
 };
 function hairParts(i,c){
-  const d=shade(c,-.3),dd=shade(c,-.52),hl=hexMix(c,'#fff0cc',.46),S=SI;
+  const d=hexMix(shade(c,-.36),'#3a2a7a',.08),dd=hexMix(shade(c,-.56),'#3a2a7a',.12),hl=hexMix(c,'#fff2d0',.62),S=SI;
   const P=(p,f=c,x='')=>`<path d="${p}" fill="${f}" ${S} ${x}/>`;
-  const cap=P('M26.5 64 C21 26 40 9.5 64 9.5 C90.5 9.5 107.5 26 102 60 C97 52.5 86 47.5 64 48.5 C45 48.5 36 54 31.5 66 Z')+`<path d="M66 9.6 C90 10.4 105 25 102.4 50 C97 36 85 25.6 67 21.6 Z" fill="${hexMix(c,'#fff4dc',.2)}"/>`;
+  const cap=P('M26.5 64 C21 26 40 9.5 64 9.5 C90.5 9.5 107.5 26 102 60 C97 52.5 86 47.5 64 48.5 C45 48.5 36 54 31.5 66 Z')+`<path d="M66 9.6 C90 10.4 105 25 102.4 50 L99.2 44.6 L97.8 38.4 L94.2 37 L92 31.4 L87.2 29.8 L84.8 25.4 L79.4 24.6 L75.2 21.2 L70 21.6 Z" fill="${hexMix(c,'#fff4dc',.22)}"/>`;
   const strand=(x0,y0,x1,y1,b)=>`<path d="M${x0} ${y0} Q${(x0+x1)/2+b} ${(y0+y1)/2} ${x1} ${y1} Q${(x0+x1)/2+b+1.6} ${(y0+y1)/2} ${x0+2} ${y0} Z" fill="${d}" opacity=".75"/>`;
-  const capShade=`<path d="M28.5 60 C27 40 34.5 25 46 19 C40 30 36.5 43 36.6 61 Z" fill="${d}"/>`+strand(50,16,41,42,-3)+strand(62,13,58,38,-1)+strand(77,15,84,40,3);
+  const capShade=`<path d="M28.5 60 C27 40 34.5 25 46 19 C40 30 36.5 43 36.6 61 Z" fill="${d}"/>`+[[44,22,36,48,-3],[55,15,49,41,-2],[66,13,65,39,0],[78,15,85,41,3],[89,21,96,45,2]].map(a=>strand(...a).replace(`fill="${d}" opacity=".75"`,`fill="${dd}" opacity=".6"`)).join('');
   const sideBack=P('M33 50 C29.5 63 33 76 42 83 C40 73 39.5 62 43.5 50 Z');                 /* frames the cheek, curling inward */
   const sideFront=P('M96 51 C101.5 60 101.5 72 97 81.5 C97.6 71 96.6 62 93.6 54.5 Z');
   const long=[3,4,5,6].includes(i);
@@ -1967,9 +2050,9 @@ function hairParts(i,c){
   const locks=(FRINGE[i]||FRINGE[0]).map(([ax,ay,bx,by,tx,ty,cu])=>[ax-3,ay,bx+3,by,tx,ty-.5,cu]);
   const fr=locks.map(lock).join(' ');
   /* locks: fill + thin tinted seams; root shadow where they meet the cap */
-  let f=(![0,7,9].includes(i)?P('M38.5 21 Q27 9 22 14.5 Q31 16 34.5 27.5 Z')+P('M27.2 43 Q16 43.6 14.6 50.5 Q21 48.6 27.4 52 Z')+P('M67 10.6 Q73 0.8 81.6 2.6 Q74.4 5 72.6 12 Z'):'')+cap+capShade;
+  const TF={A:'M38.5 21 Q27 9 22 14.5 Q31 16 34.5 27.5 Z',B:'M27.2 43 Q16 43.6 14.6 50.5 Q21 48.6 27.4 52 Z',C:'M67 10.6 Q73 0.8 81.6 2.6 Q74.4 5 72.6 12 Z',D:'M58 11 Q54 -1 46 1 Q53 3.6 54.4 11.6 Z',E:'M28 60 Q15 64 13 72 Q20 67 29 66 Z'};
+  let f=(({1:'C',2:'AB',3:'D',5:'E',6:'A'})[i]||'').split('').filter(Boolean).map(k=>P(TF[k])).join('')+cap+capShade;
   f+=locks.map(L=>`<path d="${lock(L)}" fill="${c}" stroke="${dd}" stroke-width=".9" stroke-opacity=".55" stroke-linejoin="round"/>`).join('');
-  f+=`<path d="M36 50 C46 41 56 39 64 39 C78 39 88 43 96 51 C88 46 78 43 64 43 C54 43 45 45 36 54 Z" fill="${d}" opacity=".8"/>`;
   if(i!==3&&i!==5&&i!==9)f+=sideBack;
   if(long||i===2)f+=sideFront;
   f+=extra;
@@ -1983,8 +2066,8 @@ function faceParts(i,ic,hc,fem,skin,id='f'){
   const lidC='#24120c',st=`stroke="${lidC}" stroke-linecap="round" fill="none"`;
   let n=0;
   /* tall rounded-rect eye: big iris, bright bottom crescent, one solid upper-lid bar with an outer wedge */
-  const eye=([x,y],w,h,o={})=>{const out=o.out||1,lid=o.lid||0,cid=`${id}e${n++}`;
-    const irw=w*(o.ir||.92)*.94,irh=h*(o.irh||.88)*.98,cx=x+.35,cy=y+h*.1,top=y-h+lid;
+  const eye=([x,y],w0,h0,o={})=>{const w=w0*1.14,h=h0*.9,out=o.out||1,lid=(o.lid||0)*.9,cid=`${id}e${n++}`;
+    const irw=w*(o.ir||.92)*.97,irh=h*(o.irh||.88)*.98,cx=x,cy=y+h*.1,top=y-h+lid;
     let s=`<clipPath id="${cid}"><rect x="${x-w}" y="${top}" width="${2*w}" height="${2*h-lid}" rx="${w*.9}" ry="${Math.min(w*1.1,h)}"/></clipPath>`;
     s+=`<rect x="${x-w}" y="${top}" width="${2*w}" height="${2*h-lid}" rx="${w*.9}" ry="${Math.min(w*1.1,h)}" fill="#fff"/>`;
     s+=`<clipPath id="${cid}i"><rect x="${cx-irw}" y="${cy-irh}" width="${2*irw}" height="${2*irh}" rx="${irw*.82}" ry="${irw*.95}"/></clipPath>`;
@@ -1997,11 +2080,11 @@ function faceParts(i,ic,hc,fem,skin,id='f'){
        `<circle cx="${cx+irw*.42}" cy="${cy+irh*.16}" r="${Math.max(.85,irw*.17)}" fill="#fff"/></g>`;
     /* solid lid bar: thick in the middle, wedge flick at the outer corner, thin at the inner corner */
     const ix=x-out*(w+.3),ox=x+out*(w+1.2),tx=x+out*(w+3.4);
-    s+=`<path d="M${ix} ${top+h*.34} C${x-out*w*.75} ${top-2.4} ${x+out*w*.6} ${top-2.8} ${ox} ${top+h*.12} L${tx} ${top-.4} L${ox+out*.2} ${top+h*.34+1.2} C${x+out*w*.6} ${top+1.6} ${x-out*w*.75} ${top+1.3} ${ix} ${top+h*.34+.9} Z" fill="${lidC}"/>`;
+    s+=`<path d="M${ix} ${top+h*.34} C${x-out*w*.75} ${top-1.3} ${x+out*w*.6} ${top-1.5} ${ox} ${top+h*.1} L${tx} ${top-.4} L${ox+out*.2} ${top+h*.34+1.2} C${x+out*w*.6} ${top+1.6} ${x-out*w*.75} ${top+1.3} ${ix} ${top+h*.34+.9} Z" fill="${lidC}"/>`;
     return s;};
   const A=(w,h,o)=>eye(E1,w,h,Object.assign({out:-1},o)),Bf=(w,h,o)=>eye(E2,w*.84,h,Object.assign({out:1},o));
   /* brows above each eye: arch, inner drop (positive = angry), lift */
-  const BR=(arch=1.6,drop=0,lift=0,wd=1.9,h=10.8)=>[[E1,-1,7],[E2,1,5.9]].map(([[x,y],out,w])=>{const by=y-h-4.6-lift,xi=x-out*w*.95,xo=x+out*w*.95;
+  const BR=(arch=1.6,drop=0,lift=0,wd=1.9,h=9.7)=>[[E1,-1,8],[E2,1,6.7]].map(([[x,y],out,w])=>{const by=y-h-4.2-lift,xi=x-out*w*.95,xo=x+out*w*.95;
       return `<path d="M${xi} ${by+drop} Q${x} ${by-arch} ${xo} ${by+.6-drop*.3}" stroke="${brow}" stroke-width="${wd}" stroke-linecap="round" fill="none"/>`;}).join('');
   const mx=MOUTH_X,my=MOUTH_Y;
   const closed=([x,y],w)=>`<path d="M${x-w} ${y+2} Q${x} ${y-7} ${x+w} ${y+2}" ${st} stroke-width="3.4"/>`;
@@ -2155,14 +2238,14 @@ function heroSVG(race,eq,look,opt={}){
   const hand=gl?gl.b:skin,S=SI;
   const w=eq.weapon,wt=w?w.type:'none',sec=eq.secondary;
   /* rest poses [front arm, weapon in hand, back arm]: grips low and forward, big heads angled away from the face */
-  const POSE={none:[7,0,0],sword:[-6,58,8],axe:[-6,58,8],mace:[-6,60,8],dagger:[-22,72,8],greatsword:[-24,84,-30],greataxe:[-24,86,-30],bow:[-85,98,-72],crossbow:[-85,85,-60],staff:[-30,55,8],wand:[-30,66,8]};
+  const POSE={none:[3,0,0],sword:[-6,58,8],axe:[-6,58,8],mace:[-6,60,8],dagger:[-22,72,8],greatsword:[-24,84,-30],greataxe:[-24,86,-30],bow:[-85,98,-72],crossbow:[-85,85,-60],staff:[-30,55,8],wand:[-30,66,8]};
   const [aF,aW,aB]=POSE[wt]||POSE.none;
   const wcls={sword:'w1',axe:'w1',mace:'w1',dagger:'wd',greatsword:'w2',greataxe:'w2',bow:'wb',crossbow:'wb',staff:'wm',wand:'wm'}[wt]||'w0';
   /* weapon arm: hand at hip height; in front when armed, tucked behind the torso edge when unarmed */
   function frontArm(armed){if(armed!==!!w)return '';let fa='';
     if(w){const wv=wskin?Object.assign({},w,{pal:wskin.pal,set:null}):w;fa+=`<g class="wpn"><g transform="translate(77.5 117) rotate(${aW})"${wskin?` class="wglow${wskin.rainbow?' rainbow':''}" style="filter:drop-shadow(0 0 3px ${wskin.glow}) drop-shadow(0 0 7px ${wskin.glow})"`:''}>${weaponSVG(wv)}</g></g>`;}
-    const sl=armed?O.sleeve:shade(O.sleeve,-.14),hx=armed?77.5:75.2;
-    fa+=limbI(armed?'M73.5 99 Q79.6 108 77.5 116.2':'M73.5 99 Q78 108 75.2 116.2',sl,9)+(armed?`<path d="M69.2 100.6 Q74.6 108.4 73 115.6" fill="none" stroke="${DK}" stroke-width="1.4" stroke-linecap="round"/>`:'');
+    const sl=armed?O.sleeve:shade(O.sleeve,-.14),hx=armed?77.5:77.2;
+    fa+=limbI(armed?'M73.5 99 Q79.6 108 77.5 116.2':'M73.5 99 Q78.6 108 77.2 116.2',sl,9)+(armed?`<path d="M69.2 100.6 Q74.6 108.4 73 115.6" fill="none" stroke="${DK}" stroke-width="1.4" stroke-linecap="round"/>`:'');
     if(dressed)fa+=`<ellipse cx="74.2" cy="100.6" rx="6.8" ry="5.6" fill="${sl}" ${S}/>`+(armed?`<path d="M68 99.4 Q67.2 103.4 70 106" fill="none" stroke="${DK}" stroke-width="1.6" stroke-linecap="round"/><path d="M69.6 98.2 Q74.2 95.8 78.8 98.2" stroke="${clothLight(O.sleeve)}" stroke-width="1.4" fill="none"/>`:'');
     if(eq.shoulder){const b=palOf(eq.shoulder);fa+=`<ellipse cx="74.2" cy="99" rx="8.4" ry="6" fill="${b.b}" ${S}/><path d="M66 100 Q74.2 106.4 82.6 100 Q74.2 103.6 66 100 Z" fill="${clothShadow(b.b)}"/><ellipse cx="72.2" cy="97.2" rx="3.4" ry="1.7" fill="${b.a}"/><circle cx="71.2" cy="96.8" r="1.1" fill="#fff"/>`;}
     fa+=`<ellipse cx="${hx}" cy="117" rx="${armed?6:5.4}" ry="${armed?5.6:5}" fill="${armed?hand:(gl?shade(hand,-.14):sSh)}" ${S}/><path d="M71.7 117.4 Q73.1 122.4 79.1 122.4 Q75.1 120.8 74.3 115.8 Z" fill="${gl?shade(hand,-.3):sDp}"/><path d="M78.9 119.6 Q81.5 119 82.5 116.6" fill="none" stroke="${gl?shade(hand,-.34):shade(sSh,-.12)}" stroke-width="1"/>`+(gl?`<path d="M72.1 113.2 Q77.5 110.2 82.9 113.2" fill="none" stroke="${gl.d}" stroke-width="2.6"/>`:'');
@@ -2194,24 +2277,28 @@ function heroSVG(race,eq,look,opt={}){
     let h=`<rect x="${lx}" y="111" width="${lw}" height="22" rx="4.5" fill="${O.pants}" ${S}/>`+
       `<rect x="${lx}" y="111" width="${front?4.2:lw}" height="22" rx="${front?2:4.5}" fill="${pSh}" opacity="${O.pants===skin?(front?.42:.3):(front?.7:.5)}"/>`;
     const fx=front?x+1.5:x;
-    if(!sh)return h+`<path d="M${fx-6} 130 Q${fx-7.4} 143.2 ${fx} 143.4 L${fx+5.4} 143.4 Q${fx+10} 143.2 ${fx+9.2} 138.4 Q${fx+8.4} 134.6 ${fx+5.8} 133 L${fx+5.8} 129 Z" fill="${skin}" ${S}/><path d="M${fx-6} 130 L${fx-2.4} 130 Q${fx-3.6} 138 ${fx-1} 143.2 Q${fx-7.2} 143 ${fx-6.6} 136 Z" fill="${sSh}"/><path d="M${fx+2.6} 135.8 Q${fx+5.6} 135.8 ${fx+7.6} 137.6" stroke="${sLt}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+    if(!sh)return h+`<path d="M${fx-6} 130 Q${fx-7.4} 143.2 ${fx} 143.4 L${fx+4.6} 143.4 Q${fx+8.6} 143.2 ${fx+8} 138.8 Q${fx+7.4} 135 ${fx+5.8} 133.4 L${fx+5.8} 129 Z" fill="${skin}" ${S}/><path d="M${fx-6} 130 L${fx-2.4} 130 Q${fx-3.6} 138 ${fx-1} 143.2 Q${fx-7.2} 143 ${fx-6.6} 136 Z" fill="${sSh}"/><path d="M${fx+2.4} 136 Q${fx+5} 136 ${fx+6.6} 137.6" stroke="${sLt}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
     const sc=sh.c,so=sh.e,tall=sh.t>=7;
     if(tall)h+=`<rect x="${x-6.4}" y="120.5" width="12.8" height="12" rx="2.8" fill="${sc}" ${S}/><rect x="${x-6.4}" y="120.5" width="3.8" height="12" rx="1.8" fill="${clothShadow(sc)}"/><path d="M${x-6.4} 122.2 L${x+6.4} 122.2" stroke="${clothLight(sc)}" stroke-width="1.5"/>`;
     h+=`<path d="M${fx-7.2} 129.5 Q${fx-8.8} 142.4 ${fx+1} 142.6 L${fx+7.6} 142.6 Q${fx+12.6} 142.4 ${fx+12} 137.2 Q${fx+11.2} 132.4 ${fx+6.4} 131.4 L${fx+6.4} 127.6 L${fx-7.2} 127.6 Z" fill="${sc}" ${S}/>`+
        `<path d="M${fx-7.2} 128.2 L${fx-3} 128.2 Q${fx-4} 135 ${fx-2} 140 L${fx-8.4} 140 Q${fx-8.8} 133 ${fx-7.2} 128.2 Z" fill="${clothShadow(sc)}"/>`+
        `<path d="M${fx-7.6} 139.4 L${fx+12.4} 139.4 Q${fx+12.2} 142.6 ${fx+10.4} 144 L${fx-7} 144 Z" fill="${so}" ${S}/>`+
-       `<path d="M${fx+2.4} 131.6 Q${fx+7} 132 ${fx+9.6} 135.2" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/>`;
+       `<circle cx="${fx+9.4}" cy="137.4" r="1" fill="#fff"/><path d="M${fx+2.4} 131.6 Q${fx+7} 132 ${fx+9.6} 135.2" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/>`;
     return h;};
-  s+=`<g class="legB"><g transform="translate(0 -1.6)">${leg(58.6,false)}</g></g><g class="legF">${leg(68.4,true)}</g>`;
+  s+=`<g class="legB"><g style="filter:brightness(.8) saturate(1.05)">${leg(68.6,false)}</g></g><g class="legF">${leg(58.2,true)}</g>`;
   /* torso: compressed, crisp back-side shadow band + facing-side highlight */
   const tz=O.torso.indexOf('/>')+2,tdm=/d="([^"]+)"/.exec(O.torso.slice(0,tz));
-  const torsoT=tdm?O.torso.slice(0,tz)+`<clipPath id="${id}tc"><path d="${tdm[1]}"/></clipPath><g clip-path="url(#${id}tc)"><g transform="translate(2.6 0)">${O.torso.slice(tz)}</g></g>`:O.torso;
-  if(!w)s+=frontArm(false);
-  s+=`<g class="torso"><g transform="${TORSO_T}">${O.skirt||''}${torsoT}<path d="M49.4 87.6 L56.4 86.5 L54.8 113.8 L46.8 112.9 Z" fill="rgba(34,20,96,.42)"/><path d="M48.4 87.8 L51.8 87.2 L50.2 113.4 L46.9 112.9 Z" fill="rgba(24,12,70,.38)"/><path d="M67.4 88.2 L71.6 88 L73.4 99 L69.6 99.4 Z" fill="#fff" opacity=".3"/>`;
+  const tBands=`<path d="M49.4 87.6 L56.4 86.5 L54.8 113.8 L46.8 112.9 Z" fill="rgba(34,20,96,.46)"/><path d="M48.4 87.8 L51.8 87.2 L50.2 113.4 L46.9 112.9 Z" fill="rgba(24,12,70,.42)"/><path d="M67.4 88.2 L71.6 88 L73.4 99 L69.6 99.4 Z" fill="#fff" opacity=".3"/>`;
+  const torsoT=tdm?O.torso.slice(0,tz)+`<clipPath id="${id}tc"><path d="${tdm[1]}"/></clipPath><g clip-path="url(#${id}tc)"><g transform="translate(2.6 0)">${O.torso.slice(tz)}</g>${tBands}</g>`:O.torso+tBands;
+  const shirt=(/fill="(#[0-9a-fA-F]{6})"/.exec(O.torso)||[0,'#8a7a9a'])[1],chinSh=hexMix(shade(shirt,-.34),'#7a1e34',.2);
+  if(!w)s+=`<g transform="translate(0 2.5)">${frontArm(false)}</g>`;
+  s+=`<g class="torso"><g transform="${TORSO_T}">${O.skirt||''}${torsoT}`;
   if(eq.belt){const b=palOf(eq.belt);s+=`<path d="M47.6 107.4 Q61 111.6 74.4 107.4 L74.9 112.4 Q61 116.6 47.1 112.4 Z" fill="${b.b}" ${S}/><path d="M47.6 107.4 Q61 111.6 74.4 107.4" stroke="${clothLight(b.b)}" stroke-width="1" fill="none"/><rect x="64.2" y="107.6" width="7" height="6.4" rx="1.4" fill="${b.d}" ${S}/><rect x="65.6" y="108.6" width="2" height="2.2" fill="#fff" opacity=".8"/>`;}
   if(eq.pendant){const b=palOf(eq.pendant);s+=`<path d="M58 87 Q64 96 70 87" fill="none" stroke="${b.d}" stroke-width="1.2"/><path d="M64 93 l2.6 3.4 -2.6 3.4 -2.6 -3.4 Z" fill="${b.g}" ${S}/><circle cx="63.3" cy="95" r=".9" fill="#fff"/>`;}
-  s+=`</g><path d="M52 95 Q69 101 86 94.6 L86 96 Q69 103.6 52 97.4 Z" fill="rgba(46,16,44,.62)"/></g>`;
-  s+=armBsvg;   /* near-side arm hangs across the torso edge */   /* chin's cast shadow on the chest */
+  s+=`</g>`+(tdm?`<clipPath id="${id}tcs"><path d="${tdm[1]}" transform="${TORSO_T}"/></clipPath><path clip-path="url(#${id}tcs)" d="M44 ${79+HY} C48 ${81.6+HY} 51 ${83+HY} 53 ${83.6+HY} C58 ${86.4+HY} 64 ${88.8+HY} 70 ${88.8+HY} C76 ${88.6+HY} 83 ${85+HY} 89 ${79+HY} L89 ${82.4+HY} C83 ${88.4+HY} 76 ${91.8+HY} 70 ${91.8+HY} C64 ${91.8+HY} 58 ${89.6+HY} 53 ${86.8+HY} C51 ${86.2+HY} 48 ${84.8+HY} 44 ${82.4+HY} Z" fill="${chinSh}"/>`:'')+`</g>`;
+  s+=`<g transform="translate(0 2.5)">${armBsvg}</g>`;   /* near-side arm hangs across the torso edge, below the jaw */
+  if(eq.shoulder){const b=palOf(eq.shoulder);s+=`<ellipse cx="51" cy="101.5" rx="7" ry="5" fill="${shade(b.b,-.12)}" ${S}/>`;}
+  s+=`<g transform="translate(0 2.5)">${frontArm(true)}</g>`;   /* weapon arm also sits under the head */   /* chin's cast shadow on the chest */
   /* head (dropped onto the shoulders) */
   s+=`<g transform="translate(0 ${HY})"><g class="hd">`;
   if(R.ears)s+=`<path d="M34 62 L10 44 L30 74 Z" fill="${skin}" ${S}/><path d="M34 62 L22 54 L30 70 Z" fill="${sSh}"/><path d="M31 62 L19 52 L29 68" fill="none" stroke="${shade(sSh,-.15)}" stroke-width="1.3"/>`;
@@ -2219,24 +2306,22 @@ function heroSVG(race,eq,look,opt={}){
   s+=`<g clip-path="url(#${id}hc)">`+
        `<path d="M26 48 C27 67 37 80 54.5 87.6 L61 88.4 C46.5 81.4 39.6 70.4 39.2 57.6 C39 51.4 40.2 46.4 42.4 42 Z" fill="${sSh}"/><path d="M26 50 C27 64 33 74 43 81 C38 74 35.4 66 35.2 57 C35.2 52 36 48 37.4 45 Z" fill="${sDp}"/>`+        /* hard shadow band on the back side of the face */
        `<path d="${H.fr}" transform="translate(1.6 3.4)" fill="${sDp}"/><path d="M34 46 C48 37 78 36 100 48 L100 53 C78 44 50 45 34 55 Z" fill="${sSh}"/>`+   /* bangs cast shadow */
-       `<path d="M88.4 71.2 C91.6 71 93.8 73.2 93.4 76.2 C90.8 75.6 88.8 74 88.4 71.2 Z" fill="${sLt}"/><ellipse cx="56.6" cy="81" rx="4.6" ry="2.2" fill="#ff7a7a" opacity=".34"/><ellipse cx="88.8" cy="79.4" rx="2.6" ry="1.8" fill="#ff7a7a" opacity=".34"/></g>`;
+       `<path d="M88.4 71.2 C91.6 71 93.8 73.2 93.4 76.2 C90.8 75.6 88.8 74 88.4 71.2 Z" fill="${sLt}"/><ellipse cx="56" cy="83" rx="4.8" ry="2.2" fill="#ff7a7a" opacity=".34"/><ellipse cx="86.4" cy="81.8" rx="2.6" ry="1.8" fill="#ff7a7a" opacity=".34"/></g>`;
   s+=`<path d="${JAW_LINE}" fill="none" stroke="#2c170e" stroke-width="2.1" stroke-linecap="round"/>`;   /* heavy line where the chin overlaps the chest */
   if(!R.ears)s+=`<path d="M32.5 57.5 C25.5 56.5 24.5 70.5 32.5 72 Z" fill="${skin}" ${S}/><path d="M31.6 60 C28 60.6 27.6 68 31.6 69.6 Z" fill="${sSh}"/>`;
   const [e1x,e1y]=E1,[e2x,e2y]=E2;
   s+=`<g class="eyes">${F.eyes}</g><g class="eyes-hurt"><path d="M${e1x-6} ${e1y-5.5} L${e1x+5} ${e1y} L${e1x-6} ${e1y+5.5} M${e2x+5.4} ${e2y-5.5} L${e2x-5} ${e2y} L${e2x+5.4} ${e2y+5.5}" fill="none" stroke="#2a1610" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>`;
-  s+=F.brows+`<path d="M80 78.6 l1.5 1.5" stroke="${shade(sSh,-.1)}" stroke-width="1.5" stroke-linecap="round"/>`+`<g class="mouth">${F.mouth}</g>`;
+  s+=F.brows+`<path d="M80.4 80.8 l1.5 1.5" stroke="${shade(sSh,-.1)}" stroke-width="1.5" stroke-linecap="round"/>`+`<g class="mouth">${F.mouth}</g>`;
   if(R.beard)s+=`<path d="M41 72 C41 94 61 99 72 99 C86 99 98 89 98 72 C92 84 83 88.6 72 88.6 C60 88.6 47 82 41 72 Z" fill="${hc}" ${S}/><path d="M41 74 C44 88 54 96 64 98 C54 92 46 84 43 74 Z" fill="${shade(hc,-.3)}"/><path d="M${MOUTH_X-3.6} ${MOUTH_Y-.6} Q${MOUTH_X} ${MOUTH_Y+1.2} ${MOUTH_X+3.6} ${MOUTH_Y-.6}" fill="none" stroke="#2a1610" stroke-width="1.4" stroke-linecap="round"/>`;
   /* heavy dark edge only where the bang tips sit on the forehead */
   s+=`<g clip-path="url(#${id}bc)"><path d="${H.fr}" fill="none" stroke="#24120c" stroke-width="2.6" stroke-linejoin="round"/></g>`;
   s+=`<g class="hairF"${hatMask?` mask="url(#${id}hm)"`:''}>${H.f}</g>`;
-  const EYEX=`translate(${e1x} ${e1y}) scale(1.36 1.14) translate(-57 -59.5)`;
-  if(eq.eye&&eq.eye.cos)s+=`<g transform="${EYEX}">${cosEyeFace(eq.eye)}</g>`;else if(eq.eye){const b=palOf(eq.eye);s+=`<g fill="${b.a}" fill-opacity=".25" stroke="${b.d}" stroke-width="2"><rect x="${e1x-9.2}" y="${e1y-10.4}" width="18.4" height="21" rx="7"/><rect x="${e2x-7.8}" y="${e2y-10.2}" width="15.6" height="20.6" rx="6.4"/><path d="M${e1x+9.2} ${e1y-2} L${e2x-7.8} ${e2y-2} M${e1x-9.2} ${e1y-3} L31 ${e1y-6}" fill="none"/></g><path d="M${e1x-5} ${e1y-7} l3 0" stroke="#fff" stroke-width="1.8" opacity=".8" stroke-linecap="round"/>`;}
+  const EYEX=`translate(${e1x} ${e1y}) scale(1.42 1.04) translate(-57 -59.5)`;
+  if(eq.eye&&eq.eye.cos)s+=`<g transform="${EYEX}">${cosEyeFace(eq.eye)}</g>`;else if(eq.eye){const b=palOf(eq.eye);s+=`<g fill="${b.a}" fill-opacity=".25" stroke="${b.d}" stroke-width="2"><rect x="${e1x-10.4}" y="${e1y-9.6}" width="20.8" height="19.2" rx="7"/><rect x="${e2x-8.6}" y="${e2y-9.4}" width="17.2" height="18.8" rx="6.4"/><path d="M${e1x+10.4} ${e1y-2} L${e2x-8.6} ${e2y-2} M${e1x-10.4} ${e1y-3} L31 ${e1y-6}" fill="none"/></g><path d="M${e1x-5} ${e1y-7} l3 0" stroke="#fff" stroke-width="1.8" opacity=".8" stroke-linecap="round"/>`;}
   if(eq.face&&eq.face.cos)s+=`<g transform="${EYEX}">${cosEyeFace(eq.face)}</g>`;else if(eq.face){const b=palOf(eq.face);s+=`<path d="M93 80 l3 -2.6 3 2.6 -3 2.6 Z M52 81 l3 -2.6 3 2.6 -3 2.6 Z" fill="${b.g}" ${S}/>`;}
   if(eq.earring){const b=palOf(eq.earring);s+=`<path d="M28.5 71.5 L28.5 75.5" stroke="${b.d}" stroke-width="1.4"/><path d="M28.5 74.5 l2.4 3 -2.4 3 -2.4 -3 Z" fill="${b.g}" ${S}/>`;}
   if(eq.hat){const hc2=eq.hat.cos;s+=`<g class="hatg"${hc2&&hc2.glow?` style="filter:drop-shadow(0 0 5px ${hc2.glow})"`:''}><g transform="translate(64 0) scale(1.2 1.04) translate(-62 -1)">${hatV2(eq.hat)}</g></g>`;}
   s+=`</g></g>`;
-  if(eq.shoulder){const b=palOf(eq.shoulder);s+=`<ellipse cx="51" cy="99" rx="7" ry="5" fill="${shade(b.b,-.12)}" ${S}/>`;}
-  s+=frontArm(true);
   if(shieldSVG)s+=`<g class="shieldF"><g transform="translate(91 114) scale(1.15)">${shieldSVG}</g></g>`;
   s+=`</g></g></svg>`;
   return s;
@@ -2305,6 +2390,7 @@ function monSVG(m){
   const id=uid();
   if(m.hidden){return `<svg class="mon" viewBox="0 0 120 120"><defs><radialGradient id="${id}"><stop offset="0" stop-color="#ff3a5a" stop-opacity=".7"/><stop offset="1" stop-color="#ff3a5a" stop-opacity="0"/></radialGradient></defs>${C(60,64,56,`url(#${id})`)}${E(60,114,30,5,'#000','opacity=".3"')}<g class="floaty">${Pp('M30 112 Q36 50 60 30 Q84 50 90 112 Z','#140810',SO)}${Pp('M40 50 Q60 14 80 50 Q70 40 60 42 Q50 40 40 50 Z','#2a1020',SO)}${E(52,56,4,2.4,'#ff2a4a')}${E(68,56,4,2.4,'#ff2a4a')}${[-1,1].map(s=>Pp(`M${60+s*34} 60 L${60+s*50} 30 L${60+s*40} 66 Z`,'#d8d0e0',SO1)).join('')}</g></svg>`;}
   if(m.hidden&&hasImg('boss_hidden'))return `<svg class="mon" viewBox="0 0 120 120" overflow="visible">${E(60,114,30,5,'#000','opacity=".3"')}<g class="floaty">${imgTag('boss_hidden',-10,-14,140,132)}</g></svg>`;
+  if(m.art&&hasImg(m.art)&&!m.hidden){const big=m.kind==='boss'?1.12:1;return `<svg class="mon" viewBox="0 0 120 120" overflow="visible">${E(60,114,32,5,'#000','opacity=".25"')}<g class="bob"><g transform="translate(60 116) scale(${big}) translate(-60 -116)">${FLIP[m.art]?`<g transform="translate(120 0) scale(-1 1)">${imgTag(m.art,-4,-8,128,124,m.tint||'')}</g>`:imgTag(m.art,-4,-8,128,124,m.tint||'')}</g></g></svg>`;}
   const pi=monImgSVG(m.sp,m.name,m.kind);if(pi)return `<svg class="mon" viewBox="0 0 120 120" overflow="visible">${pi}</svg>`;
   let inner=E(60,114,28,4.5,'#000','opacity=".22"')+`<g class="bob">${monBody(m.sp)}`;
   if(m.kind==='boss')inner+=Pp('M44 22 L48 6 L54 16 L60 2 L66 16 L72 6 L76 22 Z','#ffd04a',SO1)+C(60,14,2.5,'#ff3a6a');
@@ -2336,6 +2422,7 @@ const TH={
 function wave(y,amp,n,r,yMax=320){let d=`M0 ${yMax} L0 ${y}`;const step=800/n;for(let i=0;i<n;i++){const x=(i+1)*step,cy=y+(r()-.5)*amp*2;d+=` Q${x-step/2} ${cy-amp} ${x} ${y+(r()-.5)*amp}`;}return d+` L800 ${yMax} Z`;}
 function peaks(y,amp,n,r){let d=`M0 320 L0 ${y}`;const step=800/n;const pts=[];for(let i=0;i<n;i++){const x=i*step+step/2,h=y-amp*(.5+r()*.6);pts.push([x,h]);d+=` L${x-step/2+step*.1} ${y-5} L${x} ${h}`;}return {d:d+' L800 '+y+' L800 320 Z',pts};}
 function scene(theme){
+  if(theme==='canyon2'&&!hasImg('bg_canyon2'))theme='canyon';
   if(hasImg('bg_'+theme)){const g=BG_GROUND[theme]||.79,y=(283.5-g*800).toFixed(1);return `<svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="320" fill="#222"/>${imgTag('bg_'+theme,0,y,800,800,'','xMidYMin meet')}</svg>`;}
   const T=TH[theme]||TH.town,r=rng(theme.length*7919+theme.charCodeAt(0)*31),id=uid();
   let s=`<svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T.sky[0]}"/><stop offset="1" stop-color="${T.sky[1]}"/></linearGradient><radialGradient id="${id}l"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`;
@@ -2485,11 +2572,11 @@ function updateStage(){
   $('heroTag').innerHTML=`${esc(G.char.name)}`;
   const mb=$('monBox');
   if(m){
-    const key=m.sp+m.kind+(m.hidden?'h':'');if(UI.monKey!==key||mb.classList.contains('gone')){UI.monKey=key;$('monArt').innerHTML=ART.monSVG(m);mb.classList.remove('gone','die');mb.classList.add('enter');setTimeout(()=>mb.classList.remove('enter'),400);}
+    const key=m.sp+m.kind+(m.hidden?'h':'')+(m.art||'')+(m.tint?'t':'');if(UI.monKey!==key||mb.classList.contains('gone')){UI.monKey=key;$('monArt').innerHTML=ART.monSVG(m);mb.classList.remove('gone','die');mb.classList.add('enter');setTimeout(()=>mb.classList.remove('enter'),400);}
     mb.classList.toggle('boss',m.kind==='boss');mb.classList.toggle('elite',m.kind==='elite');
     $('monTag').innerHTML=`<span class="lv">Lv.${m.lv}</span> ${esc(m.name)}`;
     $('mhp').style.width=pct(Math.max(0,m.hp),m.hpMax)+'%';
-    const st=[];if(m.poisonStacks)st.push(`☠️${m.poisonStacks}`);if(m.burnT>0)st.push(`🔥${m.burnT}`);if(m.frozen)st.push('❄️');if(m.stun)st.push('💫');if(m.corr>0)st.push(`🧪−${f0(m.corr)}%`);
+    const st=[];if(m.poisonStacks)st.push(`☠️${m.poisonStacks}`);if(m.burnT>0)st.push(`🔥${m.burnT}`);if(m.frozen)st.push('❄️');if(m.stun)st.push('💫');if(m.corr>0)st.push(`🧪−${f0(m.corr)}%`);if(m.barrier>0)st.push(`🛡️${fmt(m.barrier)}`);if(m.armT>0)st.push('🪨');if(m.frzT>0)st.push('⚡');if(m.tele)st.push('⚠️');if(m.drainT>0)st.push('🩸');if(B.pPsnT>0)st.push(`(you ☠️${B.pPsnT})`);
     $('monSt').textContent=st.join(' ');
     const bb=$('bossbar');
     if(m.kind==='boss'){bb.classList.remove('hide');bb.innerHTML=`<div class="bn">👑 ${esc(m.name)} <span>Lv.${m.lv}</span></div>${bar('bosshp',Math.max(0,m.hp),m.hpMax,`${fmt(Math.max(0,m.hp))} / ${fmt(m.hpMax)}  (${f1(pct(Math.max(0,m.hp),m.hpMax))}%)`)}`;}
