@@ -440,7 +440,7 @@ html{-webkit-text-size-adjust:100%}button,.tn,.cell,[data-a]{touch-action:manipu
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="stickerOL" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="d"/><feFlood flood-color="#3a2418"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
 <div id="app">
-  <header id="top"><div class="logo" title="build Dec 25, 12:00 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 25, 12:00 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
+  <header id="top"><div class="logo" title="build Dec 25, 12:06 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 25, 12:06 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
   <main id="main">
     <aside id="left" class="win"><div class="wt">CHARACTER</div><div id="charBody"></div></aside>
     <section id="center"><div id="stage"></div><div id="chat"><div class="ct">BATTLE LOG</div><div id="log"></div></div></section>
@@ -2392,7 +2392,7 @@ function heroSVG(race,eq,look,opt={}){
   /* crisp outer line, about the weight of the inner lines */
   s+=`<defs><filter id="${id}ol" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius=".6" result="d"/><feFlood flood-color="${DK}"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`+
      `<clipPath id="${id}hc"><path d="${HEAD_PATH}"/></clipPath><clipPath id="${id}bc"><path d="M18 100 L18 66 L31.5 66 C36 54 45 48.5 64 48.5 C86 47.5 97 52.5 101 60 L112 60 L112 100 Z"/></clipPath>`+
-     (hatMask?`<mask id="${id}hm" maskUnits="userSpaceOnUse" x="-60" y="-60" width="240" height="270"><rect x="-60" y="-60" width="240" height="270" fill="#000"/><path d="M-60 210 L-60 40 L31 40 L31 55 Q46 46 64 43 Q84 42 102 47 L180 47 L180 210 Z" fill="#fff"/></mask>`:'')+`</defs>`;
+     (hatMask?`<mask id="${id}hm" maskUnits="userSpaceOnUse" x="-60" y="-60" width="240" height="270"><rect x="-60" y="-60" width="240" height="270" fill="#000"/><path d="M-60 210 L-60 57.5 L27.5 57.5 L28 55 Q46 46 64 43 Q84 42 102 47 L102.5 56.5 L180 56.5 L180 210 Z" fill="#fff"/></mask>`:'')+`</defs>`;
   if(auraC)s+=auraSVG(auraC);
   const SH=P.sh||[0,1,1];s+=`<ellipse cx="${65+SH[0]}" cy="145" rx="${30*SH[1]}" ry="${4.8*Math.min(1,SH[1]*1.1)}" fill="#000" opacity="${.22*SH[2]}"/>`;
   const WT=P.w?`translate(${n0(P.w.dx)} ${n0(P.w.dy)}) rotate(${n0(P.w.r)} ${P.w.cx||62} ${P.w.cy||143})`:'';
@@ -3335,7 +3335,7 @@ window.addEventListener('beforeunload',saveGame);window.addEventListener('pagehi
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 /* ---------- updates: ask the server which build is current (bypassing every cache) ---------- */
-const BWE_BUILD='20261225-120051',BWE_BUILD_LABEL='build Dec 25, 12:00 PT';
+const BWE_BUILD='20261225-120601',BWE_BUILD_LABEL='build Dec 25, 12:06 PT';
 const ONLINE_COPY=/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'||location.hostname==='localhost';
 let UPD_SHOWN=false;
 async function checkUpdate(manual){
