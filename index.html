@@ -2452,7 +2452,7 @@ function heroSVG(race,eq,look,opt={}){
   const [e1x,e1y]=E1,[e2x,e2y]=E2;
   s+=`<g clip-path="url(#${id}hc)"><g class="eyes">${F.eyes}</g></g><path d="M98 50 C97.6 64 94.6 72 88.2 78.8" fill="none" stroke="#2c170e" stroke-width="1.3" stroke-linecap="round"/><g class="eyes-hurt"><path d="M${e1x-6} ${e1y-5.5} L${e1x+5} ${e1y} L${e1x-6} ${e1y+5.5} M${e2x+5.4} ${e2y-5.5} L${e2x-5} ${e2y} L${e2x+5.4} ${e2y+5.5}" fill="none" stroke="#2a1610" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>`;
   s+=F.brows+`<path d="M78.8 79.2 l1.4 1.4" stroke="${shade(sSh,-.1)}" stroke-width="1.5" stroke-linecap="round"/>`+`<g class="mouth">${F.mouth}</g>`;
-  if(R.beard)s+=`<path d="M41 72 C41 94 61 99 72 99 C86 99 98 89 98 72 C92 84 83 88.6 72 88.6 C60 88.6 47 82 41 72 Z" fill="${hc}" ${S}/><path d="M41 74 C44 88 54 96 64 98 C54 92 46 84 43 74 Z" fill="${shade(hc,-.3)}"/><path d="M${MOUTH_X-3.6} ${MOUTH_Y-.6} Q${MOUTH_X} ${MOUTH_Y+1.2} ${MOUTH_X+3.6} ${MOUTH_Y-.6}" fill="none" stroke="#2a1610" stroke-width="1.4" stroke-linecap="round"/>`;
+  if(false&&R.beard)s+=`<path d="M41 72 C41 94 61 99 72 99 C86 99 98 89 98 72 C92 84 83 88.6 72 88.6 C60 88.6 47 82 41 72 Z" fill="${hc}" ${S}/><path d="M41 74 C44 88 54 96 64 98 C54 92 46 84 43 74 Z" fill="${shade(hc,-.3)}"/><path d="M${MOUTH_X-3.6} ${MOUTH_Y-.6} Q${MOUTH_X} ${MOUTH_Y+1.2} ${MOUTH_X+3.6} ${MOUTH_Y-.6}" fill="none" stroke="#2a1610" stroke-width="1.4" stroke-linecap="round"/>`;
   /* heavy dark edge only where the bang tips sit on the forehead */
   s+=`<g clip-path="url(#${id}bc)"><path d="${H.fr}" fill="none" stroke="#24120c" stroke-width="2.6" stroke-linejoin="round"/></g>`;
   s+=`<g class="hairF"${hatMask?` mask="url(#${id}hm)"`:''}>${H.f}</g>`;
