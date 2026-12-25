@@ -1295,7 +1295,13 @@ function petGainXp(x){const p=activePet();if(!p||p.lvl>=100)return;p.xp+=x;while
 /* ---- map ---- */
 function travel(i){i=+i;if(i<0||i>G.map.unlocked||i===G.map.cur)return false;G.map.cur=i;B.m=null;B.timer=300;B.deathStreak=0;HOOK.log(`You travel to <b>${MAPS[i].n}</b>.`,'sys');HOOK.dirty('tab');HOOK.dirty('battle');HOOK.dirty('scene');return true;}
 function meter(){return G.map.meter[G.map.cur]||0;}
-function challengeBoss(){if(meter()>=BOSS_KILLS){B.wantBoss=true;HOOK.dirty('battle');}}
+function challengeBoss(){if(meter()>=BOSS_KILLS){B.wantBoss=true;B.bossCd=0;HOOK.dirty('battle');}}
+/* leave a boss fight without dying: back to grinding in the same region */
+const BOSS_RETRY=20;
+function retreatBoss(){const m=B.m;if(!m||m.kind!=='boss')return false;
+  if(!m.enc)B.bossCd=BOSS_RETRY;else if(m.enc==='rift')G.rec.riftAt=G.rec.kills;
+  HOOK.log(`🏳️ You retreat from <b>${esc(m.name)}</b> and head back into <b>${esc(MAPS[G.map.cur].n)}</b> to train.${m.enc?'':` Auto-boss waits ${BOSS_RETRY} wins.`}`,'sys');
+  B.m=null;B.pPsnT=0;B.amb=0;B.ambOn=false;HOOK.dirty('battle');HOOK.dirty('monster');return true;}
 
 /* ---- level & age ---- */
 function xpNeed(l){return Math.floor(10*Math.pow(l,2)+10);}
@@ -1316,7 +1322,7 @@ const rollPhys=()=>rnd(S.physMin,S.physMax);
 const rollMag=()=>rnd(S.magMin,S.magMax);
 function spawn(){
   let kind='normal',enc=null;const mi=G.map.cur;
-  if(meter()>=BOSS_KILLS&&(G.opts.autoBoss||B.wantBoss))kind='boss';
+  if(meter()>=BOSS_KILLS&&((G.opts.autoBoss&&!(B.bossCd>0))||B.wantBoss))kind='boss';
   else{const r=Math.random()*100;
     if(!B.amb){
       if(mi>=3&&G.rec.kills-(G.rec.riftAt||0)>=150&&r<.35)enc='rift';
@@ -1507,6 +1513,7 @@ function win(){
     if(mi===G.map.unlocked&&mi<MAPS.length-1){G.map.unlocked=mi+1;HOOK.log(`🗺️ New location unlocked: <b>${MAPS[mi+1].n}</b>`,'title');HOOK.toast(`New location unlocked: ${MAPS[mi+1].n}`);}
     if(G.opts.autoAdvance&&G.map.unlocked>mi&&B.clean>=25){G.map.cur=mi+1;B.clean=0;HOOK.log(`Auto-advance: moving on to <b>${MAPS[mi+1].n}</b>.`,'sys');shopRefresh();HOOK.dirty('tab');HOOK.dirty('scene');}
   }else if(m.enc!=='rift')G.map.meter[mi]=Math.min(BOSS_KILLS,meter()+1);
+  if(!region&&B.bossCd>0&&--B.bossCd===0&&G.opts.autoBoss&&meter()>=BOSS_KILLS)HOOK.log(`💪 Training done: you'll challenge <b>${esc(MAPS[mi].boss.n)}</b> again next.`,'sys');
   if(!G.opts.compactLog)HOOK.log(`Victory over ${esc(m.name)}: +${fmt(m.xp)} EXP, +${fmt(gold)}g`,'won');
   const lf=1+S.luk/250+MAPS[mi].mod*.05,dm=(1+S.luk/300)*(1+S.drop/100);
   const ec=(m.kind==='boss'?100:m.kind==='elite'?30:6)*dm,nd=m.kind==='boss'?2:1;
@@ -1531,7 +1538,9 @@ function win(){
 }
 function lootLog(it){const r=it.pot?it.pot.rank:0;HOOK.log(`Loot: <span style="color:${it.set?'#7dff9a':['#fff','#66ccff','#c77dff','#ffcc33','#8dff6a'][r]}">${esc(it.name)}</span>${it.set?' [Set]':r&&!it.pot.sealed?` [${PR[r]}]`:''}`,'loot');HOOK.anim('loot',{id:it.id});}
 function lose(){
-  const m=B.m;G.rec.deaths++;B.deathStreak++;B.clean=0;
+  const m=B.m;G.rec.deaths++;B.clean=0;const regionBoss=m.kind==='boss'&&!m.enc;
+  if(regionBoss){B.bossCd=BOSS_RETRY;HOOK.log(`🏳️ You fall back into <b>${esc(MAPS[G.map.cur].n)}</b> to train. Auto-boss waits ${BOSS_RETRY} wins; press <b>Fight boss</b> to try sooner.`,'sys');}
+  else B.deathStreak++;
   HOOK.log(`☠️ You were defeated by ${esc(m.name)}. No rewards.`,'enemy');HOOK.vfx('die');
   if(m.enc==='rift'){G.rec.riftAt=G.rec.kills;HOOK.log('🌀 The Rift Tyrant withdraws into the rift. It will return.','boss');}
   B.amb=0;B.ambOn=false;B.pPsnT=0;
@@ -2594,7 +2603,8 @@ function updateLoot(){
 function renderTop(){
   $('mapBanner').innerHTML=`<span class="reg">${G.map.cur+1}</span><b>${MAPS[G.map.cur].n}</b><small>avg CP ${fmt(MAPS[G.map.cur].cp)} · your CP ${fmt(CP)}</small>`;
   const o=G.opts,mt=meter();
-  $('ctrls').innerHTML=`<button class="mbtn ${mt>=BOSS_KILLS&&!o.autoBoss?'hot':''}" data-a="boss" ${mt<BOSS_KILLS||o.autoBoss?'disabled':''}>👑 <span class="lbl">${o.autoBoss?'Auto boss':'Fight boss'}</span></button>
+  const inBoss=B.m&&B.m.kind==='boss',cd=B.bossCd>0,manual=!o.autoBoss||cd;
+  $('ctrls').innerHTML=(inBoss?`<button class="mbtn hot" data-a="retreat" title="Leave this fight and keep grinding here">🏳️ <span class="lbl">Retreat</span></button>`:`<button class="mbtn ${mt>=BOSS_KILLS&&manual?'hot':''}" data-a="boss" ${mt<BOSS_KILLS||!manual?'disabled':''} title="${cd?`Training: auto-boss resumes in ${B.bossCd} wins`:''}">👑 <span class="lbl">${manual?(cd?`Fight boss (${B.bossCd})`:'Fight boss'):'Auto boss'}</span></button>`)+`
     <button class="mbtn ${o.paused?'hot':''}" data-a="pause">${o.paused?'▶<span class="lbl"> Resume</span>':'❚❚<span class="lbl"> Pause</span>'}</button>
     ${[1,2,4].map(s=>`<button class="mbtn sm ${o.speed===s?'on':''}" data-a="speed" data-v="${s}">${s}×</button>`).join('')}`;
 }
@@ -3084,7 +3094,7 @@ const ACT={
   gamble:()=>{const r=gamble();if(r.r==='ok')itemModal(r.it.id,{c:'ok',t:`🎁 You got ${PR[r.it.pot.rank]||'a'} item!`});else HOOK.toast(r.r==='gold'?'Not enough gold.':'Bag full.');},
   bagup:()=>{if(buyBag())HOOK.toast('Bag expanded!');},petbagup:()=>{if(buyPetBag())HOOK.toast('Pet bag expanded!');},
   setpet:v=>setPet(v),relpet:v=>{const p=G.pets.find(x=>x.id===+v);if(p&&confirm(`Release ${p.name}? This can't be undone.`))releasePet(v);},
-  settitle:v=>setTitle(v),travel:v=>{travel(v);shopRefresh(true);},boss:()=>{challengeBoss();HOOK.toast('The Region Boss will appear next!');},
+  settitle:v=>setTitle(v),travel:v=>{travel(v);shopRefresh(true);},boss:()=>{challengeBoss();HOOK.toast('The Region Boss will appear next!');},retreat:()=>{if(retreatBoss())HOOK.toast('Retreated: back to training in this region.');},
   pause:()=>{G.opts.paused=!G.opts.paused;},speed:v=>{G.opts.speed=+v;},
   rbrace:v=>{UI.rb.name=$('rbName').value;UI.rb.age=+$('rbAge').value;UI.rb.race=v;},
   rebirth:()=>{const name=$('rbName').value.trim()||G.char.name,age=+$('rbAge').value;if(!confirm(`Rebirth as a ${UI.rb.race} at age ${age}?`))return;if(rebirth(name,UI.rb.race,age,$('rbTree')&&$('rbTree').checked)){UI.rb.name='';saveGame();buildStage();UI.d.all=1;HOOK.toast('Reborn!');}},
