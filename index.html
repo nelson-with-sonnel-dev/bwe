@@ -2002,8 +2002,8 @@ function shade(hex,k){const n=parseInt(hex.slice(1),16);let r=n>>16&255,g=n>>8&2
 /* inner lines are thin and tinted; the dark outer silhouette comes from an outline filter on the whole hero */
 const IL='rgba(62,28,16,.62)';
 const SI=`stroke="${IL}" stroke-width="1.1" stroke-linejoin="round"`;
-const HEAD_PATH='M64 22.5 C86.5 22.5 98 35 98 54 C97.8 64 95 72 89 79 C84 84.6 76 88.6 70 88.8 C63.5 88.9 57 86.6 51 83.4 C38.5 77 29.5 67 29.5 54 C29.5 35 41.5 22.5 64 22.5 Z';
-const JAW_LINE='M30.2 61 C32 69.4 38.4 77.6 51 83.4 C57 86.6 63.5 88.9 70 88.8 C76 88.6 84 84.6 89 79 C90.4 77.4 91.6 75.8 92.6 74';
+const HEAD_PATH='M64 22.5 C86.5 22.5 98 35 98 54 C97.6 64 94.6 72 88.2 78.8 C83 84.4 75 88.6 68.6 88.8 C62.4 88.9 56.4 86.6 51 83.4 C38.5 77 29.5 67 29.5 54 C29.5 35 41.5 22.5 64 22.5 Z';
+const JAW_LINE='M30.2 61 C32 69.4 38.4 77.6 51 83.4 C56.4 86.6 62.4 88.9 68.6 88.8 C75 88.6 83 84.4 88.2 78.8 C89.8 77.2 91.2 75.6 92.4 73.8';
 const E1=[62,70],E2=[87.4,69.6];          /* back eye, far eye (toward facing side) */
 const MOUTH_X=73.4,MOUTH_Y=82.6;
 /* warm skin shadow, cool cloth shadow (hue-shifted rather than black) */
@@ -2272,17 +2272,17 @@ function heroSVG(race,eq,look,opt={}){
      `<clipPath id="${id}hc"><path d="${HEAD_PATH}"/></clipPath><clipPath id="${id}bc"><path d="M18 100 L18 66 L31.5 66 C36 54 45 48.5 64 48.5 C86 47.5 97 52.5 101 60 L112 60 L112 100 Z"/></clipPath>`+
      (hatMask?`<mask id="${id}hm" maskUnits="userSpaceOnUse" x="-60" y="-60" width="240" height="270"><rect x="-60" y="-60" width="240" height="270" fill="#000"/><path d="M-60 210 L-60 40 L31 40 L31 55 Q46 46 64 43 Q84 42 102 47 L180 47 L180 210 Z" fill="#fff"/></mask>`:'')+`</defs>`;
   if(auraC)s+=auraSVG(auraC);
-  s+=`<ellipse cx="62" cy="145" rx="30" ry="4.8" fill="#000" opacity=".22"/>`;
+  s+=`<ellipse cx="65" cy="145" rx="30" ry="4.8" fill="#000" opacity=".22"/>`;
   s+=`<g transform="translate(62 145) ${big} translate(-62 -145)"><g class="ch" filter="url(#${id}ol)">`;
   if(wingC)s+=`<g transform="translate(0 6)">${wingsSVG(wingC)}</g>`;
   if(cp)s+=`<g transform="${TORSO_T}">${capeV2(cp,eq.cape&&eq.cape.cos)}</g>`;
   if(sec&&sec.type==='quiver'){const q=palOf(sec);s+=`<g transform="translate(44 104) rotate(-28)"><rect x="-5.5" y="-22" width="11" height="28" rx="3" fill="${q.b}" ${S}/><rect x="-5.5" y="-22" width="4" height="28" rx="2" fill="${clothShadow(q.b)}"/><path d="M-2.5 -22 L-3.5 -32 M2.5 -22 L3.5 -34" stroke="#f4f0e0" stroke-width="2"/><path d="M-6 -34 l2.5 -4 l2.5 4 Z M1 -36 l2.5 -4 l2.5 4 Z" fill="${q.g}"/></g>`;}
-  s+=`<g transform="translate(1.5 ${HY})"><g class="hairB"${hatMask?` mask="url(#${id}hm)"`:''}>${H.b}</g></g>`;
+  s+=`<g transform="translate(-1.5 ${HY})"><g class="hairB"${hatMask?` mask="url(#${id}hm)"`:''}>${H.b}</g></g>`;
   /* far arm: tucked behind the torso, only the mitt shows */
   const bs=shade(O.sleeve,-.08);
-  let backArm=limbI('M52.4 99 Q51.6 108 53.2 116.4',bs,8.6)+`<path d="M56.6 100.4 Q56 108.4 57.4 115.6" fill="none" stroke="${DK}" stroke-width="1.3" stroke-linecap="round"/>`+(dressed?`<ellipse cx="52.6" cy="100.4" rx="6" ry="5" fill="${bs}" ${S}/><path d="M56.8 98.6 Q57.6 102.4 55.4 105" fill="none" stroke="${DK}" stroke-width="1.4" stroke-linecap="round"/>`:'')+`<ellipse cx="53.2" cy="117.2" rx="5.6" ry="5.2" fill="${gl?shade(hand,-.12):skin}" ${S}/><path d="M48.2 117 Q49.2 121.8 54.6 122.2 Q50.6 120.4 50.2 115.6 Z" fill="${gl?shade(hand,-.32):sSh}"/>`;
+  let backArm=limbI('M52.4 99 Q52.8 108 54.8 116.4',bs,8.6)+`<path d="M56.6 100.4 Q57.2 108.4 59 115.6" fill="none" stroke="${DK}" stroke-width="1.3" stroke-linecap="round"/>`+(dressed?`<ellipse cx="52.6" cy="100.4" rx="6" ry="5" fill="${bs}" ${S}/><path d="M56.8 98.6 Q57.6 102.4 55.4 105" fill="none" stroke="${DK}" stroke-width="1.4" stroke-linecap="round"/>`:'')+`<ellipse cx="54.8" cy="117.2" rx="5.6" ry="5.2" fill="${gl?shade(hand,-.12):skin}" ${S}/><path d="M49.8 117 Q50.8 121.8 56.2 122.2 Q52.2 120.4 51.8 115.6 Z" fill="${gl?shade(hand,-.32):sSh}"/>`;
   let shieldSVG='';
-  if(sec&&sec.type==='shield'){const q=palOf(sec);shieldSVG=`<path d="M-12 -14 L12 -14 L12 2 Q0 17 -12 2 Z" fill="${q.b}" ${S}/><path d="M-12 -14 L-3 -14 L-3 11 Q-8 7 -12 2 Z" fill="${clothShadow(q.b)}"/><path d="M-8 -10 L8 -10 L8 1 Q0 11 -8 1 Z" fill="${q.a}"/><path d="M4 -9 L6.5 -9 L6.5 -2 L4 0 Z" fill="#fff" opacity=".85"/><circle cx="0" cy="-3" r="3.4" fill="${q.g}" ${S}/><circle cx="-1" cy="-4.2" r="1.1" fill="#fff"/>`;backArm+=`<g transform="translate(45 116)">${shieldSVG}</g>`;}
+  if(sec&&sec.type==='shield'){const q=palOf(sec);shieldSVG=`<path d="M-12 -14 L12 -14 L12 2 Q0 17 -12 2 Z" fill="${q.b}" ${S}/><path d="M-12 -14 L-3 -14 L-3 11 Q-8 7 -12 2 Z" fill="${clothShadow(q.b)}"/><path d="M-8 -10 L8 -10 L8 1 Q0 11 -8 1 Z" fill="${q.a}"/><path d="M4 -9 L6.5 -9 L6.5 -2 L4 0 Z" fill="#fff" opacity=".85"/><circle cx="0" cy="-3" r="3.4" fill="${q.g}" ${S}/><circle cx="-1" cy="-4.2" r="1.1" fill="#fff"/>`;backArm+=`<g transform="translate(46.6 116)">${shieldSVG}</g>`;}
   if(sec&&sec.type==='tome'){const q=palOf(sec);backArm+=`<g class="floaty" transform="translate(40 112) rotate(-12)"><rect x="-8.5" y="-10.5" width="17" height="21" rx="2" fill="${q.b}" ${S}/><rect x="-5.5" y="-7.5" width="11" height="15" fill="${q.a}"/><circle cx="0" cy="0" r="2.8" fill="${q.g}"/></g>`;}
   const armBsvg=`<g class="armB"><g transform="rotate(${aB} 51 99)">${backArm}</g></g>`;
   /* legs: short and thick, dropping straight into chunky shoes; hard shadow on the back side */
@@ -2314,7 +2314,7 @@ function heroSVG(race,eq,look,opt={}){
   s+=`<g transform="translate(0 2.5)">${armBsvg}</g>`;   /* near-side arm hangs across the torso edge, below the jaw */
   if(eq.shoulder){const b=palOf(eq.shoulder);s+=`<ellipse cx="51.8" cy="101.5" rx="8.2" ry="5.8" fill="${b.b}" ${S}/><path d="M43.6 102.4 Q51.8 108.6 60 102.4 Q51.8 106 43.6 102.4 Z" fill="${clothShadow(b.b)}"/><ellipse cx="49.8" cy="99.6" rx="3.4" ry="1.7" fill="${b.a}"/><circle cx="48.8" cy="99.2" r="1.1" fill="#fff"/>`;}
   /* head (dropped onto the shoulders) */
-  s+=`<g transform="translate(1.5 ${HY})"><g class="hd">`;
+  s+=`<g transform="translate(-1.5 ${HY})"><g class="hd">`;
   if(R.ears)s+=`<path d="M34 62 L10 44 L30 74 Z" fill="${skin}" ${S}/><path d="M34 62 L22 54 L30 70 Z" fill="${sSh}"/><path d="M31 62 L19 52 L29 68" fill="none" stroke="${shade(sSh,-.15)}" stroke-width="1.3"/>`;
   s+=`<path d="${HEAD_PATH}" fill="${skin}" stroke="#2c170e" stroke-width="1.1"/>`;
   s+=`<g clip-path="url(#${id}hc)">`+
