@@ -78,7 +78,7 @@ img.px,img.pxs{image-rendering:pixelated}
 .hero .hd{transform-origin:62px 82px;animation:nod 2.4s ease-in-out infinite}@keyframes nod{50%{transform:translateY(.8px) rotate(-1.2deg)}}
 .hero .armF{transform-origin:74.5px 99px;animation:sway 2.4s ease-in-out infinite}@keyframes sway{50%{transform:rotate(-3deg)}}
 .hero .armB{transform-origin:51px 99px;animation:sway2 2.4s ease-in-out infinite}@keyframes sway2{50%{transform:rotate(3deg)}}
-.hero .legF{transform-origin:55.2px 112px}.hero .legB{transform-origin:65.4px 112px}
+.hero .legF{transform-origin:57.2px 112px}.hero .legB{transform-origin:67.4px 112px}
 .hero .cape{transform-origin:62px 89px;animation:capesway 2.2s ease-in-out infinite}@keyframes capesway{50%{transform:skewX(-5deg) rotate(2deg)}}
 .hero .hairB{transform-origin:62px 40px;animation:hairsway 2.4s ease-in-out infinite}@keyframes hairsway{50%{transform:rotate(1.2deg)}}
 .hero .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.3s infinite}@keyframes blink{0%,93%,97%,100%{transform:none}95%{transform:scaleY(.1)}}
@@ -2300,7 +2300,8 @@ function heroSVG(race,eq,look,opt={}){
        `<circle cx="${fx+9.4}" cy="137.4" r="1" fill="#fff"/><path d="M${fx+2.4} 131.6 Q${fx+7} 132 ${fx+9.6} 135.2" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/>`;
     return h;};
   s+=`<g transform="translate(0 2.5)">${farArm()}</g>`;
-  s+=`<g class="legB"><g style="filter:brightness(.8) saturate(1.05)">${leg(65.4,false)}</g></g><g class="legF">${leg(55.2,true)}</g>`;
+  const lx=sh?1.5:2.5;   /* shins drop from the centre of the hips */
+  s+=`<g class="legB"><g style="filter:brightness(.8) saturate(1.05)">${leg(65.4+lx,false)}</g></g><g class="legF">${leg(55.2+lx,true)}</g>`;
   /* torso: compressed, crisp back-side shadow band + facing-side highlight */
   const tz=O.torso.indexOf('/>')+2,tdm=/d="([^"]+)"/.exec(O.torso.slice(0,tz));
   const tBands=`<path d="M49.4 87.6 L56.4 86.5 L54.8 113.8 L46.8 112.9 Z" fill="rgba(34,20,96,.46)"/><path d="M48.4 87.8 L51.8 87.2 L50.2 113.4 L46.9 112.9 Z" fill="rgba(24,12,70,.42)"/><path d="M67.4 88.2 L71.6 88 L73.4 99 L69.6 99.4 Z" fill="#fff" opacity=".3"/>`;
