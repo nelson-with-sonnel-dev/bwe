@@ -440,7 +440,7 @@ html{-webkit-text-size-adjust:100%}button,.tn,.cell,[data-a]{touch-action:manipu
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="stickerOL" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="d"/><feFlood flood-color="#3a2418"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
 <div id="app">
-  <header id="top"><div class="logo" title="build Dec 25, 12:06 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 25, 12:06 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
+  <header id="top"><div class="logo" title="build Dec 25, 12:15 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 25, 12:15 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
   <main id="main">
     <aside id="left" class="win"><div class="wt">CHARACTER</div><div id="charBody"></div></aside>
     <section id="center"><div id="stage"></div><div id="chat"><div class="ct">BATTLE LOG</div><div id="log"></div></div></section>
@@ -2400,7 +2400,7 @@ function heroSVG(race,eq,look,opt={}){
   if(wingC)s+=U(`<g transform="translate(${lagX} ${6+lagY})">${wingsSVG(wingC)}</g>`);
   if(cp)s+=U(`<g transform="translate(${lagX*1.4} ${lagY*1.2})"><g transform="${TORSO_T}">${capeV2(cp,eq.cape&&eq.cape.cos)}</g></g>`);
   if(sec&&sec.type==='quiver'){const q=palOf(sec);s+=`<g transform="${UB} translate(44 104) rotate(-28)"><rect x="-5.5" y="-22" width="11" height="28" rx="3" fill="${q.b}" ${S}/><rect x="-5.5" y="-22" width="4" height="28" rx="2" fill="${clothShadow(q.b)}"/><path d="M-2.5 -22 L-3.5 -32 M2.5 -22 L3.5 -34" stroke="#f4f0e0" stroke-width="2"/><path d="M-6 -34 l2.5 -4 l2.5 4 Z M1 -36 l2.5 -4 l2.5 4 Z" fill="${q.g}"/></g>`;}
-  s+=U(`<g transform="translate(${hX+lagX} ${hY+lagY})"><g class="hairB"${hatMask?` mask="url(#${id}hm)"`:''}>${H.b}</g></g>`);
+  s+=U(`<g transform="translate(${hX+lagX} ${hY+lagY})"><g class="hairB"${hatMask?` mask="url(#${id}hm)"`:''}>${hatMask&&[0,2,7].includes(L.hair)?`<g transform="translate(64 62) scale(.82 .9) translate(-64 -62)">${H.b}</g>`:H.b}</g></g>`);
   /* far arm: tucked behind the torso, only the mitt shows */
   const bs=shade(O.sleeve,-.08);
   let backArm=limbI('M52.4 99 Q52.8 108 54.8 116.4',bs,8.6)+`<path d="M56.6 100.4 Q57.2 108.4 59 115.6" fill="none" stroke="${DK}" stroke-width="1.3" stroke-linecap="round"/>`+(dressed?`<ellipse cx="52.6" cy="100.4" rx="6" ry="5" fill="${bs}" ${S}/><path d="M56.8 98.6 Q57.6 102.4 55.4 105" fill="none" stroke="${DK}" stroke-width="1.4" stroke-linecap="round"/>`:'')+`<ellipse cx="54.8" cy="117.2" rx="5.6" ry="5.2" fill="${gl?shade(hand,-.12):skin}" ${S}/><path d="M49.8 117 Q50.8 121.8 56.2 122.2 Q52.2 120.4 51.8 115.6 Z" fill="${gl?shade(hand,-.32):sSh}"/>`;
@@ -3335,13 +3335,14 @@ window.addEventListener('beforeunload',saveGame);window.addEventListener('pagehi
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 /* ---------- updates: ask the server which build is current (bypassing every cache) ---------- */
-const BWE_BUILD='20261225-120601',BWE_BUILD_LABEL='build Dec 25, 12:06 PT';
+const BWE_BUILD='20261225-121528',BWE_BUILD_LABEL='build Dec 25, 12:15 PT';
 const ONLINE_COPY=/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'||location.hostname==='localhost';
 let UPD_SHOWN=false;
 async function checkUpdate(manual){
   if(!/^https?:$/.test(location.protocol)){if(manual)HOOK.toast(`This is the game file on your PC, so it always runs the copy in your folder (${BWE_BUILD_LABEL}).`);return;}
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
-    if(j.id&&j.id!==BWE_BUILD){if(!UPD_SHOWN)showUpdateBar(j);if(manual)HOOK.toast(`A newer version is ready (${j.build}).`);}
+    if(j.id&&j.id!==BWE_BUILD){if(!manual&&performance.now()<15000){HOOK.toast('Updating to the latest version…');setTimeout(forceUpdate,600);return;}   /* just opened: update straight away */
+      if(!UPD_SHOWN)showUpdateBar(j);if(manual)HOOK.toast(`A newer version is ready (${j.build}).`);}
     else if(manual)HOOK.toast(`You're on the latest version (${BWE_BUILD_LABEL}).`);}
   catch(e){if(manual)HOOK.toast("Couldn't reach the server to check for updates. Check your connection.");}}
 function showUpdateBar(j){UPD_SHOWN=true;const d=document.createElement('div');d.id='updBar';
