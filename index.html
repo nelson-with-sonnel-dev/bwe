@@ -76,14 +76,14 @@ img.px,img.pxs{image-rendering:pixelated}
 /* ---- hero rig: idle ---- */
 .hero .ch{transform-origin:62px 144px;animation:breathe 2.4s ease-in-out infinite}@keyframes breathe{50%{transform:translateY(-1.2px) scaleY(1.012)}}
 .hero .hd{transform-origin:62px 82px;animation:nod 2.4s ease-in-out infinite}@keyframes nod{50%{transform:translateY(.8px) rotate(-1.2deg)}}
-.hero .armF{transform-origin:73.5px 99px;animation:sway 2.4s ease-in-out infinite}@keyframes sway{50%{transform:rotate(-3deg)}}
+.hero .armF{transform-origin:74.5px 99px;animation:sway 2.4s ease-in-out infinite}@keyframes sway{50%{transform:rotate(-3deg)}}
 .hero .armB{transform-origin:51px 99px;animation:sway2 2.4s ease-in-out infinite}@keyframes sway2{50%{transform:rotate(3deg)}}
-.hero .legF{transform-origin:58.2px 112px}.hero .legB{transform-origin:68.6px 112px}
+.hero .legF{transform-origin:55.2px 112px}.hero .legB{transform-origin:65.4px 112px}
 .hero .cape{transform-origin:62px 89px;animation:capesway 2.2s ease-in-out infinite}@keyframes capesway{50%{transform:skewX(-5deg) rotate(2deg)}}
 .hero .hairB{transform-origin:62px 40px;animation:hairsway 2.4s ease-in-out infinite}@keyframes hairsway{50%{transform:rotate(1.2deg)}}
 .hero .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.3s infinite}@keyframes blink{0%,93%,97%,100%{transform:none}95%{transform:scaleY(.1)}}
 .hero .shieldF{opacity:0}
-.hero .wpn{transform-origin:77.5px 117px}
+.hero .wpn{transform-origin:81px 117px}
 #heroBox.a-swing .wpn,#heroBox.a-counter .wpn{animation:wpnSwing .34s ease-in}@keyframes wpnSwing{35%{transform:rotate(80deg)}72%{transform:rotate(128deg)}}
 #heroBox.a-counter .wpn{animation-duration:.46s}
 #heroBox.a-heavy .wpn{animation:wpnHeavy .46s ease-in}@keyframes wpnHeavy{40%{transform:rotate(47deg)}76%{transform:rotate(105deg)}}
@@ -2255,14 +2255,15 @@ function heroSVG(race,eq,look,opt={}){
   const [aF,aW,aB]=POSE[wt]||POSE.none;
   const wcls={sword:'w1',axe:'w1',mace:'w1',dagger:'wd',greatsword:'w2',greataxe:'w2',bow:'wb',crossbow:'wb',staff:'wm',wand:'wm'}[wt]||'w0';
   /* weapon arm: hand at hip height; in front when armed, tucked behind the torso edge when unarmed */
-  function frontArm(armed){if(armed!==!!w)return '';let fa='';
-    if(w){const wv=wskin?Object.assign({},w,{pal:wskin.pal,set:null}):w;fa+=`<g class="wpn"><g transform="translate(77.5 117) rotate(${aW})"${wskin?` class="wglow${wskin.rainbow?' rainbow':''}" style="filter:drop-shadow(0 0 3px ${wskin.glow}) drop-shadow(0 0 7px ${wskin.glow})"`:''}>${weaponSVG(wv)}</g></g>`;}
-    const sl=armed?O.sleeve:shade(O.sleeve,-.14),hx=armed?77.5:77.2;
-    fa+=limbI(armed?'M73.5 99 Q79.6 108 77.5 116.2':'M73.5 99 Q78.6 108 77.2 116.2',sl,9)+(armed?`<path d="M69.2 100.6 Q74.6 108.4 73 115.6" fill="none" stroke="${DK}" stroke-width="1.4" stroke-linecap="round"/>`:'');
-    if(dressed)fa+=`<ellipse cx="74.2" cy="100.6" rx="6.8" ry="5.6" fill="${sl}" ${S}/>`+(armed?`<path d="M68 99.4 Q67.2 103.4 70 106" fill="none" stroke="${DK}" stroke-width="1.6" stroke-linecap="round"/><path d="M69.6 98.2 Q74.2 95.8 78.8 98.2" stroke="${clothLight(O.sleeve)}" stroke-width="1.4" fill="none"/>`:'');
-    if(eq.shoulder){const b=palOf(eq.shoulder);fa+=`<ellipse cx="74.2" cy="99" rx="8.4" ry="6" fill="${b.b}" ${S}/><path d="M66 100 Q74.2 106.4 82.6 100 Q74.2 103.6 66 100 Z" fill="${clothShadow(b.b)}"/><ellipse cx="72.2" cy="97.2" rx="3.4" ry="1.7" fill="${b.a}"/><circle cx="71.2" cy="96.8" r="1.1" fill="#fff"/>`;}
-    fa+=`<ellipse cx="${hx}" cy="117" rx="${armed?6:5.4}" ry="${armed?5.6:5}" fill="${armed?hand:(gl?shade(hand,-.14):sSh)}" ${S}/><path d="M71.7 117.4 Q73.1 122.4 79.1 122.4 Q75.1 120.8 74.3 115.8 Z" fill="${gl?shade(hand,-.3):sDp}"/><path d="M78.9 119.6 Q81.5 119 82.5 116.6" fill="none" stroke="${gl?shade(hand,-.34):shade(sSh,-.12)}" stroke-width="1"/>`+(gl?`<path d="M72.1 113.2 Q77.5 110.2 82.9 113.2" fill="none" stroke="${gl.d}" stroke-width="2.6"/>`:'');
-    return `<g class="armF"><g transform="rotate(${aF} 73.5 99)">${fa}</g></g>`;}
+  /* far (screen-right) arm: always drawn behind the torso; only the outer arm, mitt and weapon show */
+  function farArm(){const armed=!!w;let fa='';
+    const hx=armed?81:77.4,sl=shade(O.sleeve,-.16);
+    if(w){const wv=wskin?Object.assign({},w,{pal:wskin.pal,set:null}):w;fa+=`<g class="wpn"><g transform="translate(${hx} 117) rotate(${aW})"${wskin?` class="wglow${wskin.rainbow?' rainbow':''}" style="filter:drop-shadow(0 0 3px ${wskin.glow}) drop-shadow(0 0 7px ${wskin.glow})"`:''}>${weaponSVG(wv)}</g></g>`;}
+    fa+=limbI(armed?'M74.5 99 Q82 107.6 81 116.2':'M73.5 99 Q78.8 108 77.4 116.2',sl,9);
+    if(dressed)fa+=`<ellipse cx="75.2" cy="100.6" rx="6.8" ry="5.6" fill="${sl}" ${S}/>`;
+    if(eq.shoulder){const b=palOf(eq.shoulder);fa+=`<ellipse cx="76" cy="99.4" rx="8.4" ry="6" fill="${shade(b.b,-.14)}" ${S}/><path d="M67.8 100.4 Q76 106.8 84.4 100.4 Q76 104 67.8 100.4 Z" fill="${clothShadow(b.b)}"/><circle cx="80.4" cy="97.4" r="1" fill="#fff" opacity=".8"/>`;}
+    fa+=`<ellipse cx="${hx}" cy="117" rx="${armed?6:5.4}" ry="${armed?5.6:5}" fill="${armed?hand:(gl?shade(hand,-.14):sSh)}" ${S}/><path d="M${hx-5.8} 117.4 Q${hx-4.4} 122.4 ${hx+1.6} 122.4 Q${hx-2.4} 120.8 ${hx-3.2} 115.8 Z" fill="${gl?shade(hand,-.3):sDp}"/><path d="M${hx+1.4} 119.6 Q${hx+4} 119 ${hx+5} 116.6" fill="none" stroke="${gl?shade(hand,-.34):shade(sSh,-.12)}" stroke-width="1"/>`+(gl?`<path d="M${hx-5.4} 113.2 Q${hx} 110.2 ${hx+5.4} 113.2" fill="none" stroke="${gl.d}" stroke-width="2.6"/>`:'');
+    return `<g class="armF"><g transform="rotate(${aF} 74.5 99)">${fa}</g></g>`;}
   const H=hairParts(L.hair,hc),F=faceParts(L.face,ic,hc,fem,skin,id),big=R.wide?'scale(1.08 1.05)':'';
   let s=`<svg class="hero ${wcls}" viewBox="0 0 120 150" overflow="visible" xmlns="http://www.w3.org/2000/svg">`;
   const hatMask=eq.hat&&hatCovers(eq.hat);
@@ -2276,12 +2277,12 @@ function heroSVG(race,eq,look,opt={}){
   if(wingC)s+=`<g transform="translate(0 6)">${wingsSVG(wingC)}</g>`;
   if(cp)s+=`<g transform="${TORSO_T}">${capeV2(cp,eq.cape&&eq.cape.cos)}</g>`;
   if(sec&&sec.type==='quiver'){const q=palOf(sec);s+=`<g transform="translate(44 104) rotate(-28)"><rect x="-5.5" y="-22" width="11" height="28" rx="3" fill="${q.b}" ${S}/><rect x="-5.5" y="-22" width="4" height="28" rx="2" fill="${clothShadow(q.b)}"/><path d="M-2.5 -22 L-3.5 -32 M2.5 -22 L3.5 -34" stroke="#f4f0e0" stroke-width="2"/><path d="M-6 -34 l2.5 -4 l2.5 4 Z M1 -36 l2.5 -4 l2.5 4 Z" fill="${q.g}"/></g>`;}
-  s+=`<g transform="translate(0 ${HY})"><g class="hairB"${hatMask?` mask="url(#${id}hm)"`:''}>${H.b}</g></g>`;
+  s+=`<g transform="translate(1.5 ${HY})"><g class="hairB"${hatMask?` mask="url(#${id}hm)"`:''}>${H.b}</g></g>`;
   /* far arm: tucked behind the torso, only the mitt shows */
   const bs=shade(O.sleeve,-.08);
-  let backArm=limbI('M52.4 99 Q48.4 108 51 116.4',bs,8.6)+`<path d="M56.6 100.4 Q53.6 108.4 55.4 115.4" fill="none" stroke="${DK}" stroke-width="1.3" stroke-linecap="round"/>`+(dressed?`<ellipse cx="52.6" cy="100.4" rx="6" ry="5" fill="${bs}" ${S}/><path d="M56.8 98.6 Q57.6 102.4 55.4 105" fill="none" stroke="${DK}" stroke-width="1.4" stroke-linecap="round"/>`:'')+`<ellipse cx="51" cy="117.2" rx="5.6" ry="5.2" fill="${gl?shade(hand,-.12):skin}" ${S}/><path d="M46 117 Q47 121.8 52.4 122.2 Q48.4 120.4 48 115.6 Z" fill="${gl?shade(hand,-.32):sSh}"/>`;
+  let backArm=limbI('M52.4 99 Q51.6 108 53.2 116.4',bs,8.6)+`<path d="M56.6 100.4 Q56 108.4 57.4 115.6" fill="none" stroke="${DK}" stroke-width="1.3" stroke-linecap="round"/>`+(dressed?`<ellipse cx="52.6" cy="100.4" rx="6" ry="5" fill="${bs}" ${S}/><path d="M56.8 98.6 Q57.6 102.4 55.4 105" fill="none" stroke="${DK}" stroke-width="1.4" stroke-linecap="round"/>`:'')+`<ellipse cx="53.2" cy="117.2" rx="5.6" ry="5.2" fill="${gl?shade(hand,-.12):skin}" ${S}/><path d="M48.2 117 Q49.2 121.8 54.6 122.2 Q50.6 120.4 50.2 115.6 Z" fill="${gl?shade(hand,-.32):sSh}"/>`;
   let shieldSVG='';
-  if(sec&&sec.type==='shield'){const q=palOf(sec);shieldSVG=`<path d="M-12 -14 L12 -14 L12 2 Q0 17 -12 2 Z" fill="${q.b}" ${S}/><path d="M-12 -14 L-3 -14 L-3 11 Q-8 7 -12 2 Z" fill="${clothShadow(q.b)}"/><path d="M-8 -10 L8 -10 L8 1 Q0 11 -8 1 Z" fill="${q.a}"/><path d="M4 -9 L6.5 -9 L6.5 -2 L4 0 Z" fill="#fff" opacity=".85"/><circle cx="0" cy="-3" r="3.4" fill="${q.g}" ${S}/><circle cx="-1" cy="-4.2" r="1.1" fill="#fff"/>`;backArm+=`<g transform="translate(43 116)">${shieldSVG}</g>`;}
+  if(sec&&sec.type==='shield'){const q=palOf(sec);shieldSVG=`<path d="M-12 -14 L12 -14 L12 2 Q0 17 -12 2 Z" fill="${q.b}" ${S}/><path d="M-12 -14 L-3 -14 L-3 11 Q-8 7 -12 2 Z" fill="${clothShadow(q.b)}"/><path d="M-8 -10 L8 -10 L8 1 Q0 11 -8 1 Z" fill="${q.a}"/><path d="M4 -9 L6.5 -9 L6.5 -2 L4 0 Z" fill="#fff" opacity=".85"/><circle cx="0" cy="-3" r="3.4" fill="${q.g}" ${S}/><circle cx="-1" cy="-4.2" r="1.1" fill="#fff"/>`;backArm+=`<g transform="translate(45 116)">${shieldSVG}</g>`;}
   if(sec&&sec.type==='tome'){const q=palOf(sec);backArm+=`<g class="floaty" transform="translate(40 112) rotate(-12)"><rect x="-8.5" y="-10.5" width="17" height="21" rx="2" fill="${q.b}" ${S}/><rect x="-5.5" y="-7.5" width="11" height="15" fill="${q.a}"/><circle cx="0" cy="0" r="2.8" fill="${q.g}"/></g>`;}
   const armBsvg=`<g class="armB"><g transform="rotate(${aB} 51 99)">${backArm}</g></g>`;
   /* legs: short and thick, dropping straight into chunky shoes; hard shadow on the back side */
@@ -2298,22 +2299,21 @@ function heroSVG(race,eq,look,opt={}){
        `<path d="M${fx-7.6} 139.4 L${fx+12.4} 139.4 Q${fx+12.2} 142.6 ${fx+10.4} 144 L${fx-7} 144 Z" fill="${so}" ${S}/>`+
        `<circle cx="${fx+9.4}" cy="137.4" r="1" fill="#fff"/><path d="M${fx+2.4} 131.6 Q${fx+7} 132 ${fx+9.6} 135.2" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/>`;
     return h;};
-  s+=`<g class="legB"><g style="filter:brightness(.8) saturate(1.05)">${leg(68.6,false)}</g></g><g class="legF">${leg(58.2,true)}</g>`;
+  s+=`<g transform="translate(0 2.5)">${farArm()}</g>`;
+  s+=`<g class="legB"><g style="filter:brightness(.8) saturate(1.05)">${leg(65.4,false)}</g></g><g class="legF">${leg(55.2,true)}</g>`;
   /* torso: compressed, crisp back-side shadow band + facing-side highlight */
   const tz=O.torso.indexOf('/>')+2,tdm=/d="([^"]+)"/.exec(O.torso.slice(0,tz));
   const tBands=`<path d="M49.4 87.6 L56.4 86.5 L54.8 113.8 L46.8 112.9 Z" fill="rgba(34,20,96,.46)"/><path d="M48.4 87.8 L51.8 87.2 L50.2 113.4 L46.9 112.9 Z" fill="rgba(24,12,70,.42)"/><path d="M67.4 88.2 L71.6 88 L73.4 99 L69.6 99.4 Z" fill="#fff" opacity=".3"/>`;
   const torsoT=tdm?O.torso.slice(0,tz)+`<clipPath id="${id}tc"><path d="${tdm[1]}"/></clipPath><g clip-path="url(#${id}tc)"><g transform="translate(2.6 0)">${O.torso.slice(tz)}</g>${tBands}</g>`:O.torso+tBands;
   const shirt=(/fill="(#[0-9a-fA-F]{6})"/.exec(O.torso)||[0,'#8a7a9a'])[1],chinSh=hexMix(shade(shirt,-.34),'#7a1e34',.2);
-  if(!w)s+=`<g transform="translate(0 2.5)">${frontArm(false)}</g>`;
   s+=`<g class="torso"><g transform="${TORSO_T}">${O.skirt||''}${torsoT}`;
   if(eq.belt){const b=palOf(eq.belt);s+=`<path d="M47.6 107.4 Q61 111.6 74.4 107.4 L74.9 112.4 Q61 116.6 47.1 112.4 Z" fill="${b.b}" ${S}/><path d="M47.6 107.4 Q61 111.6 74.4 107.4" stroke="${clothLight(b.b)}" stroke-width="1" fill="none"/><rect x="64.2" y="107.6" width="7" height="6.4" rx="1.4" fill="${b.d}" ${S}/><rect x="65.6" y="108.6" width="2" height="2.2" fill="#fff" opacity=".8"/>`;}
   if(eq.pendant){const b=palOf(eq.pendant);s+=`<path d="M58 87 Q64 96 70 87" fill="none" stroke="${b.d}" stroke-width="1.2"/><path d="M64 93 l2.6 3.4 -2.6 3.4 -2.6 -3.4 Z" fill="${b.g}" ${S}/><circle cx="63.3" cy="95" r=".9" fill="#fff"/>`;}
   s+=`</g>`+(tdm?`<clipPath id="${id}tcs"><path d="${tdm[1]}" transform="${TORSO_T}"/></clipPath><path clip-path="url(#${id}tcs)" d="M44 ${79+HY} C48 ${81.6+HY} 51 ${83+HY} 53 ${83.6+HY} C58 ${86.4+HY} 64 ${88.8+HY} 70 ${88.8+HY} C76 ${88.6+HY} 83 ${85+HY} 89 ${79+HY} L89 ${82.4+HY} C83 ${88.4+HY} 76 ${91.8+HY} 70 ${91.8+HY} C64 ${91.8+HY} 58 ${89.6+HY} 53 ${86.8+HY} C51 ${86.2+HY} 48 ${84.8+HY} 44 ${82.4+HY} Z" fill="${chinSh}"/>`:'')+`</g>`;
   s+=`<g transform="translate(0 2.5)">${armBsvg}</g>`;   /* near-side arm hangs across the torso edge, below the jaw */
-  if(eq.shoulder){const b=palOf(eq.shoulder);s+=`<ellipse cx="51" cy="101.5" rx="7" ry="5" fill="${shade(b.b,-.12)}" ${S}/>`;}
-  s+=`<g transform="translate(0 2.5)">${frontArm(true)}</g>`;   /* weapon arm also sits under the head */   /* chin's cast shadow on the chest */
+  if(eq.shoulder){const b=palOf(eq.shoulder);s+=`<ellipse cx="51.8" cy="101.5" rx="8.2" ry="5.8" fill="${b.b}" ${S}/><path d="M43.6 102.4 Q51.8 108.6 60 102.4 Q51.8 106 43.6 102.4 Z" fill="${clothShadow(b.b)}"/><ellipse cx="49.8" cy="99.6" rx="3.4" ry="1.7" fill="${b.a}"/><circle cx="48.8" cy="99.2" r="1.1" fill="#fff"/>`;}
   /* head (dropped onto the shoulders) */
-  s+=`<g transform="translate(0 ${HY})"><g class="hd">`;
+  s+=`<g transform="translate(1.5 ${HY})"><g class="hd">`;
   if(R.ears)s+=`<path d="M34 62 L10 44 L30 74 Z" fill="${skin}" ${S}/><path d="M34 62 L22 54 L30 70 Z" fill="${sSh}"/><path d="M31 62 L19 52 L29 68" fill="none" stroke="${shade(sSh,-.15)}" stroke-width="1.3"/>`;
   s+=`<path d="${HEAD_PATH}" fill="${skin}" stroke="#2c170e" stroke-width="1.1"/>`;
   s+=`<g clip-path="url(#${id}hc)">`+
