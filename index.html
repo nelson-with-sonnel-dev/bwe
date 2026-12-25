@@ -286,7 +286,7 @@ input,select,textarea{background:#fff;border:1px solid #bfa77e;border-radius:6px
 .race .ra{height:110px}.race .ra svg{height:110px;overflow:visible}.gA{color:#2e9a2e}.gC{color:#c08a0a}.gD{color:#d0620a}.gF{color:#c0322a}
 .opt{display:flex;gap:8px;align-items:flex-start;padding:4px 0;cursor:pointer}.opt.inl{display:inline-flex;margin-right:10px}
 /* modal */
-#modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:50}#modal[hidden]{display:none}
+#acForm input{width:100%;box-sizing:border-box}#modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:50}#modal[hidden]{display:none}
 .mbox{position:relative;width:min(560px,94vw);max-height:92vh;overflow:auto;background:var(--cream);border:3px solid var(--brown);border-radius:12px;padding:14px 16px;box-shadow:0 20px 60px #000a}
 .mbox.wide{width:min(780px,96vw)}.mbox.tipmodal{width:auto;background:transparent;border:none;box-shadow:none;padding:0;overflow:visible}
 .mbox.encmodal{width:min(720px,96vw);padding:0;background:#3a4560;border-color:#c9a45a}
@@ -440,7 +440,7 @@ html{-webkit-text-size-adjust:100%}button,.tn,.cell,[data-a]{touch-action:manipu
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="stickerOL" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="d"/><feFlood flood-color="#3a2418"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
 <div id="app">
-  <header id="top"><div class="logo" title="build Dec 25, 12:15 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 25, 12:15 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
+  <header id="top"><div class="logo" title="build Dec 25, 13:18 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 25, 13:18 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
   <main id="main">
     <aside id="left" class="win"><div class="wt">CHARACTER</div><div id="charBody"></div></aside>
     <section id="center"><div id="stage"></div><div id="chat"><div class="ct">BATTLE LOG</div><div id="log"></div></div></section>
@@ -2962,7 +2962,7 @@ async function unpackSave(str){str=(str||'').trim().replace(/\s+/g,'');
 function saveSummary(json){try{const g=JSON.parse(json);return {name:g.char.name,lv:g.char.level,race:g.char.race,rb:g.rebirths||0,when:g.lastSave||0};}catch(e){return null;}}
 function transferModal(code){const me={name:G.char.name,lv:G.char.level,rb:G.rebirths};
   openModal(`<button class="x" data-a="close">✕</button><h3>📲 Transfer save (PC ⇄ phone)</h3>
-   <p class="small">Your save lives on each device separately. To continue on another device, <b>send</b> from this one and <b>receive</b> on the other. The same save works on PC and iPhone.</p>
+   <p class="small">Easiest way: sign in under System → Account and your save syncs by itself. Without an account, <b>send</b> from this device and <b>receive</b> on the other.</p>
    <div class="wsub">Send from this device · ${esc(me.name)} Lv ${me.lv}${me.rb?` · ${me.rb} rebirths`:''}</div>
    <textarea id="xferOut" rows="3" readonly>${code||'Packing…'}</textarea>
    <div class="btnrow"><button class="mbtn green" data-a="xfercopy">📋 Copy code</button>${navigator.share?'<button class="mbtn blue" data-a="xfershare">📤 Share / AirDrop file</button>':''}<button class="mbtn" data-a="download">⬇ Save file</button></div>
@@ -3075,7 +3075,7 @@ function tabRebirth(){
 function tabOptions(){
   const o=G.opts,tg=(k,l,d)=>`<label class="opt"><input type="checkbox" data-a="opt" data-v="${k}" ${o[k]?'checked':''}><span><b>${l}</b><br><span class="dim small">${d}</span></span></label>`;
   return `<div class="tabhead"><div>System</div><div class="dim small">Autosave every 15 s · last ${new Date(G.lastSave).toLocaleTimeString()}</div></div>
-   <div class="btnrow"><button class="mbtn green" data-a="save">💾 Save</button><button class="mbtn" data-a="download">⬇ Download save</button><button class="mbtn orange" data-a="transfer">📲 Transfer save (PC ⇄ phone)</button><button class="mbtn" data-a="export">📋 Copy save code</button><button class="mbtn blue" data-a="help">❓ How to play</button></div>
+   ${cloudSection()}<div class="wsub">This device</div><div class="btnrow"><button class="mbtn green" data-a="save">💾 Save</button><button class="mbtn" data-a="download">⬇ Download save</button><button class="mbtn orange" data-a="transfer">📲 Transfer save (PC ⇄ phone)</button><button class="mbtn" data-a="export">📋 Copy save code</button><button class="mbtn blue" data-a="help">❓ How to play</button></div>
    <div class="wsub">Version</div><div class="dim small">You're running <b>${BWE_BUILD_LABEL}</b>. The game checks for a newer version when it opens and every 10 minutes while online.</div><div class="btnrow"><button class="mbtn" data-a="chkupd">🔄 Check for updates</button><button class="mbtn orange" data-a="forceupd">🧹 Force refresh (keeps your save)</button></div>
    <label class="lbl">Import save (paste code or choose file)</label><textarea id="impText" rows="3" placeholder="Paste save code"></textarea><div class="btnrow"><button class="mbtn" data-a="import">Load code</button><input type="file" id="impFile" accept=".json,.txt"></div>
    <div class="wsub">Gameplay</div>${tg('autoBoss','Auto-fight Region Boss','Challenge the boss as soon as the meter is full.')}${tg('autoRetreat','Auto-retreat','Step back one area after 3 defeats in a row.')}${tg('autoAdvance','Auto-advance','After a boss win with no defeats in 25 fights, move to the next area.')}${tg('offline','Offline progress','Simulate every battle while the game is closed, with no time limit.')}${tg('autoReveal','Auto-reveal potential','Drops arrive with potential already revealed (no reveal fee).')}
@@ -3086,8 +3086,8 @@ function tabOptions(){
 }
 
 /* ---------- modals ---------- */
-function openModal(html,cls){$('mbox').className='mbox '+(cls||'');$('mbox').innerHTML=html;$('modal').hidden=false;$('tip').hidden=true;}
-function closeModal(){$('modal').hidden=true;UI.enc=null;UI.salon=null;}
+function openModal(html,cls){UI.modalLock=false;$('mbox').className='mbox '+(cls||'');$('mbox').innerHTML=html;$('modal').hidden=false;$('tip').hidden=true;}
+function closeModal(){$('modal').hidden=true;UI.modalLock=false;UI.enc=null;UI.salon=null;}
 function itemModal(id,msg){
   const f=findItem(id);if(!f){closeModal();return;}const it=f.it,eqd=f.where!=='bag',T=TYPES[it.type];
   const sealed=(it.pot&&it.pot.sealed)||(it.apot&&it.apot.sealed);
@@ -3180,7 +3180,7 @@ function helpModal(){openModal(`<button class="x" data-a="close">✕</button><di
  </ul><p><b>Passive Tree</b>: earn 1 point each time you reach a new highest level and 2 per Rebirth. Pick a starting hub, then grow toward notables (big bonuses) and keystones (powerful rules with a drawback). Right-click refunds a node for gold; resetting is free at Rebirth.</p>
  <p><b>Cosmetics</b> change only how you look. Buy them in the Shop's Cosmetic section or find them as rare drops, then wear them in Equipment → Cosmetic. You can hide your equipment or cosmetics there.</p><ul style="display:none">
  <li><b>Souls</b>: collect 10 shards from a Region Boss to form its Soul. Apply it to a weapon for stats and a Soul Skill.</li></ul>
- <p>Your progress autosaves in this browser. Use System → Download save to back it up.</p></div>`);}
+ <p>Your progress autosaves in this browser. Sign in under System → Account to sync it between your phone and PC, or use System → Download save to back it up.</p></div>`);}
 
 /* ---------- appearance editor (creator + beauty salon) ---------- */
 const LK_ROWS=[['gender','Gender','genders'],['skin','Skin','skins'],['hair','Hair','hairs'],['hairColor','Hair color','hairColors'],['face','Face','faces'],['eyeColor','Eye color','eyeColors']];
@@ -3289,7 +3289,7 @@ const ACT={
   salonclose:()=>{UI.salon=null;closeModal();},
   salonapply:()=>{const c=salonCost();if(!c||G.gold<c)return;G.gold-=c;G.char.look=ART.normLook(G.char.race,UI.salon.look);UI.salon=null;closeModal();UI.heroKey='';UI.d.hero=1;UI.d.left=1;saveGame();HOOK.toast('✂ New look applied!');HOOK.log(`✂ You visited the Beauty Salon (−${fmt(c)}g).`,'sys');},
   crrace:v=>{if(UI.cr.look&&JSON.stringify(ART.normLook(UI.cr.race,null))===JSON.stringify(ART.normLook(UI.cr.race,UI.cr.look)))UI.cr.look=null;UI.cr.name=$('crName').value;UI.cr.age=+$('crAge').value;UI.cr.race=v;createModal();},
-  create:()=>{const name=$('crName').value.trim()||'Hero';newGame(name,UI.cr.race,+$('crAge').value);G.char.look=ART.normLook(UI.cr.race,UI.cr.look);closeModal();startUI();HOOK.log(`Welcome, <b>${esc(name)}</b>! Your adventure begins in the Town of Beginner.`,'sys');HOOK.log('Tip: spend AP in Skills (Smash is on). Open any item and press Enchant to use your starter scrolls.','sys');saveGame();},
+  create:()=>{const name=$('crName').value.trim()||'Hero';newGame(name,UI.cr.race,+$('crAge').value);G.char.look=ART.normLook(UI.cr.race,UI.cr.look);closeModal();startUI();HOOK.log(`Welcome, <b>${esc(name)}</b>! Your adventure begins in the Town of Beginner.`,'sys');HOOK.log('Tip: spend AP in Skills (Smash is on). Open any item and press Enchant to use your starter scrolls.','sys');saveGame();if(CL.auth){CL.known=CL.known||null;CL.lastTry=0;setTimeout(()=>cloudPush(),500);}},
   importstart:()=>{openModal(`<h3>📲 Load a save</h3><p class="small">Paste a save code from your other device, or pick a save file.</p><textarea id="xferIn" rows="4" placeholder="Paste a save code"></textarea><div class="btnrow"><button class="mbtn orange" data-a="xferload">Load code</button><label class="mbtn">📁 Load file<input type="file" id="impFile" accept=".json,.txt,.bwe,application/json,text/plain" hidden></label><button class="mbtn" data-a="backcreate">Back</button></div>`);},
   backcreate:()=>createModal()
 };
@@ -3320,7 +3320,7 @@ function render(now){
     if(!typing&&now-UI.lastTab>400){renderTab();UI.lastTab=now;d.tab=0;d.tabNow=0;}}
 }
 document.addEventListener('click',e=>{
-  const el=e.target.closest('[data-a]');if(!el){if(e.target.id==='modal')closeModal();return;}
+  const el=e.target.closest('[data-a]');if(!el){if(e.target.id==='modal'&&!UI.modalLock&&G&&!UI.catching)closeModal();return;}
   if(el.disabled)return;if(el.tagName==='INPUT'&&el.type==='checkbox')return;
   const a=el.dataset.a;if(ACT[a]){ACT[a](el.dataset.v,el,e);UI.d.tabNow=1;UI.d.left=1;UI.d.hdr=1;if(G&&$('modal').hidden!==false&&['tab','sktree','invtab','sort','toggle','rank','settitle','setpet','travel','buy','buyuse','bulk','rbrace','refresh','bagup','petbagup','tnode','treerefundmode','treereset','eqsub','coswear','cosbuy','cosfilter','automode'].includes(a)){renderTab();UI.lastTab=performance.now();UI.d.tabNow=0;}}
 });
@@ -3328,14 +3328,14 @@ document.addEventListener('change',e=>{const el=e.target;
   if(el.matches('input[type=checkbox][data-a]')){ACT[el.dataset.a](el.dataset.v,el,e);UI.d.tabNow=1;return;}
   if(el.id==='impFile'&&el.files[0]){const r=new FileReader();r.onload=()=>importText(String(r.result));r.readAsText(el.files[0]);}
   if(el.id==='rbAge')UI.rb.age=+el.value;if(el.id==='rbName')UI.rb.name=el.value;});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden&&G)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden&&G&&!UI.modalLock&&!UI.catching)closeModal();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame();else UI.d.all=1;});
 window.addEventListener('beforeunload',saveGame);window.addEventListener('pagehide',saveGame);
 /* installed web app (iPhone home screen / PWA): keep storage, work offline */
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 /* ---------- updates: ask the server which build is current (bypassing every cache) ---------- */
-const BWE_BUILD='20261225-121528',BWE_BUILD_LABEL='build Dec 25, 12:15 PT';
+const BWE_BUILD='20261225-131841',BWE_BUILD_LABEL='build Dec 25, 13:18 PT';
 const ONLINE_COPY=/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'||location.hostname==='localhost';
 let UPD_SHOWN=false;
 async function checkUpdate(manual){
@@ -3359,12 +3359,172 @@ setTimeout(()=>checkUpdate(false),3000);setInterval(()=>checkUpdate(false),10*60
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false);});
 window.addEventListener('resize',()=>{if(G)renderMNav();});
 ART.setOnAsset(()=>{for(const k in THUMB)delete THUMB[k];UI.sceneKey='';UI.monKey=null;const pb=$('petBox');if(pb)delete pb.dataset.k;if(typeof G!=='undefined'&&G){UI.d.scene=1;UI.d.monster=1;UI.d.tabNow=1;}});
+/* ---------- account + cloud save (Firebase Auth + Firestore over REST) ---------- */
+const FB={key:'AIzaSyCv-Ka0eK_yvlWbmEj5bYWYf3mG3RL989E',proj:'bwe-game',dom:'@bwe-game.firebaseapp.com'};
+var CL={auth:null,uid:null,known:null,lastUp:0,lastSync:0,status:'',dev:'',conflict:null,busy:false,lastTry:0,pendingLocal:null,lastBeacon:0,lastInput:Date.now()};
+(function(){try{const j=JSON.parse(localStorage.getItem('bwe_cloud')||'null');if(j)Object.assign(CL,j);}catch(e){}
+  try{CL.dev=localStorage.getItem('bwe_dev')||'';if(!CL.dev){CL.dev=Math.random().toString(36).slice(2,10)+Date.now().toString(36);localStorage.setItem('bwe_dev',CL.dev);}}catch(e){CL.dev='d'+Math.random().toString(36).slice(2);}})();
+function clSave(){try{localStorage.setItem('bwe_cloud',JSON.stringify({auth:CL.auth,uid:CL.uid,known:CL.known,lastUp:CL.lastUp,lastSync:CL.lastSync}));}catch(e){}}
+function clNoAsk(){try{return localStorage.getItem('bwe_cloud_noask')==='1';}catch(e){return false;}}
+function devName(){const u=navigator.userAgent||'';return /iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android phone':/Macintosh/.test(u)?(navigator.maxTouchPoints>1?'iPad':'Mac'):/Windows/.test(u)?'Windows PC':/Linux/.test(u)?'Linux PC':'another device';}
+function clWhen(t){return t?new Date(t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'unknown time';}
+function authMsg(m){m=String(m||'');
+  if(/EMAIL_EXISTS/.test(m))return 'That username is taken. Pick another, or sign in if it is yours.';
+  if(/INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL/.test(m))return 'Wrong username or password.';
+  if(/WEAK_PASSWORD/.test(m))return 'Password needs at least 6 characters.';
+  if(/TOO_MANY_ATTEMPTS/.test(m))return 'Too many tries. Wait a few minutes, then try again.';
+  if(/USER_DISABLED/.test(m))return 'This account has been switched off.';
+  return 'Sign-in failed ('+m+').';}
+async function authReq(path,body){const r=await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:${path}?key=${FB.key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(authMsg(j.error&&j.error.message));return j;}
+async function cloudToken(){const a=CL.auth;if(!a)throw new Error('signed out');if(a.idt&&a.exp>Date.now()+300000)return a.idt;
+  const r=await fetch(`https://securetoken.googleapis.com/v1/token?key=${FB.key}`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(a.rt)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){const m=(j.error&&j.error.message)||'';if(/TOKEN_EXPIRED|USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN|MISSING_REFRESH_TOKEN|PROJECT_NUMBER_MISMATCH/.test(m)){cloudSignOut();throw new Error('expired');}throw new Error('net');}
+  a.idt=j.id_token;a.rt=j.refresh_token||a.rt;a.exp=Date.now()+(+j.expires_in||3600)*1000;clSave();return a.idt;}
+function fsDoc(){return `https://firestore.googleapis.com/v1/projects/${FB.proj}/databases/(default)/documents/saves/${CL.auth.uid}`;}
+function docOut(j){const f=j.fields||{},v=k=>f[k]?(f[k].stringValue!==undefined?f[k].stringValue:f[k].integerValue):undefined;
+  return {data:v('data')||'',saved:+v('saved')||0,device:v('device')||'',dname:v('dname')||'another device',name:v('name')||'?',lv:+v('lv')||0,rb:+v('rb')||0,updateTime:j.updateTime};}
+function docBody(data){const c=G.char;return JSON.stringify({fields:{data:{stringValue:data},saved:{integerValue:String(G.lastSave||Date.now())},device:{stringValue:CL.dev},dname:{stringValue:devName()},
+  name:{stringValue:String(c.name)},lv:{integerValue:String(c.level|0)},rb:{integerValue:String(G.rebirths|0)},build:{stringValue:BWE_BUILD}}});}
+function preQ(){return CL.known?'currentDocument.updateTime='+encodeURIComponent(CL.known):'currentDocument.exists=false';}
+async function cloudGet(){const t=await cloudToken();const r=await fetch(fsDoc(),{headers:{Authorization:'Bearer '+t},cache:'no-store'});
+  if(r.status===404)return null;const j=await r.json().catch(()=>({}));
+  if(!r.ok){if(r.status===401&&CL.auth)CL.auth.exp=0;throw new Error((j.error&&j.error.message)||('HTTP '+r.status));}return docOut(j);}
+function clRefresh(){if(UI.tab==='options')UI.d.tabNow=1;}
+async function cloudPush(depth){depth=depth|0;if(!CL.auth||!G||CL.busy||CL.conflict||UI.catching||depth>2)return false;
+  CL.busy=true;CL.lastTry=Date.now();CL.status='syncing';let again=false;
+  try{saveGame();const data=await packSave(),saved=G.lastSave,t=await cloudToken();
+    const r=await fetch(fsDoc()+'?'+preQ(),{method:'PATCH',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:docBody(data)});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok){CL.known=j.updateTime;CL.lastUp=saved;CL.lastSync=Date.now();CL.status='synced';clSave();return true;}
+    const st=(j.error&&j.error.status)||'';
+    if(/FAILED_PRECONDITION|ALREADY_EXISTS|NOT_FOUND|ABORTED/.test(st)||r.status===409){
+      const doc=await cloudGet();
+      if(!doc){CL.known=null;again=true;}
+      else if(doc.device===CL.dev){CL.known=doc.updateTime;again=true;}
+      else if(Date.now()-CL.lastInput>5*60000){CL.busy=false;if(await loadCloud(doc))HOOK.toast(`☁ Picked up your progress from ${doc.dname}.`);return false;}   /* idle here: the other device is the one in use */
+      else{conflictModal(doc,null);return false;}}
+    else{if(r.status===401&&CL.auth)CL.auth.exp=0;throw new Error((j.error&&j.error.message)||('HTTP '+r.status));}
+  }catch(e){if(!CL.conflict)CL.status=CL.auth?'offline':'';CL.err=e.message;return false;}
+  finally{CL.busy=false;clRefresh();}
+  return again?cloudPush(depth+1):false;}
+/* fire-and-forget upload when the page is hidden or closed (no awaiting allowed there) */
+function cloudBeacon(){const a=CL.auth;if(!a||!G||CL.conflict||UI.catching||CL.busy||!a.idt||a.exp<Date.now()+30000)return;
+  if(Date.now()-CL.lastBeacon<3000)return;CL.lastBeacon=Date.now();
+  try{saveGame();const data=encodeSave(),saved=G.lastSave,body=docBody(data);
+    fetch(fsDoc()+'?'+preQ(),{method:'PATCH',keepalive:body.length<60000,headers:{Authorization:'Bearer '+a.idt,'Content-Type':'application/json'},body})
+      .then(r=>r.ok?r.json():null).then(j=>{if(j&&j.updateTime){CL.known=j.updateTime;CL.lastUp=saved;CL.lastSync=Date.now();CL.status='synced';clSave();}}).catch(()=>{});}catch(e){}}
+/* coming back to this device: pick up progress made on another one */
+async function cloudCheck(){if(!CL.auth||!G||CL.busy||CL.conflict||UI.catching)return;
+  try{const doc=await cloudGet();CL.status='synced';
+    if(!doc){CL.known=null;cloudPush();return;}
+    if(doc.updateTime===CL.known)return;
+    if(doc.device===CL.dev){CL.known=doc.updateTime;clSave();return;}
+    if(await loadCloud(doc))HOOK.toast(`☁ Picked up your progress from ${doc.dname}.`);}
+  catch(e){CL.status=CL.auth?'offline':'';}finally{clRefresh();}}
+async function loadCloud(doc){let json;
+  try{json=await unpackSave(doc.data);}catch(e){HOOK.toast('Could not read the cloud save: '+e.message);return false;}
+  const prev=((saveSummary(json)||{}).when)||doc.saved||Date.now();
+  try{loadFrom(json);}catch(e){alert('The cloud save could not be loaded ('+e.message+').');return false;}
+  CL.known=doc.updateTime;CL.lastUp=Date.now();CL.lastSync=Date.now();CL.status='synced';CL.conflict=null;CL.pendingLocal=null;clSave();
+  closeModal();startUI();const away=Date.now()-prev;
+  HOOK.log(`☁ Loaded your cloud save (last played on <b>${esc(doc.dname)}</b>). Welcome, <b>${esc(G.char.name)}</b>.`,'sys');
+  if(G.opts.offline&&away>60000)offlineCatchUp(away,true);else{try{localStorage.setItem(SAVE_KEY,JSON.stringify(G));}catch(e){}}
+  return true;}
+function conflictModal(doc,localRaw){CL.conflict=doc;CL.status='conflict';
+  const L=localRaw?saveSummary(localRaw):(G?{name:G.char.name,lv:G.char.level,rb:G.rebirths,when:Date.now()}:null)||{name:'?',lv:0,rb:0,when:0};
+  const card=(t,s,dev,when)=>`<div class="box col" style="flex:1;min-width:180px"><div class="wsub" style="margin:0">${t}</div><div><b>${esc(s.name)}</b> · Lv ${s.lv}${s.rb?` · ${s.rb} rebirths`:''}</div><div class="dim small">${dev} · ${clWhen(when)}</div></div>`;
+  openModal(`<h3>☁ Which save should we keep?</h3><p class="small">Your account has a save from <b>${esc(doc.dname)}</b>, and this device has a different one. Pick the one to keep; the other gets replaced.</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap">${card('☁ Cloud save',{name:doc.name,lv:doc.lv,rb:doc.rb},esc(doc.dname),doc.saved)}${card('📱 This device',L,'here',L.when)}</div>
+   <div class="btnrow"><button class="mbtn big orange" data-a="cpick" data-v="cloud">Use the cloud save</button><button class="mbtn big" data-a="cpick" data-v="local">Keep this device's save</button></div>
+   <p class="small dim">Tip: usually you want the save with the higher level or the later time.</p>`);UI.modalLock=true;clRefresh();}
+async function cloudPick(v){const doc=CL.conflict;if(!doc)return closeModal();
+  if(v==='cloud'){CL.conflict=null;if(!(await loadCloud(doc))){CL.conflict=doc;}return;}
+  CL.conflict=null;CL.known=doc.updateTime;clSave();
+  if(!G&&CL.pendingLocal){const raw=CL.pendingLocal;CL.pendingLocal=null;UI.modalLock=false;closeModal();bootLocal(raw,true);}else closeModal();
+  CL.lastTry=0;if(!UI.catching)cloudPush();HOOK.toast('☁ Keeping this device\'s save. Uploading it now.');}
+function cloudSignOut(){CL.auth=null;CL.status='';CL.conflict=null;clSave();clRefresh();}
+function acctModal(mode,user,msg){UI.acMode=mode==='create'?'create':'signin';const cr=UI.acMode==='create',welcome=mode==='welcome';
+  openModal(`${G?'<button class="x" data-a="close">✕</button>':''}<h3>${welcome?'⚔ Welcome to Battle <i>without</i> End':'☁ Your BWE account'}</h3>
+   <p class="small">${welcome?'Sign in to pick up your save from another device, or create an account so the same hero follows you between your phone and PC.':'Sign in to play one save on your phone and PC. It syncs every minute and whenever you switch devices.'}</p>
+   ${msg?`<p class="small" style="color:#ffcc66">${esc(msg)}</p>`:''}
+   <div class="btnrow"><button type="button" class="mbtn ${cr?'':'orange'}" data-a="acmode" data-v="signin">Sign in</button><button type="button" class="mbtn ${cr?'orange':''}" data-a="acmode" data-v="create">Create account</button></div>
+   <form id="acForm" onsubmit="return false" autocomplete="on">
+    <label class="lbl" for="acUser">Username</label><input id="acUser" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" value="${esc(user||'')}" placeholder="e.g. nelson">
+    <label class="lbl" for="acPass">Password</label><input id="acPass" name="password" type="password" autocomplete="${cr?'new-password':'current-password'}" placeholder="6+ characters">
+    ${cr?'<label class="lbl" for="acPass2">Password again</label><input id="acPass2" name="password2" type="password" autocomplete="new-password">':''}
+    <div id="acErr" class="small" style="color:#ff8a8a;min-height:1.3em;margin-top:6px"></div>
+    <div class="btnrow"><button type="submit" class="mbtn big orange" data-a="acgo">${cr?'Create account':'Sign in'}</button>${G?'<button type="button" class="mbtn" data-a="acskip">Not now</button>':'<button type="button" class="mbtn" data-a="acskip">Play without an account</button>'}</div>
+   </form>
+   <p class="small dim">Username: 3–20 letters, numbers, dots, dashes or underscores. There's no password reset, so let your browser or phone save the password when it offers.</p>`);
+  UI.modalLock=!G;}
+async function acctSubmit(){const mode=UI.acMode,u=(($('acUser')||{}).value||'').trim().toLowerCase(),p=($('acPass')||{}).value||'',err=m=>{const e=$('acErr');if(e)e.textContent=m;};
+  if(!/^[a-z0-9_.-]{3,20}$/.test(u))return err('Username: 3–20 letters, numbers, dots, dashes or underscores.');
+  if(p.length<6)return err('Password needs at least 6 characters.');
+  if(mode==='create'&&p!==(($('acPass2')||{}).value||''))return err("The two passwords don't match.");
+  const b=document.querySelector('[data-a=acgo]'),label=b?b.textContent:'';if(b){b.disabled=true;b.textContent=mode==='create'?'Creating…':'Signing in…';}
+  try{const r=await authReq(mode==='create'?'signUp':'signInWithPassword',{email:u+FB.dom,password:p,returnSecureToken:true});
+    if(CL.uid!==r.localId){CL.known=null;CL.lastUp=0;CL.lastSync=0;}
+    CL.auth={u,uid:r.localId,rt:r.refreshToken,idt:r.idToken,exp:Date.now()+(+r.expiresIn||3600)*1000};CL.uid=r.localId;CL.status='syncing';clSave();
+    try{localStorage.removeItem('bwe_cloud_noask');}catch(e){}
+    await afterLogin(mode);}
+  catch(e){err(/fetch|network|load failed/i.test(e.message)?"Couldn't reach the server. Check your connection and try again.":e.message);if(b){b.disabled=false;b.textContent=label;}}}
+async function afterLogin(mode){let doc=null;
+  try{doc=await cloudGet();}catch(e){UI.modalLock=false;closeModal();HOOK.toast('Signed in. The cloud save will sync shortly.');if(!G)createModal();return;}
+  if(!doc){if(G){UI.modalLock=false;closeModal();await cloudPush();HOOK.toast(`☁ Signed in as ${CL.auth.u}. Your save is now in the cloud.`);}
+    else{createModal();HOOK.toast(mode==='create'?'Account ready! Make your hero; it syncs automatically.':'Signed in. No cloud save yet, so make your hero.');}return;}
+  if(!G){if(await loadCloud(doc))HOOK.toast(`☁ Welcome back, ${CL.auth.u}!`);return;}
+  if(doc.device===CL.dev){CL.known=doc.updateTime;closeModal();cloudPush();return;}
+  conflictModal(doc,null);}
+async function cloudSyncNow(){if(!CL.auth)return acctModal('signin');if(CL.conflict)return conflictModal(CL.conflict,null);
+  HOOK.toast('☁ Syncing…');
+  try{const doc=await cloudGet();if(doc&&doc.updateTime!==CL.known&&doc.device!==CL.dev){conflictModal(doc,null);return;}if(doc)CL.known=doc.updateTime;else CL.known=null;}
+  catch(e){CL.status=CL.auth?'offline':'';clRefresh();return HOOK.toast(CL.auth?"Couldn't reach the cloud. Check your connection.":'Please sign in again.');}
+  CL.lastTry=0;const ok=await cloudPush();HOOK.toast(ok?'☁ Synced.':"Couldn't sync right now. It will retry automatically.");}
+function cloudSection(){
+  if(!CL.auth)return `<div class="wsub">☁ Account &amp; cloud save</div><div class="dim small">Not signed in. Sign in to play the same save on your phone and PC.</div><div class="btnrow"><button class="mbtn orange" data-a="acct" data-v="signin">Sign in</button><button class="mbtn" data-a="acct" data-v="create">Create account</button></div>`;
+  const st=CL.conflict?'⚠ waiting for you to pick a save':CL.status==='syncing'?'syncing…':CL.status==='offline'?'offline, will retry':CL.lastSync?'synced at '+new Date(CL.lastSync).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'not synced yet';
+  return `<div class="wsub">☁ Account &amp; cloud save</div><div class="small">Signed in as <b>${esc(CL.auth.u)}</b> · <span class="dim">${st}</span></div><div class="btnrow"><button class="mbtn green" data-a="csync">☁ Sync now</button><button class="mbtn" data-a="csignout">Sign out</button></div>`;}
+Object.assign(ACT,{
+  acct:v=>acctModal(v||'signin'),
+  acmode:v=>{const u=$('acUser');acctModal(v,u?u.value:'');},
+  acgo:()=>acctSubmit(),
+  acskip:()=>{try{localStorage.setItem('bwe_cloud_noask','1');}catch(e){}if(G){closeModal();HOOK.toast('You can sign in any time from System.');}else createModal();},
+  csync:()=>cloudSyncNow(),
+  csignout:()=>{if(!confirm('Sign out? Your save stays on this device but stops syncing.'))return;cloudSignOut();HOOK.toast('Signed out.');},
+  cpick:v=>cloudPick(v)
+});
+/* only the device you're actually using uploads on a timer, so a PC left open never fights your phone */
+setInterval(()=>{if(CL.auth&&G&&!document.hidden&&!CL.conflict&&!UI.catching&&!CL.busy&&Date.now()-CL.lastInput<10*60000&&Date.now()-(CL.lastTry||0)>=60000)cloudPush();},5000);
+['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{const idle=Date.now()-CL.lastInput>120000;CL.lastInput=Date.now();if(idle&&CL.auth&&G)cloudCheck();},{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cloudBeacon();else setTimeout(cloudCheck,400);});
+window.addEventListener('pagehide',cloudBeacon);
+window.addEventListener('online',()=>{if(CL.auth&&G){CL.lastTry=0;}});
+function bootLocal(raw,quiet){
+  if(raw){try{const prev=JSON.parse(raw).lastSave||Date.now();loadFrom(raw);startUI();const away=Date.now()-prev;HOOK.log(`Welcome back, <b>${esc(G.char.name)}</b>.`,'sys');
+      if(G.opts.offline&&away>60000)offlineCatchUp(away,true);
+      if(!quiet&&!CL.auth&&!clNoAsk())setTimeout(()=>{if($('modal').hidden&&!CL.auth&&G)acctModal('signin',null,'Sign in (or create an account) to keep this save in sync between your phone and PC.');},1500);
+      return true;}
+    catch(e){console.error(e);alert('Your save could not be loaded ('+e.message+'). Starting fresh; the old save is kept as '+SAVE_KEY+'_broken.');try{localStorage.setItem(SAVE_KEY+'_broken',raw);}catch(_){}}}
+  if(!CL.auth&&!clNoAsk())acctModal('welcome');else createModal();return false;}
+async function cloudBoot(raw){openModal(`<h3>☁ Syncing your save…</h3><p class="small dim">Signed in as ${esc(CL.auth.u)}</p>`);UI.modalLock=true;
+  let doc;
+  try{doc=await Promise.race([cloudGet(),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),9000))]);}
+  catch(e){UI.modalLock=false;closeModal();CL.status=CL.auth?'offline':'';
+    if(!CL.auth){if(raw){bootLocal(raw,true);acctModal('signin',null,'Your sign-in expired. Please sign in again to keep syncing.');}else acctModal('welcome',null,'Your sign-in expired. Please sign in again.');return;}
+    bootLocal(raw,true);if(raw)HOOK.toast("Couldn't reach the cloud, so you're on this device's save. It syncs when you're back online.");return;}
+  UI.modalLock=false;closeModal();
+  if(!doc){bootLocal(raw,true);CL.known=null;CL.lastTry=0;return;}
+  if(!raw){await loadCloud(doc);return;}
+  if(doc.updateTime===CL.known||doc.device===CL.dev){CL.known=doc.updateTime;clSave();bootLocal(raw,true);CL.lastTry=0;return;}
+  const L=saveSummary(raw),dirty=!L||!CL.lastUp||(L.when-CL.lastUp>120000);
+  if(!dirty){await loadCloud(doc);return;}
+  CL.pendingLocal=raw;conflictModal(doc,raw);}
 (function boot(){
   let raw=null;try{raw=localStorage.getItem(SAVE_KEY);}catch(e){}
-  if(raw){try{const prev=JSON.parse(raw).lastSave||Date.now();loadFrom(raw);startUI();const away=Date.now()-prev;HOOK.log(`Welcome back, <b>${esc(G.char.name)}</b>.`,'sys');
-      if(G.opts.offline&&away>60000)offlineCatchUp(away,true);return;}
-    catch(e){console.error(e);alert('Your save could not be loaded ('+e.message+'). Starting fresh; the old save is kept as '+SAVE_KEY+'_broken.');try{localStorage.setItem(SAVE_KEY+'_broken',raw);}catch(_){}}}
-  createModal();
+  if(CL.auth&&navigator.onLine!==false){cloudBoot(raw);return;}
+  bootLocal(raw,false);
 })();
 
 </script>
