@@ -440,7 +440,7 @@ html{-webkit-text-size-adjust:100%}button,.tn,.cell,[data-a]{touch-action:manipu
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="stickerOL" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="d"/><feFlood flood-color="#3a2418"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
 <div id="app">
-  <header id="top"><div class="logo" title="build Dec 25, 11:56 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 25, 11:56 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
+  <header id="top"><div class="logo" title="build Dec 25, 12:00 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 25, 12:00 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
   <main id="main">
     <aside id="left" class="win"><div class="wt">CHARACTER</div><div id="charBody"></div></aside>
     <section id="center"><div id="stage"></div><div id="chat"><div class="ct">BATTLE LOG</div><div id="log"></div></div></section>
@@ -3076,6 +3076,7 @@ function tabOptions(){
   const o=G.opts,tg=(k,l,d)=>`<label class="opt"><input type="checkbox" data-a="opt" data-v="${k}" ${o[k]?'checked':''}><span><b>${l}</b><br><span class="dim small">${d}</span></span></label>`;
   return `<div class="tabhead"><div>System</div><div class="dim small">Autosave every 15 s · last ${new Date(G.lastSave).toLocaleTimeString()}</div></div>
    <div class="btnrow"><button class="mbtn green" data-a="save">💾 Save</button><button class="mbtn" data-a="download">⬇ Download save</button><button class="mbtn orange" data-a="transfer">📲 Transfer save (PC ⇄ phone)</button><button class="mbtn" data-a="export">📋 Copy save code</button><button class="mbtn blue" data-a="help">❓ How to play</button></div>
+   <div class="wsub">Version</div><div class="dim small">You're running <b>${BWE_BUILD_LABEL}</b>. The game checks for a newer version when it opens and every 10 minutes while online.</div><div class="btnrow"><button class="mbtn" data-a="chkupd">🔄 Check for updates</button><button class="mbtn orange" data-a="forceupd">🧹 Force refresh (keeps your save)</button></div>
    <label class="lbl">Import save (paste code or choose file)</label><textarea id="impText" rows="3" placeholder="Paste save code"></textarea><div class="btnrow"><button class="mbtn" data-a="import">Load code</button><input type="file" id="impFile" accept=".json,.txt"></div>
    <div class="wsub">Gameplay</div>${tg('autoBoss','Auto-fight Region Boss','Challenge the boss as soon as the meter is full.')}${tg('autoRetreat','Auto-retreat','Step back one area after 3 defeats in a row.')}${tg('autoAdvance','Auto-advance','After a boss win with no defeats in 25 fights, move to the next area.')}${tg('offline','Offline progress','Simulate every battle while the game is closed, with no time limit.')}${tg('autoReveal','Auto-reveal potential','Drops arrive with potential already revealed (no reveal fee).')}
    <div class="wsub">Display</div>${tg('vfx','Battle effects','Skill effects, screen shake and flashes.')}${tg('compactLog','Compact log','Only encounters, rewards and loot.')}
@@ -3276,7 +3277,7 @@ const ACT={
   cosbuy:v=>{const c=COS_BY[v];if(cosBuy(v)){HOOK.toast(`🎀 Bought ${c.n}! Wear it from Equipment → Cosmetic.`);HOOK.log(`🎀 Bought cosmetic <b>${esc(c.n)}</b>.`,'sys');saveGame();}},
   cosfilter:v=>{UI.cosFilter=v;},
   coshide:(v,el)=>{cosState()[v]=el.checked;UI.heroKey='';UI.d.hero=1;UI.d.tabNow=1;saveGame();},
-  save:()=>{saveGame();HOOK.toast('Game saved.');},
+  save:()=>{saveGame();HOOK.toast('Game saved.');},chkupd:()=>checkUpdate(true),forceupd:()=>{HOOK.toast('Refreshing… your save is kept.');setTimeout(forceUpdate,300);},
   download:()=>{const blob=new Blob([serialize()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`BattleWithoutEnd_${G.char.name.replace(/[^\w-]/g,'')}_${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);},
   export:async()=>{const code=await packSave();(navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(()=>HOOK.toast('Save code copied.')).catch(()=>{$('impText').value=code;$('impText').select();HOOK.toast('Save code is in the box below.');});},
   import:()=>importText($('impText').value),help:()=>helpModal(),
@@ -3332,7 +3333,29 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame();
 window.addEventListener('beforeunload',saveGame);window.addEventListener('pagehide',saveGame);
 /* installed web app (iPhone home screen / PWA): keep storage, work offline */
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
+/* ---------- updates: ask the server which build is current (bypassing every cache) ---------- */
+const BWE_BUILD='20261225-120051',BWE_BUILD_LABEL='build Dec 25, 12:00 PT';
+const ONLINE_COPY=/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'||location.hostname==='localhost';
+let UPD_SHOWN=false;
+async function checkUpdate(manual){
+  if(!/^https?:$/.test(location.protocol)){if(manual)HOOK.toast(`This is the game file on your PC, so it always runs the copy in your folder (${BWE_BUILD_LABEL}).`);return;}
+  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
+    if(j.id&&j.id!==BWE_BUILD){if(!UPD_SHOWN)showUpdateBar(j);if(manual)HOOK.toast(`A newer version is ready (${j.build}).`);}
+    else if(manual)HOOK.toast(`You're on the latest version (${BWE_BUILD_LABEL}).`);}
+  catch(e){if(manual)HOOK.toast("Couldn't reach the server to check for updates. Check your connection.");}}
+function showUpdateBar(j){UPD_SHOWN=true;const d=document.createElement('div');d.id='updBar';
+  d.style.cssText='position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:9999;background:#2a1a5e;color:#fff;border:2px solid #ffcc33;border-radius:12px;padding:8px 12px;font:600 13px system-ui;display:flex;gap:10px;align-items:center;box-shadow:0 4px 16px #0006;max-width:94vw';
+  d.innerHTML=`<span>✨ A new version is ready (${esc(j.build||'')}).</span><button class="mbtn orange" data-a="forceupd">Update now</button><button class="mbtn" onclick="this.parentNode.remove()">Later</button>`;document.body.appendChild(d);}
+/* clears the app's offline copy (never the save) and reloads straight from the server */
+async function forceUpdate(){saveGame();
+  if(!/^https?:$/.test(location.protocol)){location.reload();return;}
+  try{const regs=navigator.serviceWorker&&navigator.serviceWorker.getRegistrations?await navigator.serviceWorker.getRegistrations():[];await Promise.all(regs.map(r=>r.unregister()));}catch(e){}
+  try{const ks=await caches.keys();await Promise.all(ks.filter(k=>k!=='bwe-art').map(k=>caches.delete(k)));}catch(e){}
+  location.replace(location.pathname+'?v='+Date.now());}
+if(/[?&]v=\d+/.test(location.search))try{history.replaceState(null,'',location.pathname);}catch(e){}
+setTimeout(()=>checkUpdate(false),3000);setInterval(()=>checkUpdate(false),10*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false);});
 window.addEventListener('resize',()=>{if(G)renderMNav();});
 ART.setOnAsset(()=>{for(const k in THUMB)delete THUMB[k];UI.sceneKey='';UI.monKey=null;const pb=$('petBox');if(pb)delete pb.dataset.k;if(typeof G!=='undefined'&&G){UI.d.scene=1;UI.d.monster=1;UI.d.tabNow=1;}});
 (function boot(){
