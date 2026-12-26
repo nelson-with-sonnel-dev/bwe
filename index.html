@@ -892,11 +892,20 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(1
 .msrow{display:flex;flex-wrap:wrap;gap:4px;padding:6px}.ms{display:flex;flex-direction:column;align-items:center;min-width:58px;padding:3px 4px;border:1px solid #d6dae1;border-radius:5px;background:#f4f5f7;font-size:10px;color:#7a8494;line-height:1.2;text-align:center}
 .ms b{font-size:12px;color:#4a5466}.ms.got{background:linear-gradient(#fff7d6,#ffe9a0);border-color:#d8a020;color:#6a4a00}.ms.got b{color:#a85a00}.ms.big{border-width:2px;border-color:var(--mc)}.ms.big.got{box-shadow:0 0 6px #ffb020}
 .pbase{display:inline-block;margin-left:4px;padding:0 6px;border-radius:6px;background:#eef3fa;border:1px solid #b9c8dc;color:#2a4a70;font-weight:700;font-size:10.5px;cursor:help}
+.frontier.act.a5{background:linear-gradient(90deg,#0f2a10,#3a7a1a,#0f2a10);color:#e8ffd0;border-color:#8adf4a}
+.frontier.act.a6{background:linear-gradient(90deg,#0a0614,#3a1a5a,#0a0614);color:#e0c8ff;border-color:#9a5aff}
+.frontier.act.a7{background:linear-gradient(90deg,#04203a,#0a6a8a,#04203a);color:#d8fbff;border-color:#5ad8ff}
+.frontier.act.a8{background:linear-gradient(90deg,#3a2a00,#c8901a,#fff0b0,#c8901a,#3a2a00);color:#3a2200;border-color:#ffe680;text-shadow:0 1px 0 #fff8}
+.tgrade.g9{background:linear-gradient(90deg,#1a4a0a,#7ad04a,#e8ffb0,#7ad04a,#1a4a0a);background-size:300% 100%;animation:gradmove 2s linear infinite;text-shadow:0 0 3px #000}
+.tgrade.g10{background:linear-gradient(90deg,#14062a,#7a3ad0,#ff6af0,#7a3ad0,#14062a);background-size:300% 100%;animation:gradmove 1.8s linear infinite;text-shadow:0 0 3px #000}
+.tgrade.g11{background:linear-gradient(90deg,#04203a,#3ab0ff,#ffffff,#ffe680,#04203a);background-size:300% 100%;animation:gradmove 1.6s linear infinite;text-shadow:0 0 3px #000}
+.tgrade.g12{background:linear-gradient(90deg,#ff4a4a,#ffd04a,#7aff7a,#4ad0ff,#b07aff,#ff4a4a);background-size:300% 100%;animation:gradmove 1.4s linear infinite;text-shadow:0 0 3px #000}
+.tgrade.g13{background:linear-gradient(90deg,#000,#fff,#ffe680,#fff,#000);background-size:300% 100%;animation:gradmove 1.2s linear infinite;color:#000;text-shadow:0 0 4px #fff;box-shadow:0 0 10px #ffe680}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="stickerOL" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="d"/><feFlood flood-color="#3a2418"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
 <div id="app">
-  <header id="top"><div class="logo" title="build Dec 26, 00:37 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 26, 00:37 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
+  <header id="top"><div class="logo" title="build Dec 26, 00:45 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 26, 00:45 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
   <main id="main">
     <aside id="left" class="win"><div class="wt">CHARACTER</div><div id="charBody"></div></aside>
     <section id="center"><div id="stage"></div><div id="chat"><div class="ct">BATTLE LOG</div><div id="log"></div></div></section>
@@ -1120,9 +1129,9 @@ const TOTAL_AP = SKILLS.reduce((a,s)=>a+s.cost.reduce((x,y)=>x+y,0),0);
 const SLOTS = ['ring1','face','hat','earring','pendant','ring2','eye','overall','cape','shoulder','weapon','gloves','belt','shoes','secondary'];
 const SLOT_NAMES = {ring1:'Ring',ring2:'Ring',face:'Face',eye:'Eye',hat:'Hat',earring:'Earring',pendant:'Pendant',overall:'Overall',cape:'Cape',
   shoulder:'Shoulder',weapon:'Weapon',gloves:'Gloves',belt:'Belt',shoes:'Shoes',secondary:'Secondary'};
-const LV = [1,10,20,30,40,50,60,70,80,100,110,120,130,140,160,200,210,220,230,240,250,275,285,295,305,315,325,335,345,355,365,375,385,395,405,415,425,435,445,455];
-const IP = [1,1.35,1.8,2.3,2.9,3.6,4.4,5.3,6.3,7.4,8.7,10.2,12,14.2,17,22,27,33,40,49,60,75,84.7,95.7,108.1,122.2,138.1,156.1,176.4,199.3,225.2,254.5,287.6,325.0,367.2,414.9,468.8,529.7,598.6,676.4];
-const MAXT = 39;   /* tiers 0-15 drop by region; 16-21 Ascended/Divine; 22-39 come from the Shattered Realms and the Celestial Rift */
+const LV = [1,10,20,30,40,50,60,70,80,100,110,120,130,140,160,200,210,220,230,240,250,275,285,295,305,315,325,335,345,355,365,375,385,395,405,415,425,435,445,455,465,475,485,495,505,515,525,535,545,555,565,575,585,595,605,615,625,635,645,655,665,675,685,695,705,715,725,735,745,755,765,775,785,795,805,815,825,835,845,855];
+const IP = [1,1.35,1.8,2.3,2.9,3.6,4.4,5.3,6.3,7.4,8.7,10.2,12,14.2,17,22,27,33,40,49,60,75,84.7,95.7,108.1,122.2,138.1,156.1,176.4,199.3,225.2,254.5,287.6,325.0,367.2,414.9,468.8,529.7,598.6,676.4,757.6,848.5,950.3,1064.3,1192.0,1335.1,1495.3,1674.7,1875.7,2100.8,2352.9,2635.2,2951.5,3305.6,3702.3,4146.6,4644.2,5201.5,5825.7,6524.8,7307.7,8184.6,9166.8,10266.8,11498.8,12878.7,14424.1,16155.0,18093.7,20264.9,22696.7,25420.3,28470.7,31887.2,35713.7,39999.3,44799.2,50175.1,56196.1,62939.7];
+const MAXT = 79;   /* tiers 0-15 drop by region; 16-21 Ascended/Divine; 22-39 come from the Shattered Realms and the Celestial Rift */
 // b: base stats at tier 0 (flat ones scale with IP). st: shorthand for all 4 main stats.
 const TYPES = {
   dagger:{n:'Dagger',slot:'weapon',cls:'thief',h:1,wm:1.3,ms:0,slots:8,cat:'weapon',b:{att:12,luk:2,dex:1,crit:4}},
@@ -1162,9 +1171,9 @@ const ARMOR_T=['hat','overall','cape','shoulder','gloves','belt','shoes'];
 const ACC_T=['ring','pendant','earring','face','eye'];
 const NO_SCALE=new Set(['crit','prot','boss','ied']);
 const MAT = {
-  w:['Wooden','Bronze','Iron','Steel','Azure','Silver',"Knight's",'Mithril','Elven','Dwarven','Runed','Ancient','Dragonbone','Celestial','Divine','Abyssal','Starforged','Eclipse','Primordial','Genesis','Eternal','Mythic','Ashen','Tidal','Crimson','Glass','Stormforged','Cathedral','Molten','Clockwork','Nightmare','Aurora','Crystalline','Lunar','Solar','Dreamwoven','Voidborn','Starforge','Worldtree','Origin'],
-  a:['Cloth','Leather','Studded','Chain','Azure','Silver',"Knight's",'Mithril','Elven','Dwarven','Runed','Ancient','Dragonscale','Celestial','Divine','Abyssal','Starforged','Eclipse','Primordial','Genesis','Eternal','Mythic','Ashen','Tidal','Crimson','Glass','Stormforged','Cathedral','Molten','Clockwork','Nightmare','Aurora','Crystalline','Lunar','Solar','Dreamwoven','Voidborn','Starforge','Worldtree','Origin'],
-  c:['Copper','Brass','Bronze','Iron','Azure','Jade','Gold','Pearl','Ruby','Sapphire','Emerald','Diamond','Starlight','Moonstone','Sunstone','Void','Nebula','Eclipse','Primordial','Genesis','Eternal','Mythic','Cinder','Coral','Bloodstone','Prism','Thunder','Bone','Magma','Brass','Dread','Polar','Quartz','Moonsilver','Sunfire','Dream','Null','Nova','Amber','Primal']
+  w:['Wooden','Bronze','Iron','Steel','Azure','Silver',"Knight's",'Mithril','Elven','Dwarven','Runed','Ancient','Dragonbone','Celestial','Divine','Abyssal','Starforged','Eclipse','Primordial','Genesis','Eternal','Mythic','Ashen','Tidal','Crimson','Glass','Stormforged','Cathedral','Molten','Clockwork','Nightmare','Aurora','Crystalline','Lunar','Solar','Dreamwoven','Voidborn','Starforge','Worldtree','Origin','Thunderhide','Amberfang','Titanbone','Wyrmroot','Sunscorch','Howlsteel','Emeraldmaw','Ironbark','Skyfall','Wildheart','Gloomveil','Hollowed','Catacomb','Weeping','Obsidian','Nightglass','Ravenforged','Silent','Umbral','Shadowcrown','Pearlshell','Tidewyrm','Observatory','Leviathan','Coralspire','Moonwake','Trenchborn','Starfall','Drownedstar','Maelstrom','Dawnforged','Valorous','Celestforge','Ageless','Chrono','Infinity','Pantheon','Creation','Eternity','Imperial'],
+  a:['Cloth','Leather','Studded','Chain','Azure','Silver',"Knight's",'Mithril','Elven','Dwarven','Runed','Ancient','Dragonscale','Celestial','Divine','Abyssal','Starforged','Eclipse','Primordial','Genesis','Eternal','Mythic','Ashen','Tidal','Crimson','Glass','Stormforged','Cathedral','Molten','Clockwork','Nightmare','Aurora','Crystalline','Lunar','Solar','Dreamwoven','Voidborn','Starforge','Worldtree','Origin','Thunderhide','Amberfang','Titanbone','Wyrmroot','Sunscorch','Howlsteel','Emeraldmaw','Ironbark','Skyfall','Wildheart','Gloomveil','Hollowed','Catacomb','Weeping','Obsidian','Nightglass','Ravenforged','Silent','Umbral','Shadowcrown','Pearlshell','Tidewyrm','Observatory','Leviathan','Coralspire','Moonwake','Trenchborn','Starfall','Drownedstar','Maelstrom','Dawnforged','Valorous','Celestforge','Ageless','Chrono','Infinity','Pantheon','Creation','Eternity','Imperial'],
+  c:['Copper','Brass','Bronze','Iron','Azure','Jade','Gold','Pearl','Ruby','Sapphire','Emerald','Diamond','Starlight','Moonstone','Sunstone','Void','Nebula','Eclipse','Primordial','Genesis','Eternal','Mythic','Cinder','Coral','Bloodstone','Prism','Thunder','Bone','Magma','Brass','Dread','Polar','Quartz','Moonsilver','Sunfire','Dream','Null','Nova','Amber','Primal','Thunderstone','Amber','Titanite','Rootgem','Sunshard','Moonfang','Emerald Core','Heartwood','Skystone','Wildgem','Gloomstone','Hollowgem','Bonejade','Tearstone','Obsidian','Mirrorglass','Ravenstone','Silence','Umbralite','Shadowgem','Pearl','Tideglass','Starchart','Leviathan Scale','Coral','Moonpearl','Abyssite','Starfall','Drowned Star','Stormeye','Dawnstone','Valorite','Forgefire','Agestone','Chronite','Infinitum','Godstone','Genesis Core','Eternium','Emperor Gem']
 };
 const PR = ['','Rare','Epic','Unique','Legendary'];
 /* ---- item quality: a rarity roll on every drop, from Common down to 1-in-millions Singularity ---- */
@@ -1182,7 +1191,7 @@ function qCol(it){return QUAL[qOf(it)].c;}
 function qOneIn(i,kind){const p=qOdds(kind)[i];return p>0?Math.round(1/p):Infinity;}
 function maxStars(t){return t<3?5:t<6?8:t<9?10:t<12?15:20;}
 /* item grades by tier: shown on tooltips, drive the glow on item frames */
-const GRADES=[['Novice',0],['Adept',4],['Veteran',9],['Elite',12],['Ascended',16],['Divine',19],['Transcendent',22],['Empyrean',28],['Origin',34]];
+const GRADES=[['Novice',0],['Adept',4],['Veteran',9],['Elite',12],['Ascended',16],['Divine',19],['Transcendent',22],['Empyrean',28],['Origin',34],['Primeval',40],['Voidforged',48],['Starborn',56],['Infinite',64],['Absolute',72]];
 function gradeOf(t){let g=0;for(let i=0;i<GRADES.length;i++)if(t>=GRADES[i][1])g=i;return g;}
 function gradeName(t){return GRADES[gradeOf(t)][0];}
 function tband(t){return t<3?0:t<6?1:t<14?2:3;}
@@ -1589,6 +1598,167 @@ const SPECIES = {
   'Mythic Dragon':{arch:'warrior',body:'dragon',c:['#b07aff','#4a1ab0','#7affe0']},
   'Mythic Sprite':{arch:'archer',body:'sprite',c:['#7affe0','#2aa8a0','#ff9ae0']},
   'Mythic Revenant':{arch:'warrior',body:'zombie',c:['#7a5ab0','#3a2a6a','#7affe0']},
+  /* ---- Acts V-VIII ---- */
+  'Thunder Unicorn':{arch:'mage',body:'unicorn',c:['#a8dd5f','#597e24','#b585f8']},
+  'Thunder Bear':{arch:'warrior',body:'bear',c:['#89dd5f','#427e24','#d285f8']},
+  'Thunder Wolf':{arch:'beast',body:'wolf',c:['#5fdd5f','#247e24','#f885f8']},
+  'Thunder Spider':{arch:'archer',body:'spider',c:['#5fdd89','#247e42','#f885d2']},
+  'Amber Fox':{arch:'beast',body:'fox',c:['#dd935f','#7e4a24','#85c8f8']},
+  'Amber Spider':{arch:'archer',body:'spider',c:['#ddb35f','#7e6024','#85acf8']},
+  'Amber Drake':{arch:'warrior',body:'dragon',c:['#dddd5f','#7e7e24','#8585f8']},
+  'Amber Wolf':{arch:'beast',body:'wolf',c:['#b3dd5f','#607e24','#ac85f8']},
+  'Titan Golem':{arch:'protector',body:'ruin',c:['#dd7e5f','#7e3b24','#85dbf8']},
+  'Titan Wolf':{arch:'beast',body:'wolf',c:['#dd9e5f','#7e5124','#85bff8']},
+  'Titan Unicorn':{arch:'mage',body:'unicorn',c:['#ddc85f','#7e6f24','#8599f8']},
+  'Titan Bear':{arch:'warrior',body:'bear',c:['#c8dd5f','#6f7e24','#9885f8']},
+  'Wyrm Bear':{arch:'warrior',body:'bear',c:['#7edd5f','#3b7e24','#db85f8']},
+  'Wyrm Golem':{arch:'protector',body:'ruin',c:['#5fdd5f','#247e24','#f885f8']},
+  'Wyrm Shroom':{arch:'protector',body:'mushroom',c:['#5fdd89','#247e42','#f885d2']},
+  'Wyrm Unicorn':{arch:'mage',body:'unicorn',c:['#5fddb3','#247e60','#f885ac']},
+  'Sunscorch Wolf':{arch:'beast',body:'wolf',c:['#dd895f','#7e4224','#85d2f8']},
+  'Sunscorch Fox':{arch:'beast',body:'fox',c:['#dda85f','#7e5924','#85b5f8']},
+  'Sunscorch Unicorn':{arch:'mage',body:'unicorn',c:['#ddd25f','#7e7724','#858ff8']},
+  'Sunscorch Golem':{arch:'protector',body:'ruin',c:['#bddd5f','#687e24','#a285f8']},
+  'Howling Shroom':{arch:'protector',body:'mushroom',c:['#5fbddd','#24687e','#f8a285']},
+  'Howling Spider':{arch:'archer',body:'spider',c:['#5f9edd','#24517e','#f8bf85']},
+  'Howling Drake':{arch:'warrior',body:'dragon',c:['#5f74dd','#24337e','#f8e585']},
+  'Howling Golem':{arch:'protector',body:'ruin',c:['#745fdd','#33247e','#e5f885']},
+  'Emerald Golem':{arch:'protector',body:'ruin',c:['#5fdd69','#247e2c','#f885ef']},
+  'Emerald Fox':{arch:'beast',body:'fox',c:['#5fdd89','#247e42','#f885d2']},
+  'Emerald Drake':{arch:'warrior',body:'dragon',c:['#5fddb3','#247e60','#f885ac']},
+  'Emerald Wolf':{arch:'beast',body:'wolf',c:['#5fdddd','#247e7e','#f88585']},
+  'Ironbark Fox':{arch:'beast',body:'fox',c:['#bddd5f','#687e24','#a285f8']},
+  'Ironbark Golem':{arch:'protector',body:'ruin',c:['#9edd5f','#517e24','#bf85f8']},
+  'Ironbark Drake':{arch:'warrior',body:'dragon',c:['#74dd5f','#337e24','#e585f8']},
+  'Ironbark Unicorn':{arch:'mage',body:'unicorn',c:['#5fdd74','#247e33','#f885e5']},
+  'Skyfall Golem':{arch:'protector',body:'ruin',c:['#5fd2dd','#24777e','#f88f85']},
+  'Skyfall Drake':{arch:'warrior',body:'dragon',c:['#5fb3dd','#24607e','#f8ac85']},
+  'Skyfall Bear':{arch:'warrior',body:'bear',c:['#5f89dd','#24427e','#f8d285']},
+  'Skyfall Unicorn':{arch:'mage',body:'unicorn',c:['#5f5fdd','#24247e','#f8f885']},
+  'Wildheart Unicorn':{arch:'mage',body:'unicorn',c:['#93dd5f','#4a7e24','#c885f8']},
+  'Wildheart Bear':{arch:'warrior',body:'bear',c:['#74dd5f','#337e24','#e585f8']},
+  'Wildheart Golem':{arch:'protector',body:'ruin',c:['#5fdd74','#247e33','#f885e5']},
+  'Wildheart Fox':{arch:'beast',body:'fox',c:['#5fdd9e','#247e51','#f885bf']},
+  'Gloom Goblin':{arch:'warrior',body:'goblin',c:['#695fdd','#2c247e','#eff885']},
+  'Gloom Drake':{arch:'warrior',body:'dragon',c:['#895fdd','#42247e','#d2f885']},
+  'Gloom Knight':{arch:'warrior',body:'skeleton',c:['#b35fdd','#60247e','#acf885']},
+  'Gloom Sprite':{arch:'mage',body:'sprite',c:['#dd5fdd','#7e247e','#85f885']},
+  'Hollow Knight':{arch:'warrior',body:'skeleton',c:['#935fdd','#4a247e','#c8f885']},
+  'Hollow Golem':{arch:'protector',body:'ruin',c:['#b35fdd','#60247e','#acf885']},
+  'Hollow Goblin':{arch:'warrior',body:'goblin',c:['#dd5fdd','#7e247e','#85f885']},
+  'Hollow Rat':{arch:'beast',body:'rat',c:['#dd5fb3','#7e2460','#85f8ac']},
+  'Catacomb Drake':{arch:'warrior',body:'dragon',c:['#dd7e5f','#7e3b24','#85dbf8']},
+  'Catacomb Rat':{arch:'beast',body:'rat',c:['#dd9e5f','#7e5124','#85bff8']},
+  'Catacomb Wraith':{arch:'mage',body:'zombie',c:['#ddc85f','#7e6f24','#8599f8']},
+  'Catacomb Sprite':{arch:'mage',body:'sprite',c:['#c8dd5f','#6f7e24','#9885f8']},
+  'Weeping Knight':{arch:'warrior',body:'skeleton',c:['#bd5fdd','#68247e','#a2f885']},
+  'Weeping Goblin':{arch:'warrior',body:'goblin',c:['#dd5fdd','#7e247e','#85f885']},
+  'Weeping Rat':{arch:'beast',body:'rat',c:['#dd5fb3','#7e2460','#85f8ac']},
+  'Weeping Sprite':{arch:'mage',body:'sprite',c:['#dd5f89','#7e2442','#85f8d2']},
+  'Obsidian Golem':{arch:'protector',body:'ruin',c:['#7e5fdd','#3b247e','#dbf885']},
+  'Obsidian Sprite':{arch:'mage',body:'sprite',c:['#9e5fdd','#51247e','#bff885']},
+  'Obsidian Spider':{arch:'archer',body:'spider',c:['#c85fdd','#6f247e','#99f885']},
+  'Obsidian Knight':{arch:'warrior',body:'skeleton',c:['#dd5fc8','#7e246f','#85f899']},
+  'Mirror Knight':{arch:'warrior',body:'skeleton',c:['#5f7edd','#243b7e','#f8db85']},
+  'Mirror Drake':{arch:'warrior',body:'dragon',c:['#5f5fdd','#24247e','#f8f885']},
+  'Mirror Wraith':{arch:'mage',body:'zombie',c:['#895fdd','#42247e','#d2f885']},
+  'Mirror Sprite':{arch:'mage',body:'sprite',c:['#b35fdd','#60247e','#acf885']},
+  'Raven Rat':{arch:'beast',body:'rat',c:['#5f69dd','#242c7e','#f8ef85']},
+  'Raven Spider':{arch:'archer',body:'spider',c:['#745fdd','#33247e','#e5f885']},
+  'Raven Drake':{arch:'warrior',body:'dragon',c:['#9e5fdd','#51247e','#bff885']},
+  'Raven Wraith':{arch:'mage',body:'zombie',c:['#c85fdd','#6f247e','#99f885']},
+  'Silent Sprite':{arch:'mage',body:'sprite',c:['#745fdd','#33247e','#e5f885']},
+  'Silent Goblin':{arch:'warrior',body:'goblin',c:['#935fdd','#4a247e','#c8f885']},
+  'Silent Knight':{arch:'warrior',body:'skeleton',c:['#bd5fdd','#68247e','#a2f885']},
+  'Silent Spider':{arch:'archer',body:'spider',c:['#dd5fd2','#7e2477','#85f88f']},
+  'Umbral Spider':{arch:'archer',body:'spider',c:['#a85fdd','#59247e','#b5f885']},
+  'Umbral Golem':{arch:'protector',body:'ruin',c:['#c85fdd','#6f247e','#99f885']},
+  'Umbral Drake':{arch:'warrior',body:'dragon',c:['#dd5fc8','#7e246f','#85f899']},
+  'Umbral Goblin':{arch:'warrior',body:'goblin',c:['#dd5f9e','#7e2451','#85f8bf']},
+  'Shadow Wraith':{arch:'mage',body:'zombie',c:['#895fdd','#42247e','#d2f885']},
+  'Shadow Goblin':{arch:'warrior',body:'goblin',c:['#a85fdd','#59247e','#b5f885']},
+  'Shadow Spider':{arch:'archer',body:'spider',c:['#d25fdd','#76247e','#8ff885']},
+  'Shadow Knight':{arch:'warrior',body:'skeleton',c:['#dd5fbd','#7e2468','#85f8a2']},
+  'Pearl Fox':{arch:'beast',body:'fox',c:['#5fddbd','#247e68','#f885a2']},
+  'Pearl Sprite':{arch:'mage',body:'sprite',c:['#5fdddd','#247e7e','#f88585']},
+  'Pearl Golem':{arch:'protector',body:'ruin',c:['#5fb3dd','#24607e','#f8ac85']},
+  'Pearl Unicorn':{arch:'mage',body:'unicorn',c:['#5f89dd','#24427e','#f8d285']},
+  'Tide Wraith':{arch:'mage',body:'zombie',c:['#5fddd2','#247e77','#f8858f']},
+  'Tide Slime':{arch:'mage',body:'slime',c:['#5fc8dd','#246f7e','#f89985']},
+  'Tide Fox':{arch:'beast',body:'fox',c:['#5f9edd','#24517e','#f8bf85']},
+  'Tide Sprite':{arch:'mage',body:'sprite',c:['#5f74dd','#24337e','#f8e585']},
+  'Starkeeper Unicorn':{arch:'mage',body:'unicorn',c:['#5fb3dd','#24607e','#f8ac85']},
+  'Starkeeper Drake':{arch:'warrior',body:'dragon',c:['#5f93dd','#244a7e','#f8c885']},
+  'Starkeeper Wraith':{arch:'mage',body:'zombie',c:['#5f69dd','#242c7e','#f8ef85']},
+  'Starkeeper Fox':{arch:'beast',body:'fox',c:['#7e5fdd','#3b247e','#dbf885']},
+  'Leviathan Slime':{arch:'mage',body:'slime',c:['#5fd2dd','#24777e','#f88f85']},
+  'Leviathan Spider':{arch:'archer',body:'spider',c:['#5fb3dd','#24607e','#f8ac85']},
+  'Leviathan Drake':{arch:'warrior',body:'dragon',c:['#5f89dd','#24427e','#f8d285']},
+  'Leviathan Unicorn':{arch:'mage',body:'unicorn',c:['#5f5fdd','#24247e','#f8f885']},
+  'Coral Fox':{arch:'beast',body:'fox',c:['#dd5f93','#7e244a','#85f8c8']},
+  'Coral Golem':{arch:'protector',body:'ruin',c:['#dd5f74','#7e2433','#85f8e5']},
+  'Coral Sprite':{arch:'mage',body:'sprite',c:['#dd745f','#7e3324','#85e5f8']},
+  'Coral Wraith':{arch:'mage',body:'zombie',c:['#dd9e5f','#7e5124','#85bff8']},
+  'Moonwake Drake':{arch:'warrior',body:'dragon',c:['#5f9edd','#24517e','#f8bf85']},
+  'Moonwake Golem':{arch:'protector',body:'ruin',c:['#5f7edd','#243b7e','#f8db85']},
+  'Moonwake Spider':{arch:'archer',body:'spider',c:['#695fdd','#2c247e','#eff885']},
+  'Moonwake Fox':{arch:'beast',body:'fox',c:['#935fdd','#4a247e','#c8f885']},
+  'Trench Fox':{arch:'beast',body:'fox',c:['#5f89dd','#24427e','#f8d285']},
+  'Trench Golem':{arch:'protector',body:'ruin',c:['#5f69dd','#242c7e','#f8ef85']},
+  'Trench Sprite':{arch:'mage',body:'sprite',c:['#7e5fdd','#3b247e','#dbf885']},
+  'Trench Spider':{arch:'archer',body:'spider',c:['#a85fdd','#59247e','#b5f885']},
+  'Starfall Drake':{arch:'warrior',body:'dragon',c:['#dd9e5f','#7e5124','#85bff8']},
+  'Starfall Sprite':{arch:'mage',body:'sprite',c:['#ddbd5f','#7e6824','#85a2f8']},
+  'Starfall Fox':{arch:'beast',body:'fox',c:['#d2dd5f','#777e24','#8f85f8']},
+  'Starfall Unicorn':{arch:'mage',body:'unicorn',c:['#a8dd5f','#597e24','#b585f8']},
+  'Drowned Fox':{arch:'beast',body:'fox',c:['#5f74dd','#24337e','#f8e585']},
+  'Drowned Sprite':{arch:'mage',body:'sprite',c:['#695fdd','#2c247e','#eff885']},
+  'Drowned Golem':{arch:'protector',body:'ruin',c:['#935fdd','#4a247e','#c8f885']},
+  'Drowned Unicorn':{arch:'mage',body:'unicorn',c:['#bd5fdd','#68247e','#a2f885']},
+  'Maelstrom Wraith':{arch:'mage',body:'zombie',c:['#5fdddd','#247e7e','#f88585']},
+  'Maelstrom Slime':{arch:'mage',body:'slime',c:['#5fbddd','#24687e','#f8a285']},
+  'Maelstrom Fox':{arch:'beast',body:'fox',c:['#5f93dd','#244a7e','#f8c885']},
+  'Maelstrom Sprite':{arch:'mage',body:'sprite',c:['#5f69dd','#242c7e','#f8ef85']},
+  'Dawn Drake':{arch:'warrior',body:'dragon',c:['#dd9e5f','#7e5124','#85bff8']},
+  'Dawn Goblin':{arch:'warrior',body:'goblin',c:['#ddbd5f','#7e6824','#85a2f8']},
+  'Dawn Slime':{arch:'mage',body:'slime',c:['#d2dd5f','#777e24','#8f85f8']},
+  'Dawn Bear':{arch:'warrior',body:'bear',c:['#a8dd5f','#597e24','#b585f8']},
+  'Valor Bear':{arch:'warrior',body:'bear',c:['#dd7e5f','#7e3b24','#85dbf8']},
+  'Valor Goblin':{arch:'warrior',body:'goblin',c:['#dd9e5f','#7e5124','#85bff8']},
+  'Valor Knight':{arch:'warrior',body:'skeleton',c:['#ddc85f','#7e6f24','#8599f8']},
+  'Valor Golem':{arch:'protector',body:'ruin',c:['#c8dd5f','#6f7e24','#9885f8']},
+  'Starforge Golem':{arch:'protector',body:'ruin',c:['#dd695f','#7e2c24','#85eff8']},
+  'Starforge Unicorn':{arch:'mage',body:'unicorn',c:['#dd895f','#7e4224','#85d2f8']},
+  'Starforge Sprite':{arch:'mage',body:'sprite',c:['#ddb35f','#7e6024','#85acf8']},
+  'Starforge Bear':{arch:'warrior',body:'bear',c:['#dddd5f','#7e7e24','#8585f8']},
+  'Ageless Goblin':{arch:'warrior',body:'goblin',c:['#93dd5f','#4a7e24','#c885f8']},
+  'Ageless Drake':{arch:'warrior',body:'dragon',c:['#74dd5f','#337e24','#e585f8']},
+  'Ageless Unicorn':{arch:'mage',body:'unicorn',c:['#5fdd74','#247e33','#f885e5']},
+  'Ageless Sprite':{arch:'mage',body:'sprite',c:['#5fdd9e','#247e51','#f885bf']},
+  'Chrono Slime':{arch:'mage',body:'slime',c:['#5fdddd','#247e7e','#f88585']},
+  'Chrono Knight':{arch:'warrior',body:'skeleton',c:['#5fbddd','#24687e','#f8a285']},
+  'Chrono Bear':{arch:'warrior',body:'bear',c:['#5f93dd','#244a7e','#f8c885']},
+  'Chrono Unicorn':{arch:'mage',body:'unicorn',c:['#5f69dd','#242c7e','#f8ef85']},
+  'Infinity Golem':{arch:'protector',body:'ruin',c:['#935fdd','#4a247e','#c8f885']},
+  'Infinity Slime':{arch:'mage',body:'slime',c:['#b35fdd','#60247e','#acf885']},
+  'Infinity Sprite':{arch:'mage',body:'sprite',c:['#dd5fdd','#7e247e','#85f885']},
+  'Infinity Bear':{arch:'warrior',body:'bear',c:['#dd5fb3','#7e2460','#85f8ac']},
+  'Divine Golem':{arch:'protector',body:'ruin',c:['#dda85f','#7e5924','#85b5f8']},
+  'Divine Slime':{arch:'mage',body:'slime',c:['#ddc85f','#7e6f24','#8599f8']},
+  'Divine Unicorn':{arch:'mage',body:'unicorn',c:['#c8dd5f','#6f7e24','#9885f8']},
+  'Divine Knight':{arch:'warrior',body:'skeleton',c:['#9edd5f','#517e24','#bf85f8']},
+  'Genesis Knight':{arch:'warrior',body:'skeleton',c:['#bd5fdd','#68247e','#a2f885']},
+  'Genesis Sprite':{arch:'mage',body:'sprite',c:['#dd5fdd','#7e247e','#85f885']},
+  'Genesis Bear':{arch:'warrior',body:'bear',c:['#dd5fb3','#7e2460','#85f8ac']},
+  'Genesis Drake':{arch:'warrior',body:'dragon',c:['#dd5f89','#7e2442','#85f8d2']},
+  'Eternal Golem':{arch:'protector',body:'ruin',c:['#dd5fd2','#7e2477','#85f88f']},
+  'Eternal Goblin':{arch:'warrior',body:'goblin',c:['#dd5fb3','#7e2460','#85f8ac']},
+  'Eternal Knight':{arch:'warrior',body:'skeleton',c:['#dd5f89','#7e2442','#85f8d2']},
+  'Eternal Slime':{arch:'mage',body:'slime',c:['#dd5f5f','#7e2424','#85f8f8']},
+  'Imperial Drake':{arch:'warrior',body:'dragon',c:['#dda45f','#7e5624','#85b9f8']},
+  'Imperial Sprite':{arch:'mage',body:'sprite',c:['#ddc35f','#7e6c24','#859cf8']},
+  'Imperial Goblin':{arch:'warrior',body:'goblin',c:['#ccdd5f','#727e24','#9585f8']},
+  'Imperial Unicorn':{arch:'mage',body:'unicorn',c:['#a2dd5f','#547e24','#bb85f8']},
   /* ---- the Shattered Realms and the Celestial Rift ---- */
   'Ash Wolf':{arch:'beast',body:'wolf',c:['#8a8a8a', '#3a3a3a', '#ff6a3a']},
   'Cinder Slime':{arch:'mage',body:'slime',c:['#ff7a3a', '#8a2a1a', '#ffd04a']},
@@ -1737,7 +1907,87 @@ const MAPS = [
   {n:'World Tree Crown',cp:52509,ak:0.7,mod:15.2,theme:'worldtree',frontier:1,mobs:['Elder Treant', 'Seraph Sprite', 'Sacred Unicorn', 'Ancient Dragon'],pets:['Elder Treant', 'Seraph Sprite', 'Sacred Unicorn'],
     boss:{n:'Yggdra, the Root Mother',sp:'Elder Treant',art:'boss_guardian_of_ruins',tint:'hue-rotate(50deg) saturate(1.3) brightness(1.1)'}},
   {n:'The Origin',cp:56710,ak:0.676,mod:15.6,theme:'origin',frontier:1,mobs:['Origin Dragon', 'Origin Seraph', 'Primeval Golem', 'First Unicorn'],pets:['Origin Dragon', 'Origin Seraph', 'Primeval Golem'],
-    boss:{n:'Ouroboros, the First and Last',sp:'Origin Dragon',art:'boss_hidden',tint:'hue-rotate(200deg) saturate(2) brightness(1.3)'}}
+    boss:{n:'Ouroboros, the First and Last',sp:'Origin Dragon',art:'boss_hidden',tint:'hue-rotate(200deg) saturate(2) brightness(1.3)'}},
+  {n:'Thunderhoof Plains',cp:61001,mod:15.8,theme:'r40',frontier:1,act:'Act V · The Primal Wilds',mobs:['Thunder Unicorn', 'Thunder Bear', 'Thunder Wolf', 'Thunder Spider'],pets:['Thunder Unicorn', 'Thunder Bear', 'Thunder Wolf'],
+    boss:{n:'Thunderhoof Patriarch',sp:'Thunder Unicorn',art:'boss_goblin_warlord',tint:'hue-rotate(100deg) saturate(1.2) brightness(1.00)'}},
+  {n:'Amberfang Jungle',cp:65576,mod:16.2,theme:'r41',frontier:1,mobs:['Amber Fox', 'Amber Spider', 'Amber Drake', 'Amber Wolf'],pets:['Amber Fox', 'Amber Spider', 'Amber Drake'],
+    boss:{n:'Amberfang Matriarch',sp:'Amber Fox',art:'boss_gilded_mimic',tint:'hue-rotate(40deg) saturate(1.3) brightness(1.05)'}},
+  {n:"Titan's Spine",cp:70494,mod:16.6,theme:'r42',frontier:1,mobs:['Titan Golem', 'Titan Wolf', 'Titan Unicorn', 'Titan Bear'],pets:['Titan Golem', 'Titan Wolf', 'Titan Unicorn'],
+    boss:{n:'Spinebreaker Titan',sp:'Titan Golem',art:'boss_rift_tyrant',tint:'hue-rotate(30deg) saturate(1.4) brightness(1.10)'}},
+  {n:'Wyrmroot Marsh',cp:75781,mod:17.0,theme:'r43',frontier:1,mobs:['Wyrm Bear', 'Wyrm Golem', 'Wyrm Shroom', 'Wyrm Unicorn'],pets:['Wyrm Bear', 'Wyrm Golem', 'Wyrm Shroom'],
+    boss:{n:'Wyrmroot Ancient',sp:'Wyrm Bear',art:'boss_goblin_chieftain',tint:'hue-rotate(120deg) saturate(1.5) brightness(1.15)'}},
+  {n:'Sunscorch Mesa',cp:81465,mod:17.4,theme:'r44',frontier:1,mobs:['Sunscorch Wolf', 'Sunscorch Fox', 'Sunscorch Unicorn', 'Sunscorch Golem'],pets:['Sunscorch Wolf', 'Sunscorch Fox', 'Sunscorch Unicorn'],
+    boss:{n:'Sunscorch Colossus',sp:'Sunscorch Wolf',art:'boss_ossuary_golem',tint:'hue-rotate(35deg) saturate(1.6) brightness(1.00)'}},
+  {n:'Howling Steppe',cp:87575,mod:17.8,theme:'r45',frontier:1,mobs:['Howling Shroom', 'Howling Spider', 'Howling Drake', 'Howling Golem'],pets:['Howling Shroom', 'Howling Spider', 'Howling Drake'],
+    boss:{n:'Howlking Fenris',sp:'Howling Shroom',art:'boss_skeleton_captain',tint:'hue-rotate(210deg) saturate(1.2) brightness(1.05)'}},
+  {n:'Emerald Maw',cp:94143,mod:18.2,theme:'r46',frontier:1,mobs:['Emerald Golem', 'Emerald Fox', 'Emerald Drake', 'Emerald Wolf'],pets:['Emerald Golem', 'Emerald Fox', 'Emerald Drake'],
+    boss:{n:'Emerald Devourer',sp:'Emerald Golem',art:'boss_guardian_of_ruins',tint:'hue-rotate(140deg) saturate(1.3) brightness(1.10)'}},
+  {n:'Ironbark Grove',cp:101203,mod:18.6,theme:'r47',frontier:1,mobs:['Ironbark Fox', 'Ironbark Golem', 'Ironbark Drake', 'Ironbark Unicorn'],pets:['Ironbark Fox', 'Ironbark Golem', 'Ironbark Drake'],
+    boss:{n:'Ironbark Elder',sp:'Ironbark Fox',art:'boss_bone_lich',tint:'hue-rotate(90deg) saturate(1.4) brightness(1.15)'}},
+  {n:'Skyfall Cliffs',cp:108794,mod:19.0,theme:'r48',frontier:1,mobs:['Skyfall Golem', 'Skyfall Drake', 'Skyfall Bear', 'Skyfall Unicorn'],pets:['Skyfall Golem', 'Skyfall Drake', 'Skyfall Bear'],
+    boss:{n:'Skyfall Roc',sp:'Skyfall Golem',art:'boss_alpha_werewolf',tint:'hue-rotate(200deg) saturate(1.5) brightness(1.00)'}},
+  {n:'Heart of the Wild',cp:116953,mod:19.4,theme:'r49',frontier:1,mobs:['Wildheart Unicorn', 'Wildheart Bear', 'Wildheart Golem', 'Wildheart Fox'],pets:['Wildheart Unicorn', 'Wildheart Bear', 'Wildheart Golem'],
+    boss:{n:"Gaia's Wrath",sp:'Wildheart Unicorn',art:'boss_unicorn_sovereign',tint:'hue-rotate(110deg) saturate(1.6) brightness(1.05)'}},
+  {n:'Gloomveil Moor',cp:132011,mod:19.8,theme:'r50',frontier:1,act:'Act VI · The Shadow Realm',mobs:['Gloom Goblin', 'Gloom Drake', 'Gloom Knight', 'Gloom Sprite'],pets:['Gloom Goblin', 'Gloom Drake', 'Gloom Knight'],
+    boss:{n:'The Gloom Shepherd',sp:'Gloom Goblin',art:'boss_rat_king',tint:'hue-rotate(260deg) saturate(1.2) brightness(1.05)'}},
+  {n:'Hollow Kingdom',cp:141912,mod:20.2,theme:'r51',frontier:1,mobs:['Hollow Knight', 'Hollow Golem', 'Hollow Goblin', 'Hollow Rat'],pets:['Hollow Knight', 'Hollow Golem', 'Hollow Goblin'],
+    boss:{n:'The Hollow King',sp:'Hollow Knight',art:'boss_old_red_fox',tint:'hue-rotate(280deg) saturate(1.3) brightness(1.10)'}},
+  {n:'Ashen Catacombs',cp:152555,mod:20.6,theme:'r52',frontier:1,mobs:['Catacomb Drake', 'Catacomb Rat', 'Catacomb Wraith', 'Catacomb Sprite'],pets:['Catacomb Drake', 'Catacomb Rat', 'Catacomb Wraith'],
+    boss:{n:'Catacomb Lich',sp:'Catacomb Drake',art:'boss_sprite_monarch',tint:'hue-rotate(30deg) saturate(1.4) brightness(1.15)'}},
+  {n:'Weeping Spires',cp:163997,mod:21.0,theme:'r53',frontier:1,mobs:['Weeping Knight', 'Weeping Goblin', 'Weeping Rat', 'Weeping Sprite'],pets:['Weeping Knight', 'Weeping Goblin', 'Weeping Rat'],
+    boss:{n:'Weeping Seraph',sp:'Weeping Knight',art:'boss_giant_spider_queen',tint:'hue-rotate(300deg) saturate(1.5) brightness(1.00)'}},
+  {n:'Obsidian Labyrinth',cp:176297,mod:21.4,theme:'r54',frontier:1,mobs:['Obsidian Golem', 'Obsidian Sprite', 'Obsidian Spider', 'Obsidian Knight'],pets:['Obsidian Golem', 'Obsidian Sprite', 'Obsidian Spider'],
+    boss:{n:'Labyrinth Minotaur',sp:'Obsidian Golem',art:'boss_zombie_overlord',tint:'hue-rotate(270deg) saturate(1.6) brightness(1.05)'}},
+  {n:'Mirror of Night',cp:189519,mod:21.8,theme:'r55',frontier:1,mobs:['Mirror Knight', 'Mirror Drake', 'Mirror Wraith', 'Mirror Sprite'],pets:['Mirror Knight', 'Mirror Drake', 'Mirror Wraith'],
+    boss:{n:'Nightmirror Twin',sp:'Mirror Knight',art:'boss_grizzled_red_bear',tint:'hue-rotate(240deg) saturate(1.2) brightness(1.10)'}},
+  {n:'Ravenkeep',cp:203733,mod:22.2,theme:'r56',frontier:1,mobs:['Raven Rat', 'Raven Spider', 'Raven Drake', 'Raven Wraith'],pets:['Raven Rat', 'Raven Spider', 'Raven Drake'],
+    boss:{n:'The Raven Lord',sp:'Raven Rat',art:'boss_goblin_warlord',tint:'hue-rotate(250deg) saturate(1.3) brightness(1.15)'}},
+  {n:'The Silent Abyss',cp:219013,mod:22.6,theme:'r57',frontier:1,mobs:['Silent Sprite', 'Silent Goblin', 'Silent Knight', 'Silent Spider'],pets:['Silent Sprite', 'Silent Goblin', 'Silent Knight'],
+    boss:{n:'The Silence',sp:'Silent Sprite',art:'boss_gilded_mimic',tint:'hue-rotate(265deg) saturate(1.4) brightness(1.00)'}},
+  {n:'Umbral Citadel',cp:235439,mod:23.0,theme:'r58',frontier:1,mobs:['Umbral Spider', 'Umbral Golem', 'Umbral Drake', 'Umbral Goblin'],pets:['Umbral Spider', 'Umbral Golem', 'Umbral Drake'],
+    boss:{n:'Umbral Emperor',sp:'Umbral Spider',art:'boss_rift_tyrant',tint:'hue-rotate(290deg) saturate(1.5) brightness(1.05)'}},
+  {n:'Throne of Shadows',cp:253097,mod:23.4,theme:'r59',frontier:1,mobs:['Shadow Wraith', 'Shadow Goblin', 'Shadow Spider', 'Shadow Knight'],pets:['Shadow Wraith', 'Shadow Goblin', 'Shadow Spider'],
+    boss:{n:'Shadow Sovereign',sp:'Shadow Wraith',art:'boss_goblin_chieftain',tint:'hue-rotate(275deg) saturate(1.6) brightness(1.10)'}},
+  {n:'Pearlshore Lagoon',cp:285683,mod:23.8,theme:'r60',frontier:1,act:'Act VII · The Starlit Sea',mobs:['Pearl Fox', 'Pearl Sprite', 'Pearl Golem', 'Pearl Unicorn'],pets:['Pearl Fox', 'Pearl Sprite', 'Pearl Golem'],
+    boss:{n:'Pearl Siren',sp:'Pearl Fox',art:'boss_ossuary_golem',tint:'hue-rotate(180deg) saturate(1.2) brightness(1.10)'}},
+  {n:'Tidewyrm Reef',cp:307109,mod:24.2,theme:'r61',frontier:1,mobs:['Tide Wraith', 'Tide Slime', 'Tide Fox', 'Tide Sprite'],pets:['Tide Wraith', 'Tide Slime', 'Tide Fox'],
+    boss:{n:'Tidewyrm Queen',sp:'Tide Wraith',art:'boss_skeleton_captain',tint:'hue-rotate(190deg) saturate(1.3) brightness(1.15)'}},
+  {n:'Sunken Observatory',cp:330142,mod:24.6,theme:'r62',frontier:1,mobs:['Starkeeper Unicorn', 'Starkeeper Drake', 'Starkeeper Wraith', 'Starkeeper Fox'],pets:['Starkeeper Unicorn', 'Starkeeper Drake', 'Starkeeper Wraith'],
+    boss:{n:'Starkeeper Automaton',sp:'Starkeeper Unicorn',art:'boss_guardian_of_ruins',tint:'hue-rotate(215deg) saturate(1.4) brightness(1.00)'}},
+  {n:"Leviathan's Rest",cp:354903,mod:25.0,theme:'r63',frontier:1,mobs:['Leviathan Slime', 'Leviathan Spider', 'Leviathan Drake', 'Leviathan Unicorn'],pets:['Leviathan Slime', 'Leviathan Spider', 'Leviathan Drake'],
+    boss:{n:'Leviathan',sp:'Leviathan Slime',art:'boss_bone_lich',tint:'hue-rotate(200deg) saturate(1.5) brightness(1.05)'}},
+  {n:'Coralspire Depths',cp:381520,mod:25.4,theme:'r64',frontier:1,mobs:['Coral Fox', 'Coral Golem', 'Coral Sprite', 'Coral Wraith'],pets:['Coral Fox', 'Coral Golem', 'Coral Sprite'],
+    boss:{n:'Coralspire Hydra',sp:'Coral Fox',art:'boss_alpha_werewolf',tint:'hue-rotate(350deg) saturate(1.6) brightness(1.10)'}},
+  {n:'Moonwake Strait',cp:410134,mod:25.8,theme:'r65',frontier:1,mobs:['Moonwake Drake', 'Moonwake Golem', 'Moonwake Spider', 'Moonwake Fox'],pets:['Moonwake Drake', 'Moonwake Golem', 'Moonwake Spider'],
+    boss:{n:'Moonwake Kraken',sp:'Moonwake Drake',art:'boss_unicorn_sovereign',tint:'hue-rotate(225deg) saturate(1.2) brightness(1.15)'}},
+  {n:'Abyssal Trench',cp:440895,mod:26.2,theme:'r66',frontier:1,mobs:['Trench Fox', 'Trench Golem', 'Trench Sprite', 'Trench Spider'],pets:['Trench Fox', 'Trench Golem', 'Trench Sprite'],
+    boss:{n:'Trench Horror',sp:'Trench Fox',art:'boss_rat_king',tint:'hue-rotate(235deg) saturate(1.3) brightness(1.00)'}},
+  {n:'Starfall Archipelago',cp:473962,mod:26.6,theme:'r67',frontier:1,mobs:['Starfall Drake', 'Starfall Sprite', 'Starfall Fox', 'Starfall Unicorn'],pets:['Starfall Drake', 'Starfall Sprite', 'Starfall Fox'],
+    boss:{n:'Starfall Phoenix',sp:'Starfall Drake',art:'boss_old_red_fox',tint:'hue-rotate(45deg) saturate(1.4) brightness(1.05)'}},
+  {n:'The Drowned Stars',cp:509509,mod:27.0,theme:'r68',frontier:1,mobs:['Drowned Fox', 'Drowned Sprite', 'Drowned Golem', 'Drowned Unicorn'],pets:['Drowned Fox', 'Drowned Sprite', 'Drowned Golem'],
+    boss:{n:'The Drowned Star-God',sp:'Drowned Fox',art:'boss_sprite_monarch',tint:'hue-rotate(245deg) saturate(1.5) brightness(1.10)'}},
+  {n:'Maelstrom Eye',cp:547722,mod:27.4,theme:'r69',frontier:1,mobs:['Maelstrom Wraith', 'Maelstrom Slime', 'Maelstrom Fox', 'Maelstrom Sprite'],pets:['Maelstrom Wraith', 'Maelstrom Slime', 'Maelstrom Fox'],
+    boss:{n:'Maelstrom Titan',sp:'Maelstrom Wraith',art:'boss_giant_spider_queen',tint:'hue-rotate(195deg) saturate(1.6) brightness(1.15)'}},
+  {n:'Gates of Dawn',cp:618241,mod:27.8,theme:'r70',frontier:1,act:'Act VIII · The Throne of Eternity',mobs:['Dawn Drake', 'Dawn Goblin', 'Dawn Slime', 'Dawn Bear'],pets:['Dawn Drake', 'Dawn Goblin', 'Dawn Slime'],
+    boss:{n:'Dawn Warden',sp:'Dawn Drake',art:'boss_zombie_overlord',tint:'hue-rotate(45deg) saturate(1.2) brightness(1.15)'}},
+  {n:'Halls of Valor',cp:664609,mod:28.2,theme:'r71',frontier:1,mobs:['Valor Bear', 'Valor Goblin', 'Valor Knight', 'Valor Golem'],pets:['Valor Bear', 'Valor Goblin', 'Valor Knight'],
+    boss:{n:'Valor Incarnate',sp:'Valor Bear',art:'boss_grizzled_red_bear',tint:'hue-rotate(30deg) saturate(1.3) brightness(1.00)'}},
+  {n:'Celestial Forge',cp:714455,mod:28.6,theme:'r72',frontier:1,mobs:['Starforge Golem', 'Starforge Unicorn', 'Starforge Sprite', 'Starforge Bear'],pets:['Starforge Golem', 'Starforge Unicorn', 'Starforge Sprite'],
+    boss:{n:'Forgemaster of Stars',sp:'Starforge Golem',art:'boss_goblin_warlord',tint:'hue-rotate(20deg) saturate(1.4) brightness(1.05)'}},
+  {n:'Garden of Ages',cp:768039,mod:29.0,theme:'r73',frontier:1,mobs:['Ageless Goblin', 'Ageless Drake', 'Ageless Unicorn', 'Ageless Sprite'],pets:['Ageless Goblin', 'Ageless Drake', 'Ageless Unicorn'],
+    boss:{n:'The Ageless Gardener',sp:'Ageless Goblin',art:'boss_gilded_mimic',tint:'hue-rotate(110deg) saturate(1.5) brightness(1.10)'}},
+  {n:'Chrono Spire',cp:825642,mod:29.4,theme:'r74',frontier:1,mobs:['Chrono Slime', 'Chrono Knight', 'Chrono Bear', 'Chrono Unicorn'],pets:['Chrono Slime', 'Chrono Knight', 'Chrono Bear'],
+    boss:{n:'Chrono Sentinel',sp:'Chrono Slime',art:'boss_rift_tyrant',tint:'hue-rotate(195deg) saturate(1.6) brightness(1.15)'}},
+  {n:'Infinity Bridge',cp:887565,mod:29.8,theme:'r75',frontier:1,mobs:['Infinity Golem', 'Infinity Slime', 'Infinity Sprite', 'Infinity Bear'],pets:['Infinity Golem', 'Infinity Slime', 'Infinity Sprite'],
+    boss:{n:'Infinity Serpent',sp:'Infinity Golem',art:'boss_goblin_chieftain',tint:'hue-rotate(280deg) saturate(1.2) brightness(1.00)'}},
+  {n:'Hall of Gods',cp:954132,mod:30.2,theme:'r76',frontier:1,mobs:['Divine Golem', 'Divine Slime', 'Divine Unicorn', 'Divine Knight'],pets:['Divine Golem', 'Divine Slime', 'Divine Unicorn'],
+    boss:{n:'Pantheon Arbiter',sp:'Divine Golem',art:'boss_ossuary_golem',tint:'hue-rotate(50deg) saturate(1.3) brightness(1.05)'}},
+  {n:'Edge of Creation',cp:1025692,mod:30.6,theme:'r77',frontier:1,mobs:['Genesis Knight', 'Genesis Sprite', 'Genesis Bear', 'Genesis Drake'],pets:['Genesis Knight', 'Genesis Sprite', 'Genesis Bear'],
+    boss:{n:"Creation's Edge",sp:'Genesis Knight',art:'boss_skeleton_captain',tint:'hue-rotate(300deg) saturate(1.4) brightness(1.10)'}},
+  {n:"Eternity's Rim",cp:1102619,mod:31.0,theme:'r78',frontier:1,mobs:['Eternal Golem', 'Eternal Goblin', 'Eternal Knight', 'Eternal Slime'],pets:['Eternal Golem', 'Eternal Goblin', 'Eternal Knight'],
+    boss:{n:'Eternity Keeper',sp:'Eternal Golem',art:'boss_guardian_of_ruins',tint:'hue-rotate(320deg) saturate(1.5) brightness(1.15)'}},
+  {n:'The Final Throne',cp:1185316,mod:31.4,theme:'r79',frontier:1,mobs:['Imperial Drake', 'Imperial Sprite', 'Imperial Goblin', 'Imperial Unicorn'],pets:['Imperial Drake', 'Imperial Sprite', 'Imperial Goblin'],
+    boss:{n:'The First Emperor',sp:'Imperial Drake',art:'boss_bone_lich',tint:'hue-rotate(48deg) saturate(1.6) brightness(1.00)'}}
 ];
 const ELITE_PRE = ['Fierce','Savage','Ancient','Raging','Cursed','Giant','Vicious','Dread'];
 /* elite affixes: each changes how the fight plays */
@@ -1746,7 +1996,7 @@ const ELITE_AFF = {vamp:{n:'Vampiric',d:'heals 25% of the damage it deals'},fren
    barrier (-60% damage taken for 2 turns), drain (next hit heals it), poison (DoT on you), frenzy (double attacks) */
 const BOSS_MECH = [['frenzy'],['summon'],['poison','summon'],['frenzy','drain'],['slam'],['summon','slam'],['barrier','poison'],['slam','frenzy'],
   ['summon','slam'],['drain','barrier','summon'],['barrier','frenzy'],['slam','barrier'],['poison','drain','summon'],['barrier','slam','frenzy'],['drain','barrier','slam'],['slam','drain','summon','frenzy','poison'],
-  ['frenzy','summon','slam'],['barrier','poison','frenzy'],['slam','drain','barrier'],['summon','barrier','drain','poison'],['frenzy','drain','slam','barrier'],['slam','summon','drain','barrier','frenzy','poison'],['frenzy','summon'],['barrier','drain'],['poison','summon','frenzy'],['slam','barrier'],['slam','frenzy','summon'],['drain','barrier','poison'],['slam','frenzy','barrier'],['summon','slam','drain'],['poison','drain','frenzy','barrier'],['frenzy','barrier','summon'],['barrier','slam','drain'],['drain','poison','summon'],['slam','frenzy','drain'],['summon','barrier','poison','slam'],['drain','barrier','frenzy','poison'],['slam','summon','frenzy','barrier'],['poison','drain','slam','summon'],['frenzy','slam','barrier','drain','summon']];
+  ['frenzy','summon','slam'],['barrier','poison','frenzy'],['slam','drain','barrier'],['summon','barrier','drain','poison'],['frenzy','drain','slam','barrier'],['slam','summon','drain','barrier','frenzy','poison'],['frenzy','summon'],['barrier','drain'],['poison','summon','frenzy'],['slam','barrier'],['slam','frenzy','summon'],['drain','barrier','poison'],['slam','frenzy','barrier'],['summon','slam','drain'],['poison','drain','frenzy','barrier'],['frenzy','barrier','summon'],['barrier','slam','drain'],['drain','poison','summon'],['slam','frenzy','drain'],['summon','barrier','poison','slam'],['drain','barrier','frenzy','poison'],['slam','summon','frenzy','barrier'],['poison','drain','slam','summon'],['frenzy','slam','barrier','drain','summon'],['poison', 'summon', 'drain', 'barrier'],['poison', 'barrier', 'slam', 'drain'],['slam', 'barrier', 'summon', 'poison'],['summon', 'slam', 'barrier', 'poison'],['drain', 'barrier', 'summon', 'poison'],['drain', 'summon', 'barrier', 'poison'],['summon', 'poison', 'drain', 'frenzy'],['frenzy', 'summon', 'poison', 'barrier'],['barrier', 'frenzy', 'poison', 'summon'],['summon', 'barrier', 'poison', 'frenzy'],['barrier', 'frenzy', 'poison', 'slam'],['slam', 'summon', 'barrier', 'poison'],['drain', 'barrier', 'slam', 'poison'],['poison', 'slam', 'barrier', 'summon'],['slam', 'summon', 'barrier', 'frenzy'],['slam', 'poison', 'barrier', 'frenzy'],['drain', 'frenzy', 'barrier', 'poison'],['drain', 'barrier', 'summon', 'frenzy'],['barrier', 'summon', 'frenzy', 'poison'],['frenzy', 'poison', 'barrier', 'slam'],['barrier', 'summon', 'poison', 'slam', 'frenzy'],['drain', 'slam', 'poison', 'summon', 'frenzy'],['barrier', 'drain', 'summon', 'frenzy', 'poison'],['poison', 'barrier', 'slam', 'frenzy', 'summon'],['drain', 'poison', 'frenzy', 'barrier', 'slam'],['frenzy', 'barrier', 'poison', 'summon', 'slam'],['frenzy', 'summon', 'barrier', 'drain', 'slam'],['frenzy', 'drain', 'poison', 'summon', 'barrier'],['drain', 'slam', 'frenzy', 'summon', 'barrier'],['poison', 'barrier', 'drain', 'slam', 'summon'],['drain', 'slam', 'frenzy', 'poison', 'barrier'],['poison', 'summon', 'frenzy', 'barrier', 'slam'],['poison', 'summon', 'frenzy', 'barrier', 'drain'],['barrier', 'frenzy', 'drain', 'poison', 'summon'],['slam', 'frenzy', 'poison', 'summon', 'drain'],['summon', 'barrier', 'frenzy', 'poison', 'drain'],['summon', 'frenzy', 'poison', 'barrier', 'slam'],['barrier', 'slam', 'poison', 'summon', 'drain'],['barrier', 'slam', 'frenzy', 'poison', 'summon'],['barrier', 'drain', 'slam', 'frenzy', 'summon']];
 const BOSS_SKILL_N = {slam:'Crushing Blow',summon:'Call Minions',barrier:'Stone Skin',drain:'Life Drain',poison:'Venom',frenzy:'Frenzy'};
 const artSlug=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
 let MON = {hp:42,hpExp:3.0,atk:[2.6,6],atkExp:1.6};
@@ -1754,7 +2004,9 @@ function mapProt(t){return Math.min(3+t*3.3,55);}
 /* boss strength relative to a normal monster of the region (tuned by simulation) */
 const BOSS_K={hp:6,late:.22,min:3.2,first:4.6,last:2.1,atk:1.35,atkEarly:1.2,hpR:2.3,atkR:0.9,lastR:3.4,actR:.13};
 /* late regions already have long fights, so bosses there carry a smaller health multiplier */
-function bossHpK(t){if(t===15)return BOSS_K.first;if(t===21)return BOSS_K.last;if(t===MAPS.length-1)return BOSS_K.lastR;if(t>21)return BOSS_K.hpR+BOSS_K.actR*((t-22)%9);return t<=8?BOSS_K.hp:Math.max(BOSS_K.min,BOSS_K.hp-(t-8)*BOSS_K.late);}
+function mAk(M,mi){return M.ak||(mi>=40?0.68*Math.pow(AK_DECAY,mi-39):1);}
+let AK_DECAY=0.985;
+function bossHpK(t){if(t===15)return BOSS_K.first;if(t===21)return BOSS_K.last;if(t===MAPS.length-1)return BOSS_K.lastR;if(t>=40)return BOSS_K.hpR+BOSS_K.actR*((t-40)%10);if(t>21)return BOSS_K.hpR+BOSS_K.actR*((t-22)%9);return t<=8?BOSS_K.hp:Math.max(BOSS_K.min,BOSS_K.hp-(t-8)*BOSS_K.late);}
 function makeMonster(mi,kind){
   const M=MAPS[mi],t=mi,stg=(mi===G.map.cur&&!B.dun&&!B.trial&&!B.sp)?(kind==='boss'?2:curStage(mi)):0,r=(M.r||M.cp/117)*stageFactor(mi,stg),v=rnd(.88,1.12);
   const boss=kind==='boss',elite=kind==='elite';
@@ -1764,12 +2016,12 @@ function makeMonster(mi,kind){
   const km={hp:(boss?bossHpK(t):elite?2.2:1)*(emp?1.5:1),atk:(boss?(t<=8?BOSS_K.atkEarly:t===MAPS.length-1?1.25:t>21?BOSS_K.atkR:BOSS_K.atk):elite?1.35:1)*(emp?1.3:1),rew:(boss?18:elite?3:1)*(emp?1.6:1),cp:(boss?5:elite?2:1)*(emp?1.5:1)};
   const aff=elite?shuffle(Object.keys(ELITE_AFF)).slice(0,mi>=16?3:mi>=8?2:1):null;
   /* Acts III-IV: players arrive with levels past 200 and higher jobs, so normal monsters get extra HP */
-  const hk=kind!=='boss'&&mi>=22?1.3+0.7*(Math.min(mi,39)-22)/17:1;
+  const hk=kind!=='boss'&&mi>=22?(1.3+0.7*(Math.min(mi,39)-22)/17)*(mi>39?1+0.012*(mi-39):1):1;
   const hp=Math.round(MON.hp*Math.pow(r,MON.hpExp)*v*A.hp*km.hp*hk);
   return {kind,sp:spn,arch:sp.arch,name:boss?(emp?'Empowered ':'')+(M.boss.hidden&&!(G.map.bossWins[mi]>0)?'???':M.boss.n):elite?`${aff.map(a=>ELITE_AFF[a].n).join(' ')} ${spn}`:spn,hidden:boss&&M.boss.hidden,
     aff,emp,art:boss?(M.boss.art||'boss_'+artSlug(M.boss.n)):null,tint:boss&&M.boss.tint?M.boss.tint:'',mech:boss?(BOSS_MECH[mi]||[]).slice():null,mi:0,barrier:0,armT:0,frzT:0,drainT:0,tele:0,ph:0,
     hp,hpMax:hp,
-    atkMin:MON.atk[0]*Math.pow(r,MON.atkExp)*v*A.atk*km.atk*(boss?Math.sqrt(M.ak||1):(M.ak||1)),atkMax:MON.atk[1]*Math.pow(r,MON.atkExp)*v*A.atk*km.atk*(boss?Math.sqrt(M.ak||1):(M.ak||1)),
+    atkMin:MON.atk[0]*Math.pow(r,MON.atkExp)*v*A.atk*km.atk*(boss?Math.sqrt(mAk(M,mi)):mAk(M,mi)),atkMax:MON.atk[1]*Math.pow(r,MON.atkExp)*v*A.atk*km.atk*(boss?Math.sqrt(mAk(M,mi)):mAk(M,mi)),
     def:0.5*r,prot:mapProt(t)*A.prot+(boss?5:0)+(aff&&aff.includes('armor')?12:0),crit:(4+t*.8)*A.crit,magic:!!A.magic,
     cp:Math.round(M.cp*v*km.cp),lv:Math.max(1,Math.round(LV[t]+stg+irnd(0,4))),
     xp:Math.max(1,Math.round(6*Math.pow(r,1.1)*v*km.rew*(1+M.mod*.05))),
@@ -2168,7 +2420,7 @@ function retreatBoss(){const m=B.m;if(!m||m.kind!=='boss')return false;
 
 /* ---- level & age ---- */
 const LV_CAP=999;
-function xpNeed(l){const b=10*Math.pow(l,2)+10;return Math.floor(l<=200?b:b*(1+(l-200)/80));}
+function xpNeed(l){const b=10*Math.pow(l,2)+10;if(l<=200)return Math.floor(b);let f=1+(l-200)/80;if(l>455)f*=1+Math.pow((l-455)/190,1.6);return Math.floor(b*f);}
 function gainXp(x){
   const c=G.char;if(c.level>=LV_CAP)return;c.xp+=x;let lv=false;
   while(c.level<LV_CAP&&c.xp>=xpNeed(c.level)){c.xp-=xpNeed(c.level);c.level++;lv=true;if(c.level>(G.rec.maxLvl||0)){G.rec.maxLvl=c.level;msReached(c.level);if(c.level>1)HOOK.log('🌟 +1 Passive Point (new highest level).','title');}G.ap+=1;const R=RACES[c.race];c.base.hp+=3*R.hp;c.base.mp+=1.5*R.mp;for(const k of ['str','dex','int','will','luk'])c.base[k]+=GRADE[R.g[k]];HOOK.log(`Level up! You are now level <b>${c.level}</b>. (+1 AP)`,'lv');}
@@ -3283,7 +3535,47 @@ const MATPAL=[
   ["#c8a8ff", "#4a1a8a", "#06020e", "#7affff", "#8a5ad0", "#ff4ad0"],
   ["#e0f0ff", "#4a8aff", "#0a1a5a", "#ffe680", "#b0d0ff", "#ff9af0"],
   ["#f0ffd8", "#7ac85a", "#2a5a1a", "#ffe680", "#d8f0b0", "#ffffff"],
-  ["#ffffff", "#ffe8ff", "#9a8aff", "#ffe680", "#ffffff", "#7affff"]];
+  ["#ffffff", "#ffe8ff", "#9a8aff", "#ffe680", "#ffffff", "#7affff"],
+  ["#d1f7be", "#71dc3b", "#326619", "#d285f8", "#b2e598", "#9bfcbb"],
+  ["#f7e4be", "#dca73b", "#664c19", "#85acf8", "#e5cc98", "#dcfc9b"],
+  ["#f7dbbe", "#dc8c3b", "#663f19", "#85bff8", "#e5bf98", "#ecfc9b"],
+  ["#bef7be", "#3bdc3b", "#196619", "#f885f8", "#98e598", "#9bfcdc"],
+  ["#f7e0be", "#dc993b", "#664619", "#85b5f8", "#e5c598", "#e4fc9b"],
+  ["#bedbf7", "#3b8cdc", "#193f66", "#f8bf85", "#98bfe5", "#ab9bfc"],
+  ["#bef7d1", "#3bdc71", "#196633", "#f885d2", "#98e5b2", "#9bfcfc"],
+  ["#dbf7be", "#8cdc3b", "#3f6619", "#bf85f8", "#bfe598", "#9bfcab"],
+  ["#bee4f7", "#3ba7dc", "#194c66", "#f8ac85", "#98cbe5", "#9b9bfc"],
+  ["#c8f7be", "#56dc3b", "#266619", "#e585f8", "#a5e598", "#9bfccc"],
+  ["#d1bef7", "#713bdc", "#331966", "#d2f885", "#b298e5", "#fc9bfc"],
+  ["#e4bef7", "#a73bdc", "#4c1966", "#acf885", "#cc98e5", "#fc9bdc"],
+  ["#f7dbbe", "#dc8c3b", "#663f19", "#85bff8", "#e5bf98", "#ecfc9b"],
+  ["#f7bef7", "#dc3bdc", "#661965", "#85f885", "#e598e5", "#fc9bbb"],
+  ["#dbbef7", "#8c3bdc", "#3f1966", "#bff885", "#bf98e5", "#fc9bec"],
+  ["#bebef7", "#3b3bdc", "#191966", "#f8f885", "#9898e5", "#dc9bfc"],
+  ["#c8bef7", "#563bdc", "#261966", "#e5f885", "#a598e5", "#ec9bfc"],
+  ["#d6bef7", "#7e3bdc", "#391966", "#c8f885", "#b898e5", "#fc9bf4"],
+  ["#eebef7", "#c13bdc", "#591966", "#99f885", "#d898e5", "#fc9bcc"],
+  ["#e0bef7", "#993bdc", "#461966", "#b5f885", "#c598e5", "#fc9be4"],
+  ["#bef7f7", "#3bdcdc", "#196566", "#f88585", "#98e5e5", "#9bbbfc"],
+  ["#beeef7", "#3bc1dc", "#195966", "#f89985", "#98d8e5", "#9babfc"],
+  ["#bed6f7", "#3b7edc", "#193966", "#f8c885", "#98b8e5", "#b39bfc"],
+  ["#bee4f7", "#3ba7dc", "#194c66", "#f8ac85", "#98cbe5", "#9b9bfc"],
+  ["#f7bec8", "#dc3b56", "#661926", "#85f8e5", "#e598a5", "#fccc9b"],
+  ["#becdf7", "#3b64dc", "#192c66", "#f8db85", "#98ace5", "#c39bfc"],
+  ["#bec3f7", "#3b49dc", "#191f66", "#f8ef85", "#989fe5", "#d49bfc"],
+  ["#f7e9be", "#dcb43b", "#665219", "#85a2f8", "#e5d298", "#d4fc9b"],
+  ["#c3bef7", "#493bdc", "#1f1966", "#eff885", "#9f98e5", "#e49bfc"],
+  ["#bee9f7", "#3bb4dc", "#195266", "#f8a285", "#98d2e5", "#9ba3fc"],
+  ["#f7e9be", "#dcb43b", "#665219", "#85a2f8", "#e5d298", "#d4fc9b"],
+  ["#f7dbbe", "#dc8c3b", "#663f19", "#85bff8", "#e5bf98", "#ecfc9b"],
+  ["#f7d1be", "#dc713b", "#663319", "#85d2f8", "#e5b298", "#fcfc9b"],
+  ["#c8f7be", "#56dc3b", "#266619", "#e585f8", "#a5e598", "#9bfccc"],
+  ["#bee9f7", "#3bb4dc", "#195266", "#f8a285", "#98d2e5", "#9ba3fc"],
+  ["#e4bef7", "#a73bdc", "#4c1966", "#acf885", "#cc98e5", "#fc9bdc"],
+  ["#f7eebe", "#dcc13b", "#665919", "#8599f8", "#e5d898", "#ccfc9b"],
+  ["#f7bef7", "#dc3bdc", "#661965", "#85f885", "#e598e5", "#fc9bbb"],
+  ["#f7bee4", "#dc3ba7", "#66194c", "#85f8ac", "#e598cb", "#fc9b9b"],
+  ["#f7ecbe", "#dcbc3b", "#665619", "#859cf8", "#e5d698", "#cffc9b"]];
 const SETPAL={leaf:['#d6ffb0','#6fc04a','#3a7a2a','#fff0b0','#a8803a','#ff8ab0'],frost:['#f2fbff','#9fd8f4','#4a8ac0','#ffffff','#8ab8d8','#7af0ff'],
   abyss:['#9a7ae0','#4a2e8e','#1e1240','#ffd560','#b08a2a','#ff3a7a'],astral:['#fffaf0','#ffd86a','#5a4ad8','#ffffff','#2a1a8a','#7af0ff'],moon:['#fbf6ff','#cfc2f0','#8a7ab8','#fff0c0','#b8a060','#9ae8ff']};
 const palOf=it=>{if(it.pal)return {a:it.pal[0],b:it.pal[1],c:it.pal[2],d:it.pal[3],e:it.pal[4],g:it.pal[5]};const p=it.set?SETPAL[it.set]:MATPAL[it.t];return {a:p[0],b:p[1],c:p[2],d:p[3],e:p[4],g:p[5]};};
@@ -4180,12 +4472,14 @@ const BG_ALIAS={starsteppe:['snow','brightness(.5) hue-rotate(50deg) saturate(1.
   crystalh:['crystal','hue-rotate(60deg) saturate(1.3) brightness(1.05)'],moon:['glade','hue-rotate(190deg) saturate(.6) brightness(.78)'],
   solar:['town','sepia(.5) saturate(1.8) hue-rotate(-10deg) brightness(1.15)'],dream:['hill','hue-rotate(260deg) saturate(.9) brightness(1.15)'],
   voidc:['abyss','hue-rotate(250deg) saturate(1.5) brightness(.62) contrast(1.2)'],starforge:['abyss','hue-rotate(-40deg) saturate(1.2) brightness(.95)'],
-  worldtree:['forest','hue-rotate(30deg) saturate(1.2) brightness(1.1)'],origin:['celestial','hue-rotate(60deg) saturate(1.5) brightness(.82) contrast(1.15)']};
+  worldtree:['forest','hue-rotate(30deg) saturate(1.2) brightness(1.1)'],origin:['celestial','hue-rotate(60deg) saturate(1.5) brightness(.82) contrast(1.15)'],
+  r40:['forest','hue-rotate(350deg) saturate(1.10) brightness(1.00)'],r41:['forest','hue-rotate(290deg) saturate(1.15) brightness(1.03)'],r42:['canyon','hue-rotate(0deg) saturate(1.20) brightness(1.06)'],r43:['mist','hue-rotate(280deg) saturate(1.25) brightness(1.00)'],r44:['canyon2','hue-rotate(5deg) saturate(1.10) brightness(1.03)'],r45:['hill','hue-rotate(100deg) saturate(1.15) brightness(1.06)'],r46:['forest','hue-rotate(30deg) saturate(1.20) brightness(1.00)'],r47:['glade','hue-rotate(340deg) saturate(1.25) brightness(1.03)'],r48:['hill','hue-rotate(90deg) saturate(1.10) brightness(1.06)'],r49:['forest','hue-rotate(0deg) saturate(1.15) brightness(1.00)'],r50:['ghost','hue-rotate(230deg) saturate(1.10) brightness(0.70)'],r51:['ruins','hue-rotate(250deg) saturate(1.15) brightness(0.73)'],r52:['cave','hue-rotate(0deg) saturate(1.20) brightness(0.76)'],r53:['ghost','hue-rotate(270deg) saturate(1.25) brightness(0.70)'],r54:['cave','hue-rotate(240deg) saturate(1.10) brightness(0.73)'],r55:['crystal','hue-rotate(40deg) saturate(1.15) brightness(0.76)'],r56:['darkcoast','hue-rotate(50deg) saturate(1.20) brightness(0.70)'],r57:['abyss','hue-rotate(235deg) saturate(1.25) brightness(0.73)'],r58:['ruins','hue-rotate(260deg) saturate(1.10) brightness(0.76)'],r59:['abyss','hue-rotate(245deg) saturate(1.15) brightness(0.70)'],r60:['coast','hue-rotate(340deg) saturate(1.10) brightness(0.90)'],r61:['coast','hue-rotate(350deg) saturate(1.15) brightness(0.93)'],r62:['ruins','hue-rotate(185deg) saturate(1.20) brightness(0.96)'],r63:['darkcoast','hue-rotate(0deg) saturate(1.25) brightness(0.90)'],r64:['crystal','hue-rotate(150deg) saturate(1.10) brightness(0.93)'],r65:['darkcoast','hue-rotate(25deg) saturate(1.15) brightness(0.96)'],r66:['abyss','hue-rotate(205deg) saturate(1.20) brightness(0.90)'],r67:['coast','hue-rotate(205deg) saturate(1.25) brightness(0.93)'],r68:['darkcoast','hue-rotate(45deg) saturate(1.10) brightness(0.96)'],r69:['mist','hue-rotate(355deg) saturate(1.15) brightness(0.90)'],r70:['celestial','hue-rotate(15deg) saturate(1.10) brightness(1.05)'],r71:['town','hue-rotate(0deg) saturate(1.15) brightness(1.08)'],r72:['cave','hue-rotate(350deg) saturate(1.20) brightness(1.11)'],r73:['glade','hue-rotate(0deg) saturate(1.25) brightness(1.05)'],r74:['celestial','hue-rotate(165deg) saturate(1.10) brightness(1.08)'],r75:['celestial','hue-rotate(250deg) saturate(1.15) brightness(1.11)'],r76:['celestial','hue-rotate(20deg) saturate(1.20) brightness(1.05)'],r77:['abyss','hue-rotate(270deg) saturate(1.25) brightness(1.08)'],r78:['celestial','hue-rotate(290deg) saturate(1.10) brightness(1.11)'],r79:['celestial','hue-rotate(18deg) saturate(1.15) brightness(1.05)']};
 /* each new region: base theme for sky/props, its particles, and an illustration layer */
 const NEW_TH={ashen:['snow','ash','embers'],sunken:['ruins','bubble','caustics'],crimson:['forest','redpetal','bloodmist'],glass:['canyon','sparkle','heat'],storm:['mist','rain','storm'],
   cathedral:['ghost','mote','rays'],forge:['cave','ember','embers'],clockwork:['ruins','mote','gears'],nightmare:['darkcoast','wisp','eyes'],aurora:['snow','snow','aurora'],
   crystalh:['crystal','sparkle','prism'],moon:['glade','firefly','moon'],solar:['town','gold','sun'],dream:['hill','bubble','dreamy'],voidc:['abyss','voidp','void'],
-  starforge:['abyss','sparkle','nova'],worldtree:['forest','leaf','rays'],origin:['celestial','sparkle','origin']};
+  starforge:['abyss','sparkle','nova'],worldtree:['forest','leaf','rays'],origin:['celestial','sparkle','origin'],
+  r40:['forest','leaf','storm'],r41:['forest','firefly','rays'],r42:['canyon','ash','heat'],r43:['mist','leaf','bloodmist'],r44:['canyon2','ember','sun'],r45:['hill','snow','storm'],r46:['forest','petal','bloomv'],r47:['glade','leaf','rays'],r48:['hill','rain','storm'],r49:['forest','firefly','origin'],r50:['ghost','wisp','eyes'],r51:['ruins','mote','void'],r52:['cave','ash','embers'],r53:['ghost','wisp','rays'],r54:['cave','voidp','eyes'],r55:['crystal','sparkle','void'],r56:['darkcoast','wisp','eyes'],r57:['abyss','voidp','void'],r58:['ruins','ember','bloodmoon'],r59:['abyss','voidp','eyes'],r60:['coast','bubble','caustics'],r61:['coast','bubble','caustics'],r62:['ruins','bubble','nova'],r63:['darkcoast','bubble','caustics'],r64:['crystal','bubble','caustics'],r65:['darkcoast','firefly','moon'],r66:['abyss','bubble','caustics'],r67:['coast','sparkle','nova'],r68:['darkcoast','bubble','aurora'],r69:['mist','rain','storm'],r70:['celestial','gold','sun'],r71:['town','gold','rays'],r72:['cave','ember','embers'],r73:['glade','petal','bloomv'],r74:['celestial','sparkle','nova'],r75:['celestial','sparkle','aurora'],r76:['celestial','gold','origin'],r77:['abyss','sparkle','prism'],r78:['celestial','sparkle','nova'],r79:['celestial','gold','origin']};
 
 /* illustrated weather/sky layers for the Shattered Realms and the Celestial Rift */
 function gearPath(r,n){let d='';for(let i=0;i<n*2;i++){const a0=i*Math.PI/n,a1=(i+1)*Math.PI/n,R=i%2?r*.82:r;d+=(i?'L':'M')+(Math.cos(a0)*R).toFixed(1)+' '+(Math.sin(a0)*R).toFixed(1)+'L'+(Math.cos(a1)*R).toFixed(1)+' '+(Math.sin(a1)*R).toFixed(1);}return d+'Z';}
@@ -5019,7 +5313,7 @@ function tabMap(){
   let h=`<div class="tabhead"><div>World Map</div><div class="dim small">${STAGES} stages per region · beat the Region Boss to open the next</div></div>${stagePicker()}`;
   MAPS.forEach((M,i)=>{const lock=i>G.map.unlocked,cur=i===G.map.cur;
     if(M.frontier&&!MAPS[i-1].frontier)h+=`<div class="frontier">✦ THE ASTRAL FRONTIER ✦<small>Ascended and Divine gear drops here</small></div>`;
-    if(M.act){const [a,n]=M.act.split(' · ');h+=`<div class="frontier act ${i>=31?'a4':'a3'}">✦ ${esc(a.toUpperCase())}: ${esc(n.toUpperCase())} ✦<small>${i>=31?'Empyrean and Origin gear drops here':'Transcendent gear drops here'}</small></div>`;}if(!THUMB[M.theme])THUMB[M.theme]=ART.scene(M.theme);
+    if(M.act){const [a,n]=M.act.split(' · '),an=['a3','a4','a5','a6','a7','a8'][MAPS.slice(0,i+1).filter(x=>x.act).length-1]||'a8';h+=`<div class="frontier act ${an}">✦ ${esc(a.toUpperCase())}: ${esc(n.toUpperCase())} ✦<small>${esc(GRADES[gradeOf(Math.min(i,MAXT))][0])} gear drops here · regions ${i+1}–${Math.min(MAPS.length,i+10)}</small></div>`;}if(!THUMB[M.theme])THUMB[M.theme]=ART.scene(M.theme);
     h+=`<div class="maprow ${cur?'on':''} ${lock?'locked':''}"><div class="thumb">${THUMB[M.theme]}<span>${i+1}</span></div><div class="mm"><b>${M.n}</b> <span class="cp ${lock?'':CP>=M.cp?'easy':CP>=M.cp*.6?'mid':'hard'}">CP ${fmt(M.cp)}</span><div class="small dim">Lv ${LV[i]} · Boss: ${M.boss.n}${G.map.bossWins[i]?` ✔×${G.map.bossWins[i]}`:lock?'':` · stage ${stageMax(i)+1}/${STAGES}`}</div><div class="small dim">Pets: ${M.pets.join(', ')}</div></div>
       <div>${lock?'🔒':cur?'<span class="tag on">Here</span>':`<button class="mbtn xs blue" data-a="travel" data-v="${i}">Travel</button>`}</div></div>`;});
   return h;
@@ -5444,7 +5738,7 @@ window.addEventListener('beforeunload',saveGame);window.addEventListener('pagehi
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 /* ---------- updates: ask the server which build is current (bypassing every cache) ---------- */
-const BWE_BUILD='20261226-003721',BWE_BUILD_LABEL='build Dec 26, 00:37 PT';
+const BWE_BUILD='20261226-004527',BWE_BUILD_LABEL='build Dec 26, 00:45 PT';
 const ONLINE_COPY=/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'||location.hostname==='localhost';
 let UPD_SHOWN=false;
 async function checkUpdate(manual){
