@@ -551,7 +551,7 @@ html{-webkit-text-size-adjust:100%}button,.tn,.cell,[data-a]{touch-action:manipu
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="stickerOL" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="d"/><feFlood flood-color="#3a2418"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
 <div id="app">
-  <header id="top"><div class="logo" title="build Dec 25, 17:46 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 25, 17:46 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
+  <header id="top"><div class="logo" title="build Dec 25, 18:12 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 25, 18:12 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
   <main id="main">
     <aside id="left" class="win"><div class="wt">CHARACTER</div><div id="charBody"></div></aside>
     <section id="center"><div id="stage"></div><div id="chat"><div class="ct">BATTLE LOG</div><div id="log"></div></div></section>
@@ -601,12 +601,14 @@ const PRIMARY = ['hp','mp','str','dex','int','luk','will'];
 const STAT_NAMES = {block:'Block Chance',dr:'Damage Taken Reduction',mres:'Magic Resistance',eva:'Dodge',hp:'MaxHP',mp:'MaxMP',str:'STR',dex:'DEX',int:'INT',luk:'LUK',will:'WILL',att:'Attack Power',matt:'Magic Attack',def:'Defense',
   boss:'Boss Damage',ied:'Ignored Enemy DEF',dmg:'Damage',crit:'Critical Rate',critDmg:'Critical Damage',critMul:'Crit Mult',allStat:'All Stats',
   strP:'STR',dexP:'DEX',intP:'INT',lukP:'LUK',willP:'WILL',hpP:'MaxHP',mpP:'MaxMP',attP:'Attack Power',mattP:'Magic Attack',drop:'Item Drop Rate',meso:'Gold Gain',
-  prot:'Damage Taken Reduction',protIgn:'Prot Ignore',mastery:'Mastery'};
-const PCT = new Set(['boss','ied','dmg','crit','critDmg','critMul','allStat','strP','dexP','intP','lukP','willP','hpP','mpP','attP','mattP','drop','meso','prot','mastery']);
+  prot:'Damage Taken Reduction',protIgn:'Prot Ignore',mastery:'Mastery',hpLv:'MaxHP per Level',dmg10:'Damage per 10 Levels',leech:'Life Steal',
+  trigAtk:'Attack Skill Trigger',trigDef:'Defense Skill Trigger',regen:'HP Regen per Turn',ign:'Chance to Ignore Half a Hit',bossDr:'Less Damage from Bosses',xp:'EXP Gain',pet:'Pet Damage'};
+const PCT = new Set(['boss','ied','dmg','crit','critDmg','critMul','allStat','strP','dexP','intP','lukP','willP','hpP','mpP','attP','mattP','drop','meso','prot','mastery','block','dr','mres','eva','dmg10','leech','trigAtk','trigDef','regen','ign','bossDr','xp','pet']);
 const STAT_ORDER = ['str','dex','int','luk','will','hp','mp','att','matt','def','boss','ied','dmg','allStat','strP','dexP','intP','lukP','hpP','attP','mattP','crit','critDmg','drop','meso','prot'];
 function statLine(k,v){
   const n=STAT_NAMES[k]||k;const s=v>=0?'+':'−';const a=Math.abs(v);
   if(k==='prot')return `Damage taken −${f1(a)}%`;
+  if(k==='hpLv')return `MaxHP: +${f1(a)} per level`;
   return PCT.has(k)?`${n}: ${s}${f1(a)}%`:`${n}: ${s}${f0(a)}`;
 }
 
@@ -639,24 +641,24 @@ const SKILLS = [
   {id:'counter',name:'Counterattack',tree:'combat',type:'defense',req:'melee',cost:C_L,icon:'↩️',mp:r=>L(5,20,r),
     stats:r=>({dex:L(1,15,r)}),
     info:r=>`Blocks the hit and strikes back for ${f0(L(50,200,r))}% of the enemy's damage + ${f0(L(100,150,r))}% of yours. +${f0(L(5,10,r))}% crit.`},
-  {id:'mirage',name:'Mirage Missile',tree:'combat',type:'attack',req:'ranged',cost:C_L,icon:'🌠',mp:r=>L(6,15,r),fx:'arrow',
+  {id:'mirage',name:'Mirage Missile',tree:'archery',type:'attack',req:'ranged',cost:C_L,icon:'🌠',mp:r=>L(6,15,r),fx:'arrow',
     stats:r=>({dex:L(1,23,r),int:L(0,14,r)}),
     info:(r,S)=>`${f0(L(130,320,r))}% damage + stacking poison (${f0(L(4,15,r))}% of max range per turn, more with WILL, up to 6 stacks).`},
   {id:'lifedrain',name:'Life Drain',tree:'combat',type:'attack',req:'melee',cost:C_XL,icon:'🩸',unlock:['combatmastery'],mp:r=>L(10,35,r),fx:'drain',
     stats:r=>({str:L(0,29,r),hp:L(0,30,r)}),
     info:(r,S)=>`${f0(130+SV(S,'str')*L(.02,.16,r))}% damage (grows with STR) and heals ${f0(L(30,100,r))}% of the damage dealt.`},
-  {id:'corrosive',name:'Corrosive Shot',tree:'combat',type:'attack',req:'ranged',cost:C_XL,icon:'🧪',unlock:['rangemastery'],mp:r=>L(8,25,r),fx:'arrow',
+  {id:'corrosive',name:'Corrosive Shot',tree:'archery',type:'attack',req:'ranged',cost:C_XL,icon:'🧪',unlock:['rangemastery'],mp:r=>L(8,25,r),fx:'arrow',
     stats:r=>({dex:L(0,52,r)}),
     info:(r,S)=>`${f0(L(130,320,r))}% damage and corrodes ${f1(L(1,3,r)+SV(S,'dex')*L(.002,.006,r))} enemy defense % (stacks, grows with DEX).`},
   {id:'firebolt',name:'Firebolt',tree:'magic',type:'attack',req:null,cost:C_M,icon:'🔥',mp:r=>L(10,30,r),fx:'fire',
-    stats:r=>({int:L(1,52,r)}),dmg:r=>[L(10,70,r),L(30,135,r)],
-    info:r=>`Magic damage ${f0(spellPct(L(10,70,r)))}–${f0(spellPct(L(30,135,r)))}%. Rank 1 unlocks Fireball.`},
+    stats:r=>({int:L(1,52,r)}),dmg:r=>[L(40,90,r),L(75,170,r)],
+    info:r=>`Magic damage ${f0(spellPct(L(40,90,r)))}–${f0(spellPct(L(75,170,r)))}%. Rank 1 unlocks Fireball.`},
   {id:'icebolt',name:'Icebolt',tree:'magic',type:'attack',req:null,cost:C_M,icon:'❄️',mp:r=>L(10,20,r),fx:'ice',
-    stats:r=>({int:L(1,52,r)}),dmg:r=>[L(10,70,r),L(20,80,r)],
-    info:r=>`Magic damage ${f0(spellPct(L(10,70,r)))}–${f0(spellPct(L(20,80,r)))}%, ${f0(L(10,25,r))}% chance to freeze. Rank 1 unlocks Ice Spear.`},
+    stats:r=>({int:L(1,52,r)}),dmg:r=>[L(38,85,r),L(55,110,r)],
+    info:r=>`Magic damage ${f0(spellPct(L(38,85,r)))}–${f0(spellPct(L(55,110,r)))}%, ${f0(L(10,25,r))}% chance to freeze. Rank 1 unlocks Ice Spear.`},
   {id:'lightning',name:'Lightning Bolt',tree:'magic',type:'attack',req:null,cost:C_M,icon:'⚡',mp:r=>L(10,25,r),fx:'bolt',
-    stats:r=>({int:L(1,52,r)}),dmg:r=>[L(1,40,r),L(40,150,r)],
-    info:r=>`Wild magic damage ${f0(spellPct(L(1,40,r)))}–${f0(spellPct(L(40,150,r)))}%. Rank 1 unlocks Thunder.`},
+    stats:r=>({int:L(1,52,r)}),dmg:r=>[L(15,55,r),L(90,190,r)],
+    info:r=>`Wild magic damage ${f0(spellPct(L(15,55,r)))}–${f0(spellPct(L(90,190,r)))}%. Rank 1 unlocks Thunder.`},
   {id:'fireball',name:'Fireball',tree:'magic',type:'attack',req:null,cost:C_XL,icon:'☄️',unlock:['firebolt'],mp:r=>L(40,100,r),fx:'fireball',
     stats:r=>({int:L(0,64,r),str:L(0,12,r),mp:L(0,40,r)}),dmg:r=>[L(30,150,r),L(70,225,r)],
     info:r=>`Magic damage ${f0(spellPct(L(30,150,r)))}–${f0(spellPct(L(70,225,r)))}% and burns for ${f0(L(10,40,r))}% of max range per turn (3 turns).`},
@@ -666,29 +668,44 @@ const SKILLS = [
   {id:'thunder',name:'Thunder',tree:'magic',type:'attack',req:null,cost:C_XL,icon:'🌩️',unlock:['lightning'],mp:r=>L(45,120,r),fx:'thunder',
     stats:r=>({int:L(0,60,r),will:L(0,20,r),mp:L(0,40,r)}),dmg:r=>[L(16,80,r),L(90,380,r)],
     info:(r,S)=>`Magic damage ${f0(spellPct(L(16,80,r)))}–${f0(spellPct(L(90,380,r)))}%, ignores ${f1(L(5,15,r)+SV(S,'will')*L(.02,.1,r))} defense % (WILL), +${f0(L(5,15,r))}% crit.`},
-  {id:'manashield',name:'Mana Shield',tree:'magic',type:'defense',req:null,cost:C_L,icon:'🔮',unlock:['magicmastery'],mp:r=>L(5,15,r),
+  {id:'manashield',name:'Mana Shield',tree:'magic',type:'defense',req:null,cost:C_L,icon:'🔮',mp:r=>L(5,15,r),
     stats:r=>({mp:L(0,50,r),int:L(0,11,r)}),
     info:(r,S)=>`Absorbs up to ${f0(L(40,90,r))}% of a hit. Each MP absorbs ${f1(L(.5,1.5,r)+SV(S,'int')*L(.02,.1,r))} damage (INT), max ${f0(L(10,40,r))} MP per hit.`},
-  {id:'windstep',name:'Wind Step',tree:'combat',type:'defense',req:'ranged',cost:C_L,icon:'🍃',mp:r=>L(4,12,r),
+  {id:'windstep',name:'Wind Step',tree:'archery',type:'defense',req:'ranged',cost:C_L,icon:'🍃',mp:r=>L(4,12,r),
     stats:r=>({dex:L(1,15,r)}),
     info:r=>`Leap clear of the attack (no damage) and fire back for ${f0(L(60,160,r))}% damage.`},
+  {id:'brandish',name:'Brandish',tree:'combat',type:'attack',req:'melee',cost:C_XL,icon:'⚔️',unlock:['smash'],mp:r=>L(12,30,r),fx:'smash',
+    stats:r=>({str:L(0,40,r),hp:L(0,40,r)}),
+    info:r=>`Two heavy swings for ${f0(L(130,300,r))}% damage each. Each swing can crit on its own.`},
+  {id:'arrowrain',name:'Arrow Rain',tree:'archery',type:'attack',req:'ranged',cost:C_XL,icon:'🏹',unlock:['mirage'],mp:r=>L(10,28,r),fx:'arrow',
+    stats:r=>({dex:L(0,40,r),luk:L(0,10,r)}),
+    info:r=>`Looses ${r>=12?5:r>=6?4:3} arrows at once for ${f0(L(55,95,r))}% damage each. Each arrow can crit.`},
+  {id:'camouflage',name:'Camouflage',tree:'archery',type:'defense',req:'ranged',cost:C_M,icon:'🌿',mp:r=>L(3,10,r),
+    stats:r=>({dex:L(1,12,r),hp:L(2,30,r)}),
+    info:r=>`Duck into cover: take ${f0(L(50,80,r))}% less damage from the hit, and your next shot deals +${f0(L(20,60,r))}% damage.`},
   /* ---- Thief (LUK) ---- */
   {id:'luckyseven',name:'Lucky Seven',tree:'shadow',type:'attack',req:'thief',cost:C_M,icon:'🎲',mp:r=>L(4,14,r),fx:'arrow',
     stats:r=>({luk:L(1,30,r),dex:L(0,10,r)}),
-    info:r=>`Throws two stars for ${f0(L(55,90,r))}% damage each. Each star can crit on its own.`},
+    info:r=>`Throws two stars for ${f0(L(70,110,r))}% damage each. Each star can crit on its own.`},
   {id:'assassinate',name:'Assassinate',tree:'shadow',type:'attack',req:'thief',cost:C_XL,icon:'🗡️',unlock:['shadowmastery'],mp:r=>L(15,40,r),fx:'smash',
     stats:r=>({luk:L(0,52,r)}),
     info:r=>`A deadly strike for ${f0(L(180,320,r))}% damage with +${f0(L(10,25,r))}% crit chance and +${f0(L(20,50,r))}% crit damage. Always crits enemies below 25% HP.`},
   {id:'shadowveil',name:'Shadow Veil',tree:'shadow',type:'defense',req:'thief',cost:C_L,icon:'🌫️',mp:r=>L(4,12,r),
     stats:r=>({luk:L(1,15,r),dex:L(0,10,r)}),
     info:r=>`Vanish in smoke: avoid the attack completely, and your next hit is a sure critical with +${f0(L(20,50,r))}% damage.`},
+  {id:'venomblade',name:'Venom Blade',tree:'shadow',type:'attack',req:'thief',cost:C_L,icon:'🐍',unlock:['luckyseven'],mp:r=>L(8,22,r),fx:'slash',
+    stats:r=>({luk:L(0,30,r),dex:L(0,10,r)}),
+    info:r=>`${f0(L(140,300,r))}% damage and a stacking venom (${f0(L(5,16,r))}% of your max range per turn, up to 6 stacks).`},
   /* ---- Monk (WILL) ---- */
   {id:'flurry',name:'Flurry',tree:'spirit',type:'attack',req:'spirit',cost:C_M,icon:'👊',mp:r=>L(5,15,r),fx:'smash',
     stats:r=>({will:L(1,30,r),str:L(0,10,r)}),
-    info:r=>`A rapid ${r>=12?5:r>=6?4:3}-hit combo, each punch dealing ${f0(L(32,52,r))}% damage.`},
+    info:r=>`A rapid ${r>=10?6:5}-hit combo, each punch dealing ${f0(L(46,72,r))}% damage. Each punch can crit.`},
   {id:'spiritblast',name:'Spirit Blast',tree:'spirit',type:'attack',req:'spirit',cost:C_XL,icon:'🌀',unlock:['spiritmastery'],mp:r=>L(15,45,r),fx:'fireball',
     stats:r=>({will:L(0,52,r),hp:L(0,40,r)}),
-    info:r=>`A ki wave for ${f0(L(200,450,r))}% damage that ignores ${f0(L(20,50,r))}% of enemy defense and heals you ${f0(L(3,8,r))}% HP.`},
+    info:r=>`A ki wave for ${f0(L(230,500,r))}% damage that ignores ${f0(L(20,50,r))}% of enemy defense and heals you ${f0(L(3,8,r))}% HP.`},
+  {id:'palmstrike',name:'Palm Strike',tree:'spirit',type:'attack',req:'spirit',cost:C_L,icon:'🖐️',unlock:['flurry'],mp:r=>L(10,26,r),fx:'smash',
+    stats:r=>({will:L(0,30,r),hp:L(0,30,r)}),
+    info:r=>`A focused palm for ${f0(L(170,400,r))}% damage with a ${f0(L(10,25,r))}% chance to stun.`},
   {id:'ironbody',name:'Iron Body',tree:'spirit',type:'defense',req:'spirit',cost:C_L,icon:'🧘',mp:r=>L(4,12,r),
     stats:r=>({will:L(1,15,r),hp:L(2,40,r)}),
     info:r=>`Harden your body: take ${f0(L(35,70,r))}% less damage from the hit and recover ${f0(L(20,60,r))}% of it as HP.`},
@@ -709,8 +726,8 @@ const SKILLS = [
     info:r=>`+${f0(L(3,45,r))} WILL. Critical hits deal +${f0(L(50,150,r))}% damage.`},
   {id:'magicmastery',name:'Magic Mastery',tree:'passive',type:'passive',cost:C_S,icon:'📘',
     stats:r=>({mp:L(10,150,r),int:L(0,17,r)}),
-    cond:(r,cls)=>cls==='magic'?{matt:L(2,30,r),mastery:L(0,15,r),mres:L(0,25,r),dr:L(0,6,r)}:{},
-    info:r=>`+${f0(L(10,150,r))} MP, +${f0(L(0,17,r))} INT. With a magic weapon: +${f0(L(2,30,r))} Magic Attack, +${f0(L(0,15,r))}% mastery, ${f0(L(0,25,r))}% less damage from magic attacks and ${f0(L(0,6,r))}% less from everything. Rank 1 unlocks Mana Shield.`},
+    cond:(r,cls)=>cls==='magic'?{matt:L(6,30,r),mastery:L(0,15,r),mres:L(0,25,r),dr:L(0,6,r),prot:L(2,8,r)}:{},
+    info:r=>`+${f0(L(10,150,r))} MP, +${f0(L(0,17,r))} INT. With a magic weapon: +${f0(L(6,30,r))} Magic Attack, ${f0(L(2,8,r))}% less physical damage, +${f0(L(0,15,r))}% mastery, ${f0(L(0,25,r))}% less damage from magic attacks and ${f0(L(0,6,r))}% less from everything. `},
   {id:'rangemastery',name:'Range Mastery',tree:'passive',type:'passive',cost:C_L,icon:'🏹',
     stats:r=>({dex:L(2,50,r),str:L(0,6,r),will:L(0,10,r)}),
     cond:(r,cls)=>cls==='ranged'?{att:L(2,30,r),mastery:L(0,15,r),eva:L(0,12,r)}:{},
@@ -888,17 +905,19 @@ function rollFlames(it,mode){
 }
 
 /* ---- potential ---- */
+/* pools are weighted: [key, weight]. Main stats stay common so rolls are rarely all filler. */
 const POT_POOL = {
-  weapon:['attP','mattP','boss','ied','dmg','strP','dexP','intP','lukP','willP','crit'],
-  secondary:['attP','mattP','boss','ied','dmg','strP','dexP','intP','lukP','willP','hpP'],
-  gloves:['critDmg','crit','strP','dexP','intP','lukP','willP','allStat','hpP'],
-  armor:['strP','dexP','intP','lukP','willP','allStat','hpP','prot'],
-  acc:['strP','dexP','intP','lukP','willP','allStat','hpP','drop','meso','crit']
+  weapon:[['attP',4],['mattP',4],['boss',3],['ied',3],['dmg',3],['strP',3],['dexP',3],['intP',3],['lukP',3],['willP',3],['crit',2],['dmg10',1],['leech',1],['trigAtk',1]],
+  secondary:[['attP',4],['mattP',4],['boss',3],['ied',3],['dmg',3],['strP',3],['dexP',3],['intP',3],['lukP',3],['willP',3],['hpP',2],['block',2],['trigDef',1],['dr',1]],
+  gloves:[['critDmg',3],['crit',3],['strP',3],['dexP',3],['intP',3],['lukP',3],['willP',3],['allStat',2],['hpP',2],['leech',1],['trigAtk',1]],
+  armor:[['strP',3],['dexP',3],['intP',3],['lukP',3],['willP',3],['allStat',2],['hpP',3],['prot',2],['hpLv',2],['regen',1],['eva',1],['dr',1],['mres',1],['ign',1],['bossDr',1],['block',1]],
+  acc:[['strP',3],['dexP',3],['intP',3],['lukP',3],['willP',3],['allStat',2],['hpP',2],['drop',1],['meso',1],['crit',2],['xp',1],['regen',1],['eva',1],['pet',1],['hpLv',1]]
 };
 const APOT_POOL = {
-  weapon:['att','matt','attP','mattP','strP','dexP','intP','lukP','willP','crit'],
-  other:['att','matt','str','dex','int','luk','will','hp','strP','dexP','intP','lukP','willP','crit']
+  weapon:[['att',3],['matt',3],['attP',3],['mattP',3],['strP',2],['dexP',2],['intP',2],['lukP',2],['willP',2],['crit',2],['dmg',2],['boss',1],['ied',1]],
+  other:[['att',3],['matt',3],['str',2],['dex',2],['int',2],['luk',2],['will',2],['hp',3],['strP',2],['dexP',2],['intP',2],['lukP',2],['willP',2],['crit',2],['regen',1],['eva',1],['hpLv',1]]
 };
+function wpickPool(pool){let t=0;for(const [,w] of pool)t+=w;let x=Math.random()*t;for(const [k,w] of pool){if((x-=w)<0)return k;}return pool[0][0];}
 function potCat(it){const T=TYPES[it.type];if(T.slot==='weapon')return 'weapon';if(T.slot==='secondary')return 'secondary';if(T.slot==='gloves')return 'gloves';return T.cat==='acc'?'acc':'armor';}
 function potValue(k,r,t){
   if(r<1)return 0;
@@ -913,6 +932,19 @@ function potValue(k,r,t){
     case 'critDmg':return [0,0,3,8][r-1];
     case 'drop':case 'meso':return [0,0,0,20][r-1];
     case 'prot':return [0,0,3,5][r-1];
+    case 'dmg10':return [0,0,0,1][r-1];
+    case 'leech':return [0,.5,1,1.5][r-1];
+    case 'trigAtk':case 'trigDef':return [2,3,5,7][r-1];
+    case 'block':return [1,2,3,5][r-1];
+    case 'dr':return [0,0,2,3][r-1];
+    case 'mres':return [0,3,5,8][r-1];
+    case 'hpLv':return [0,1,2,3][r-1];
+    case 'regen':return [0,.2,.4,.6][r-1];
+    case 'eva':return [.5,1,1.5,2][r-1];
+    case 'ign':return [0,0,4,7][r-1];
+    case 'bossDr':return [0,0,4,6][r-1];
+    case 'xp':return [0,3,5,8][r-1];
+    case 'pet':return [0,8,14,20][r-1];
   }
   return 0;
 }
@@ -925,6 +957,13 @@ function apotValue(k,r,t){
     case 'strP':case 'dexP':case 'intP':case 'lukP':return [1,2,4,6][r-1];
     case 'attP':case 'mattP':return [1,3,6,9][r-1];
     case 'crit':return [1,2,3,4][r-1];
+    case 'willP':return [1,2,4,6][r-1];
+    case 'dmg':return [1,2,3,5][r-1];
+    case 'boss':return [0,3,6,9][r-1];
+    case 'ied':return [0,3,5,8][r-1];
+    case 'regen':return [0,.1,.2,.3][r-1];
+    case 'eva':return [0,.5,1,1.5][r-1];
+    case 'hpLv':return [0,0,1,1.5][r-1];
   }
   return 0;
 }
@@ -933,7 +972,7 @@ function rollLines(it,rank,add){
   const fn=add?apotValue:potValue,lines=[];
   for(let i=0;i<3;i++){
     let lr=i===0?rank:(chance(add?12:20)?rank:Math.max(1,rank-1));
-    let k,v,g=0;do{k=pick(pool);v=fn(k,lr,it.t);g++;}while(v<=0&&g<30);
+    let k,v,g=0;do{k=wpickPool(pool);v=fn(k,lr,it.t);g++;}while(v<=0&&g<30);
     if(v<=0){k=add?'hp':'hpP';v=fn(k,lr,it.t);}
     lines.push({k,v,r:lr});
   }
@@ -1041,12 +1080,12 @@ function sfCost(it,safe){return Math.max(5,Math.round(8*Math.pow(IP[it.t],1.7)*M
 
 /* ---- scrolls ---- */
 const SC_RATES=[100,70,30];
-const SC_STATS={weapon:['att','matt'],armor:['str','dex','int','luk','hp','att'],acc:['str','dex','int','luk']};
+const SC_STATS={weapon:['att','matt'],armor:['str','dex','int','luk','will','hp','att'],acc:['str','dex','int','luk','will']};
 function scrollCat(it){const T=TYPES[it.type];return T.slot==='weapon'?'weapon':T.cat==='acc'?'acc':'armor';}
 function scrollEffect(it,stat,rate){
   const f=1+it.t/8,i=SC_RATES.indexOf(rate),cat=scrollCat(it),o={},T=TYPES[it.type];
   if(cat==='weapon'){
-    const main=stat==='matt'?'int':T.cls==='ranged'?'dex':'str';
+    const main=stat==='matt'?'int':((CLASS_STATS[T.cls]||['str'])[0]);
     o[stat]=Math.round([1,2,4][i]*f);const ms=Math.round([0,1,2][i]*f);if(ms)o[main]=ms;
   }else if(cat==='acc'){o[stat]=Math.round([1,2,3][i]*f);}
   else{
@@ -1196,21 +1235,21 @@ const MAPS = [
   {n:'Casterly Rock',cp:1695,mod:4.0,theme:'crystal',mobs:['Skeleton Mage','Stone Sprite','Wind Sprite','Lightning Sprite','Fire Sprite'],pets:['Skeleton Mage','Stone Sprite','Wind Sprite','Lightning Sprite'],boss:{n:'Sprite Monarch',sp:'Lightning Sprite'}},
   {n:'Bone Cave',cp:1967,mod:4.4,theme:'cave',mobs:['Skeleton Warrior','Skeleton Protector','Stone Sprite','Zombie Warrior'],pets:['Stone Sprite'],boss:{n:'Ossuary Golem',sp:'Stone Sprite'}},
   {n:'Cape Warth',cp:2730,mod:4.8,theme:'darkcoast',mobs:['Zombie Warrior','Zombie Protector','Skeleton Archer','Fire Sprite'],pets:['Zombie Protector'],boss:{n:'Zombie Overlord',sp:'Zombie Warrior'}},
-  {n:'Wyl',cp:3795,mod:5.2,theme:'ruins',mobs:['Warrior of Ruins','Archer of Ruins','Mage of Ruins','Protector of Ruins'],pets:['Warrior of Ruins','Archer of Ruins'],boss:{n:'Guardian of Ruins',sp:'Protector of Ruins'}},
-  {n:'Vaith',cp:7277,mod:5.6,theme:'celestial',mobs:['Warrior of Ruins','Mage of Ruins','Protector of Ruins','Holy Unicorn','Prairie Unicorn'],pets:['Holy Unicorn','Prairie Unicorn'],boss:{n:'Unicorn Sovereign',sp:'Holy Unicorn'}},
-  {n:'???',cp:26000,mod:6.0,theme:'abyss',mobs:['Holy Unicorn','Prairie Unicorn','Dark Dragon','Shining Dragon','Prairie Dragon'],pets:['Holy Unicorn','Prairie Unicorn','Dark Dragon','Shining Dragon','Prairie Dragon'],boss:{n:'Nyxthar, the Hollow Star',sp:'Dark Dragon',hidden:true}},
+  {n:'Wyl',cp:2957,mod:5.2,theme:'ruins',mobs:['Warrior of Ruins','Archer of Ruins','Mage of Ruins','Protector of Ruins'],pets:['Warrior of Ruins','Archer of Ruins'],boss:{n:'Guardian of Ruins',sp:'Protector of Ruins'}},
+  {n:'Vaith',cp:3485,mod:5.6,theme:'celestial',mobs:['Warrior of Ruins','Mage of Ruins','Protector of Ruins','Holy Unicorn','Prairie Unicorn'],pets:['Holy Unicorn','Prairie Unicorn'],boss:{n:'Unicorn Sovereign',sp:'Holy Unicorn'}},
+  {n:'???',cp:4359,mod:6.0,theme:'abyss',mobs:['Holy Unicorn','Prairie Unicorn','Dark Dragon','Shining Dragon','Prairie Dragon'],pets:['Holy Unicorn','Prairie Unicorn','Dark Dragon','Shining Dragon','Prairie Dragon'],boss:{n:'Nyxthar, the Hollow Star',sp:'Dark Dragon',hidden:true}},
   /* ===== the Astral Frontier: Ascended and Divine gear drops here ===== */
-  {n:'Starfall Steppe',cp:36000,mod:6.4,theme:'starsteppe',frontier:1,mobs:['Nebula Slime','Astral Wolf','Comet Fox','Void Spider'],pets:['Nebula Slime','Astral Wolf','Comet Fox'],
+  {n:'Starfall Steppe',cp:5411,mod:6.4,theme:'starsteppe',frontier:1,mobs:['Nebula Slime','Astral Wolf','Comet Fox','Void Spider'],pets:['Nebula Slime','Astral Wolf','Comet Fox'],
     boss:{n:'Starmaw Alpha',sp:'Astral Wolf',art:'boss_alpha_werewolf',tint:'hue-rotate(-70deg) saturate(1.8) brightness(1.15)'}},
-  {n:'Eclipse Wastes',cp:50000,mod:6.8,theme:'eclipse',frontier:1,mobs:['Eclipse Goblin','Eclipse Shaman','Starbone Knight','Starbone Archer','Void Spider'],pets:['Eclipse Goblin','Eclipse Shaman','Starbone Archer'],
+  {n:'Eclipse Wastes',cp:6475,mod:6.8,theme:'eclipse',frontier:1,mobs:['Eclipse Goblin','Eclipse Shaman','Starbone Knight','Starbone Archer','Void Spider'],pets:['Eclipse Goblin','Eclipse Shaman','Starbone Archer'],
     boss:{n:'Eclipse Warchief',sp:'Eclipse Goblin',art:'boss_goblin_chieftain',tint:'hue-rotate(160deg) saturate(1.2) brightness(.8)'}},
-  {n:'Primordial Caldera',cp:70000,mod:7.2,theme:'caldera',frontier:1,mobs:['Primordial Bear','Magma Sprite','Primordial Wyrm','Eclipse Goblin'],pets:['Primordial Bear','Magma Sprite','Primordial Wyrm'],
+  {n:'Primordial Caldera',cp:7612,mod:7.2,theme:'caldera',frontier:1,mobs:['Primordial Bear','Magma Sprite','Primordial Wyrm','Eclipse Goblin'],pets:['Primordial Bear','Magma Sprite','Primordial Wyrm'],
     boss:{n:'Primordial Titan',sp:'Primordial Wyrm',art:'boss_ossuary_golem',tint:'hue-rotate(-120deg) saturate(2) brightness(1)'}},
-  {n:'Genesis Garden',cp:98000,mod:7.6,theme:'genesis',frontier:1,mobs:['Genesis Golem','Genesis Seer','Eternal Unicorn','Mythic Sprite'],pets:['Genesis Golem','Genesis Seer','Mythic Sprite'],
+  {n:'Genesis Garden',cp:9788,mod:7.6,theme:'genesis',frontier:1,mobs:['Genesis Golem','Genesis Seer','Eternal Unicorn','Mythic Sprite'],pets:['Genesis Golem','Genesis Seer','Mythic Sprite'],
     boss:{n:'Genesis Warden',sp:'Genesis Golem',art:'boss_guardian_of_ruins',tint:'hue-rotate(150deg) saturate(1.3) brightness(1.1)'}},
-  {n:'Eternal Spires',cp:137000,mod:8.0,theme:'eternal',frontier:1,mobs:['Eternal Unicorn','Eternal Wyrm','Genesis Seer','Mythic Sprite'],pets:['Eternal Unicorn','Eternal Wyrm'],
+  {n:'Eternal Spires',cp:11494,mod:8.0,theme:'eternal',frontier:1,mobs:['Eternal Unicorn','Eternal Wyrm','Genesis Seer','Mythic Sprite'],pets:['Eternal Unicorn','Eternal Wyrm'],
     boss:{n:'Eternal Empress',sp:'Eternal Unicorn',art:'boss_unicorn_sovereign',tint:'hue-rotate(290deg) saturate(1.5) brightness(1.05)'}},
-  {n:'The Mythic Throne',cp:190000,mod:8.4,theme:'mythic',frontier:1,mobs:['Mythic Dragon','Eternal Wyrm','Mythic Sprite','Mythic Revenant'],pets:['Mythic Dragon','Mythic Sprite','Mythic Revenant'],
+  {n:'The Mythic Throne',cp:14322,mod:8.4,theme:'mythic',frontier:1,mobs:['Mythic Dragon','Eternal Wyrm','Mythic Sprite','Mythic Revenant'],pets:['Mythic Dragon','Mythic Sprite','Mythic Revenant'],
     boss:{n:'Aurelion, the Undying Star',sp:'Mythic Dragon',art:'boss_hidden',tint:'sepia(.6) hue-rotate(10deg) saturate(2.2) brightness(1.4)'}}
 ];
 const ELITE_PRE = ['Fierce','Savage','Ancient','Raging','Cursed','Giant','Vicious','Dread'];
@@ -1225,13 +1264,17 @@ const BOSS_SKILL_N = {slam:'Crushing Blow',summon:'Call Minions',barrier:'Stone 
 const artSlug=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
 let MON = {hp:42,hpExp:3.0,atk:[2.6,6],atkExp:1.6};
 function mapProt(t){return Math.min(3+t*3.3,55);}
+/* boss strength relative to a normal monster of the region (tuned by simulation) */
+const BOSS_K={hp:6,late:.22,min:3.2,first:4.6,last:2.1,atk:1.35,atkEarly:1.2};
+/* late regions already have long fights, so bosses there carry a smaller health multiplier */
+function bossHpK(t){if(t===15)return BOSS_K.first;if(t===MAPS.length-1)return BOSS_K.last;return t<=8?BOSS_K.hp:Math.max(BOSS_K.min,BOSS_K.hp-(t-8)*BOSS_K.late);}
 function makeMonster(mi,kind){
-  const M=MAPS[mi],t=mi,r=M.cp/117,v=rnd(.88,1.12);
+  const M=MAPS[mi],t=mi,r=(M.r||M.cp/117),v=rnd(.88,1.12);
   const boss=kind==='boss',elite=kind==='elite';
   const spn=boss?M.boss.sp:pick(M.mobs);
   const sp=SPECIES[spn],A=ARCH[sp.arch];
   const emp=boss&&(G.map.bossWins[mi]||0)>=3;   /* beaten 3+ times: the boss returns Empowered */
-  const km={hp:(boss?(t===15?16:t===MAPS.length-1?20:M.frontier?12:10):elite?2.2:1)*(emp?1.5:1),atk:(boss?1.85:elite?1.35:1)*(emp?1.3:1),rew:(boss?18:elite?3:1)*(emp?1.6:1),cp:(boss?5:elite?2:1)*(emp?1.5:1)};
+  const km={hp:(boss?bossHpK(t):elite?2.2:1)*(emp?1.5:1),atk:(boss?(t<=8?BOSS_K.atkEarly:BOSS_K.atk):elite?1.35:1)*(emp?1.3:1),rew:(boss?18:elite?3:1)*(emp?1.6:1),cp:(boss?5:elite?2:1)*(emp?1.5:1)};
   const aff=elite?shuffle(Object.keys(ELITE_AFF)).slice(0,mi>=16?3:mi>=8?2:1):null;
   const hp=Math.round(MON.hp*Math.pow(r,MON.hpExp)*v*A.hp*km.hp);
   return {kind,sp:spn,arch:sp.arch,name:boss?(emp?'Empowered ':'')+(M.boss.hidden&&!(G.map.bossWins[mi]>0)?'???':M.boss.n):elite?`${aff.map(a=>ELITE_AFF[a].n).join(' ')} ${spn}`:spn,hidden:boss&&M.boss.hidden,
@@ -1360,13 +1403,15 @@ function initBattle(){B={m:null,p:{hp:1,mp:0},petHp:0,timer:300,deathStreak:0,cl
 function weaponCls(){const w=G.eq.weapon;return w?TYPES[w.type].cls:'melee';}
 function setCounts(eq){const c={};for(const s of SLOTS){const it=eq[s];if(it&&it.set)c[it.set]=(c[it.set]||0)+1;}return c;}
 function setBonus(setId,n){const o={};const fx=SETS[setId].fx;for(const k in fx){if(n>=+k)for(const s in fx[k])o[s]=(o[s]||0)+fx[k][s];}return o;}
+/* lighter classes get a little extra base health so their early bosses are winnable */
+const CLASS_HP={melee:0,ranged:8,magic:20,thief:20,spirit:4};
 function computeStats(o={}){
   const eq=o.eq||G.eq,c=G.char,s={};
-  ['hp','mp','str','dex','int','luk','will','att','matt','def','boss','dmg','crit','critDmg','critMul','allStat','strP','dexP','intP','lukP','willP','hpP','mpP','attP','mattP','drop','meso','prot','block','dr','mres','protIgn','mastery'].forEach(k=>s[k]=0);
+  ['hp','mp','str','dex','int','luk','will','att','matt','def','boss','dmg','crit','critDmg','critMul','allStat','strP','dexP','intP','lukP','willP','hpP','mpP','attP','mattP','drop','meso','prot','block','dr','mres','protIgn','mastery','hpLv','xp','ign','bossDr','eva','dmg10','regen','leech'].forEach(k=>s[k]=0);
   for(const k of PRIMARY)s[k]=c.base[k];
   const w=eq.weapon,cls=w?TYPES[w.type].cls:'melee';
-  const ied=[];
-  const add=(src)=>{for(const k in src){if(k==='iedList'){ied.push(...src[k]);continue;}if(k==='ied'){ied.push(src[k]);continue;}if(k==='allFlat'){MAIN5.forEach(m=>s[m]+=src[k]);continue;}s[k]=(s[k]||0)+src[k];}};
+  const ied=[],cond=[];
+  const add=(src)=>{for(const k in src){if(k==='iedList'){ied.push(...src[k]);continue;}if(k==='condList'){cond.push(...src[k]);continue;}if(k==='ied'){ied.push(src[k]);continue;}if(k==='allFlat'){MAIN5.forEach(m=>s[m]+=src[k]);continue;}s[k]=(s[k]||0)+src[k];}};
   for(const sk of SKILLS){const r=G.skills[sk.id]||0;add(sk.stats(r));if(sk.cond&&!o.noGear)add(sk.cond(r,cls));}
   if(!o.noGear){
     for(const sl of SLOTS){const it=eq[sl];if(it)add(itemStats(it));}
@@ -1375,14 +1420,16 @@ function computeStats(o={}){
   }
   if(!o.noTitle&&G.titles.active&&TITLE[G.titles.active])add(TITLE[G.titles.active].m);
   if(!o.noTree&&G.tree)add(treeStats());
+  const lvl=G.char?G.char.level:1;
+  for(const [st,ratio,b] of cond){const v=(s[st]||0)*(1+((s[st+'P']||0)+s.allStat)/100);if(v>=ratio*lvl)add(b);}
   const K=k=>(s[k]||0)>0;
-  if(K('k_jugg')){s.hpP+=30;s.defP=(s.defP||0)+20;}if(K('k_bers'))s.dmg+=35;if(K('k_riposte')){s.trigDef=(s.trigDef||0)+60;s.trigAtk=(s.trigAtk||0)-20;}
-  if(K('k_wind')){s.evaCap=(s.evaCap||0)+25;s.eva=(s.eva||0)+12;s.defP=(s.defP||0)-50;s.hpP-=10;}if(K('k_agony'))s.dot=(s.dot||0)+100;if(K('k_glass')){s.critMul+=80;s.hpP-=25;}
+  if(K('k_jugg')){s.hpP+=30;s.defP=(s.defP||0)+20;s.block+=5;}if(K('k_bastion')){s.block+=12;s.dr+=15;s.dmg-=20;}if(K('k_zen')){s.regen+=2;s.dr+=15;s.dmg-=20;}if(K('k_bers'))s.dmg+=35;if(K('k_riposte')){s.trigDef=(s.trigDef||0)+60;s.trigAtk=(s.trigAtk||0)-20;}
+  if(K('k_wind')){s.evaCap=(s.evaCap||0)+25;s.eva=(s.eva||0)+12;s.defP=(s.defP||0)-40;s.hpP-=10;}if(K('k_agony'))s.dot=(s.dot||0)+100;if(K('k_glass')){s.critMul+=80;s.hpP-=25;}
   if(K('k_gold')){s.drop+=60;s.meso+=80;s.dmg-=15;}if(K('k_arcane')){s.mattP+=40;s.attP-=50;}if(K('k_mom'))s.mpP+=25;if(K('k_trig')){s.trig=(s.trig||0)+50;s.dmg-=15;}if(K('k_bond')){s.pet=(s.pet||0)+120;s.dmg-=15;}
   const D={cls};
   for(const k of MAIN4)D[k]=Math.max(0,Math.round(s[k]*(1+(s[k+'P']+s.allStat)/100)));
   D.will=Math.max(0,Math.round(s.will*(1+(s.willP+s.allStat)/100)));
-  D.hpMax=Math.max(1,Math.round(s.hp*(1+s.hpP/100)));D.mpMax=Math.max(0,Math.round(s.mp*(1+s.mpP/100)));
+  D.hpMax=Math.max(1,Math.round((s.hp+s.hpLv*lvl)*(1+(s.hpP+(CLASS_HP[cls]||0))/100)));D.mpMax=Math.max(0,Math.round(s.mp*(1+s.mpP/100)));
   const [main,sec]=CLASS_STATS[cls]||CLASS_STATS.melee;
   D.main=main;D.sec=sec;
   D.att=Math.max(1,(s.att+(w?0:5))*(1+s.attP/100));D.matt=Math.max(1,(s.matt+3)*(1+s.mattP/100));
@@ -1396,21 +1443,21 @@ function computeStats(o={}){
   const lvK=60+6*(G.char?G.char.level:1);
   {const cx=D.will+D.luk*.5;D.crit=K('k_reso')?0:clamp(3+40*cx/(cx+lvK)+s.crit,0,100);}
   {const E={ranged:[D.dex,30,30],thief:[D.luk*.7+D.dex*.3,25,24]}[cls]||[D.luk*.5+D.dex*.3,10,9];const x=E[0];
-   D.eva=K('k_jugg')?0:Math.min(E[1]+(s.evaCap||0),2+E[2]*x/(x+lvK)+(s.eva||0));}
+   D.eva=K('k_jugg')?0:Math.min(E[1]+(s.evaCap||0)+(s.eva||0)*.5,2+E[2]*x/(x+lvK)+(s.eva||0));}
   /* class defenses: warriors block, monks shrug off damage, mages resist magic */
-  D.block=cls==='melee'?Math.min(45,4+(sec2isShield(eq)?10:0)+(s.block||0)):0;
+  D.block=cls==='melee'||K('k_bastion')?Math.min(45,(cls==='melee'?4+(sec2isShield(eq)?10:0):0)+(s.block||0)):Math.min(20,(s.block||0)*.5);
   D.dr=Math.min(40,s.dr||0);D.mres=Math.min(50,s.mres||0);
   D.critMul=s.critMul+s.critDmg;
-  const wt=w?w.type:'';const wd=(['greatsword','greataxe'].includes(wt)?s.w2h:['sword','axe','mace'].includes(wt)?s.w1h:wt==='dagger'?s.wDag:['bow','crossbow'].includes(wt)?s.wBow:['staff','wand'].includes(wt)?s.wMag:0)||0;
-  D.dmg=s.dmg+(s[cls+'P']||0)+wd;D.boss=s.boss;
+  const wt=w?w.type:'';const wd=(['greatsword','greataxe','spear'].includes(wt)?s.w2h:['sword','axe','mace'].includes(wt)?s.w1h:['dagger','claw'].includes(wt)?(s.wThief||0)+(s.wDag||0):wt==='knuckle'?s.wFist:['bow','crossbow'].includes(wt)?s.wBow:['staff','wand'].includes(wt)?s.wMag:0)||0;
+  D.dmg=s.dmg+(s[cls+'P']||0)+wd+(s.dmg10||0)*Math.floor(lvl/10);D.boss=s.boss;
   D.trig=s.trig||0;D.trigAtk=s.trigAtk||0;D.trigDef=s.trigDef||0;D.dot=s.dot||0;D.pet=s.pet||0;D.petHp=s.petHp||0;D.leech=s.leech||0;D.regen=s.regen||0;
-  D.takenMul=K('k_bers')?1.15:1;D.hitMul=K('k_agony')?.75:1;D.mom=K('k_mom')?.3:0;D.ks=Object.keys(s).filter(k=>k.startsWith('k_')&&s[k]>0);
+  D.takenMul=K('k_bers')?1.15:1;D.xp=s.xp;D.ign=Math.min(40,s.ign);D.bossDr=Math.min(40,s.bossDr);D.petDr=K('k_bond')?30:0;D.hitMul=K('k_agony')?.75:1;D.mom=K('k_mom')?.3:0;D.ks=Object.keys(s).filter(k=>k.startsWith('k_')&&s[k]>0);
   D.ied=(1-ied.reduce((a,x)=>a*(1-x/100),1))*100;
   D.protIgn=s.protIgn;
   D.def=Math.max(0,(s.def+D.str/10)*(1+(s.defP||0)/100));
   const rp=s.prot;D.protRaw=rp;D.prot=clamp(rp<=40?rp:40+(rp-40)*.5,0,80);
   D.drop=s.drop;D.meso=s.meso;
-  D.pw=o.noGear?{}:activePowers(eq);
+  D.pw=o.noGear?{}:activePowers(eq);for(const k in s)if(k.startsWith('pw_')&&s[k]>0){const id=k.slice(3);D.pw[id]=Math.max(D.pw[id]||0,s[k]);}
   const br=G.skills.blacksmith||0;D.bs={succ:L(0,10,br),boomRed:L(0,.5,br)};
   return D;
 }
@@ -1621,7 +1668,7 @@ function spawn(){
       else if(r<2.35)enc='jelly';
       else if(mi>=1&&r<3.85){B.amb=3;HOOK.log('⚠️ <b>Ambush!</b> A pack closes in: three fights in a row with no time to recover (+60% rewards).','boss');}}
     if(!enc&&chance(6))kind='elite';}
-  B.wantBoss=false;B.m=enc?makeEncounter(mi,enc):makeMonster(mi,kind);B.round=0;B.soulUsed=false;B.pPsnT=0;B.veil=0;B.pwS={n:B.pwS?B.pwS.n:0,frT:0,frV:0,ph:0};
+  B.wantBoss=false;B.m=enc?makeEncounter(mi,enc):makeMonster(mi,kind);B.round=0;B.soulUsed=false;B.pPsnT=0;B.veil=0;B.aim=0;B.pwS={n:B.pwS?B.pwS.n:0,frT:0,frV:0,ph:0};
   let fresh=true;
   if(B.amb>0&&!enc&&kind!=='boss'){if(B.ambOn)fresh=false;B.ambOn=true;B.amb--;B.m.amb=1;B.m.xp=Math.round(B.m.xp*1.6);B.m.gold=Math.round(B.m.gold*1.6);B.m.name='Ambushing '+B.m.name;}
   else{B.amb=0;B.ambOn=false;}
@@ -1631,7 +1678,7 @@ function spawn(){
   if(enc==='mimic')HOOK.log(`💰 A treasure chest… with teeth! A <b>Gilded Mimic</b> attacks! <span class="dim">Lv.${m.lv} · CP ${fmt(m.cp)}</span>`,'elite');
   else if(enc==='jelly')HOOK.log(`✨ A <b>Golden Jelly</b> wobbles past. Beat it within 6 turns before it escapes!`,'elite');
   else if(enc==='rift')HOOK.log(`🌀 Reality tears open. The <b>Rift Tyrant</b> steps through! <span class="dim">Lv.${m.lv} · CP ${fmt(m.cp)}</span>`,'boss');
-  else if(!G.opts.compactLog||kind!=='normal'||m.amb)HOOK.log(`<b>${esc(m.name)}</b> appears! <span class="dim">Lv.${m.lv} · CP ${fmt(m.cp)}</span>${m.aff?` <span class="dim">(${m.aff.map(a=>ELITE_AFF[a].d).join('; ')})</span>`:''}${m.emp?' <span class="dim">(Empowered: stronger, richer loot)</span>':''}`,cls);
+  else if(!G.opts.compactLog||kind!=='normal'||m.amb)HOOK.log(`<b>${esc(m.name)}</b> appears! <span class="dim">Lv.${m.lv} · CP ${fmt(m.cp)}</span>${m.aff?` <span class="dim">(${m.aff.map(a=>ELITE_AFF[a].d).join('; ')})</span>`:''}${m.emp?' <span class="dim">(Empowered: stronger, richer loot)</span>':''}${m.magic&&kind==='boss'?' <span class="dim">🔮 Magic attacker: magic resistance helps, physical defense only half counts</span>':''}`,cls);
   if(m.kind==='boss')HOOK.vfx('bossin');
   HOOK.dirty('battle');HOOK.dirty('monster');
 }
@@ -1704,11 +1751,15 @@ function playerAct(){
   const multiHit=(n,pct)=>{let t=0,any=false;for(let i=0;i<n;i++){let d=rollPhys()*pct/100;if(critRoll()){d*=1+S.critMul/100;any=true;}t+=d;}multi=n;return [t,any];};
   let multiCrit=false;
   switch(used?used.id:null){
-    case 'luckyseven':[dmg,multiCrit]=multiHit(2,L(55,90,r));break;
-    case 'flurry':[dmg,multiCrit]=multiHit(r>=12?5:r>=6?4:3,L(32,52,r));break;
+    case 'luckyseven':[dmg,multiCrit]=multiHit(2,L(70,110,r));break;
+    case 'flurry':[dmg,multiCrit]=multiHit(r>=10?6:5,L(46,72,r));break;
     case 'assassinate':dmg=rollPhys()*L(180,320,r)/100;cb=L(10,25,r);cmb=L(20,50,r);if(m.hp<m.hpMax*.25)forceCrit=true;break;
-    case 'spiritblast':dmg=rollPhys()*L(200,450,r)/100;protIgn=L(20,50,r);after=()=>{const h=Math.round(S.hpMax*L(3,8,r)/100);p.hp=Math.min(S.hpMax,p.hp+h);HOOK.float('p','+'+fmt(h),'heal');};break;
+    case 'spiritblast':dmg=rollPhys()*L(230,500,r)/100;protIgn=L(20,50,r);after=()=>{const h=Math.round(S.hpMax*L(3,8,r)/100);p.hp=Math.min(S.hpMax,p.hp+h);HOOK.float('p','+'+fmt(h),'heal');};break;
     case 'smash':dmg=rollPhys()*L(240,720,r)/100;break;
+    case 'brandish':[dmg,multiCrit]=multiHit(2,L(130,300,r));break;
+    case 'arrowrain':[dmg,multiCrit]=multiHit(r>=12?5:r>=6?4:3,L(55,95,r));break;
+    case 'venomblade':dmg=rollPhys()*L(140,300,r)/100;after=()=>{if(m.poisonStacks<6){m.poisonStacks++;m.poison+=S.physMax*L(.05,.16,r);}};break;
+    case 'palmstrike':dmg=rollPhys()*L(170,400,r)/100;after=()=>{if(m.hp>0&&chance(L(10,25,r))){m.stun=1;HOOK.log(`${esc(m.name)} is stunned!`,'you');}};break;
     case 'mirage':dmg=rollPhys()*L(130,320,r)/100;after=()=>{if(m.poisonStacks<6){m.poisonStacks++;m.poison+=S.physMax*L(.04,.15,r)*(1+S.will/500);}};break;
     case 'lifedrain':dmg=rollPhys()*(130+S.str*L(.02,.16,r))/100;after=d=>{const h=Math.round(d*L(30,100,r)/100);p.hp=Math.min(S.hpMax,p.hp+h);HOOK.float('p','+'+fmt(h),'heal');};break;
     case 'corrosive':dmg=rollPhys()*L(130,320,r)/100;after=()=>{m.corr=Math.min(m.prot,m.corr+L(1,3,r)+S.dex*L(.002,.006,r));};break;
@@ -1722,6 +1773,7 @@ function playerAct(){
     default:if(S.cls==='magic'){dmg=rollMag();magic=true;}else dmg=rollPhys();
   }
   if(B.veil){forceCrit=true;dmg*=1+B.veil/100;B.veil=0;}
+  if(B.aim){dmg*=1+B.aim/100;B.aim=0;}
   let crit;if(multi&&!forceCrit)crit=multiCrit;else{crit=forceCrit||critRoll(cb);if(crit)dmg*=1+(S.critMul+cmb)/100;}
   dmg*=pwPreHit(m);
   HOOK.vfx(used?(used.fx||'slash'):(S.cls==='magic'?'magic':S.cls==='ranged'?'arrow':S.cls==='thief'?'arrow':'slash'),{crit});
@@ -1772,13 +1824,13 @@ function monsterStrike(mult){
   if(toPet)HOOK.vfx('matk',{magic:m.magic,pet:true});
   if(!toPet&&chance(m.magic?S.eva*.5:S.eva)){HOOK.vfx('matk',{magic:m.magic,dodge:true});HOOK.float('p','MISS','miss');if(!G.opts.compactLog)HOOK.log(`💨 You dodge ${esc(m.name)}'s attack!`,'you');return 0;}
   if(toPet){
-    const ps=B.petS;let d=raw*(1-ps.prot/100);if(taunt)d*=taunt===2?.75:.85;d=Math.max(1,Math.round(d));B.petHp=Math.max(0,B.petHp-d);
+    const ps=B.petS;let d=raw*(1-ps.prot/100)*(1-(S.petDr||0)/100);if(taunt)d*=taunt===2?.75:.85;d=Math.max(1,Math.round(d));B.petHp=Math.max(0,B.petHp-d);
     HOOK.float('pet',fmt(d),'hurt');if(!G.opts.compactLog)HOOK.log(`${esc(m.name)} hits ${esc(B.pet.name)} for <b>${fmt(d)}</b>`,'enemy');
     const ct=petHas(B.pet,'counter');if(ct&&B.petHp>0&&chance(30)){const f=hitMonster(rnd(ps.atkMin,ps.atkMax)*(ct===2?1:.5),{by:'pet'});if(!G.opts.compactLog)HOOK.log(`🐾 counters for <b>${fmt(f)}</b>`,'pet');}
     if(B.petHp<=0&&!G.opts.compactLog)HOOK.log(`${esc(B.pet.name)} is knocked out!`,'enemy');return 0;
   }
   if(pw('aegis')&&chance(pw('aegis'))){pwHit();HOOK.vfx('guard');HOOK.float('p','🛡️ BLOCK','def');if(!G.opts.compactLog)HOOK.log(`🛡️ <b class="pwn">Aegis</b> blocks ${esc(m.name)}'s attack!`,'power');return 0;}
-  let def=null;for(const sk of shuffle(activeOf('defense'))){if(chance(trigChance(sk))){const mc=sk.id==='manashield'?0:sk.mp(G.skills[sk.id]||0);if(p.mp>=mc){def=sk;p.mp-=mc;break;}}}
+  const brace=mult>=2.5;let def=null;for(const sk of shuffle(activeOf('defense'))){if(brace||chance(trigChance(sk))){const mc=sk.id==='manashield'?0:sk.mp(G.skills[sk.id]||0);if(p.mp>=mc){def=sk;p.mp-=mc;break;}}}
   const r=def?G.skills[def.id]:0;
   HOOK.vfx('matk',{magic:m.magic,def:def?def.id:null});
   if(def&&def.id==='windstep'){const f=hitMonster(rollPhys()*L(60,160,r)/100,{});HOOK.float('p','DODGE','miss');HOOK.vfx('arrow',{});if(!G.opts.compactLog)HOOK.log(`🍃 <b>Wind Step</b>: you leap clear and fire back for <b>${fmt(f)}</b>!`,'you');return 0;}
@@ -1794,8 +1846,11 @@ function monsterStrike(mult){
   const red=Math.min(0.6,D/(D+4*m.atkMax));
   let d=raw*(1-red)*(1-P/100)*S.takenMul,absorbed=0;
   if(S.dr>0)d*=1-S.dr/100;
+  if(m.kind==='boss'&&S.bossDr>0)d*=1-S.bossDr/100;
+  let ignored=false;if(S.ign>0&&chance(S.ign)){d*=.5;ignored=true;}
   if(m.magic&&S.mres>0)d*=1-S.mres/100;
   let blocked=false;if(S.block>0&&!def&&chance(S.block)){d*=.3;blocked=true;HOOK.vfx('guard');HOOK.float('p','BLOCK','def');}
+  if(def&&def.id==='camouflage'){d*=1-L(50,80,r)/100;B.aim=L(20,60,r);HOOK.vfx('guard');HOOK.float('p','COVER','def');}
   let ironHeal=0;if(def&&def.id==='ironbody'){d*=1-L(35,70,r)/100;ironHeal=d*L(20,60,r)/100;HOOK.vfx('guard');HOOK.float('p','IRON BODY','def');}
   if(S.mom>0&&p.mp>0&&d>0){const mm=Math.min(p.mp,d*S.mom);p.mp-=mm;d-=mm;absorbed+=mm;}
   if(def&&def.id==='manashield'&&d>0){const per=L(.5,1.5,r)+S.int*L(.02,.1,r);const mx=Math.min(p.mp,L(10,40,r));absorbed=Math.min(d*L(40,90,r)/100,mx*per);p.mp-=absorbed/per;d-=absorbed;HOOK.vfx('manashield');}
@@ -1842,7 +1897,7 @@ function win(){
   let gold=Math.round(m.gold*(1+S.luk/400)*(1+S.meso/100));
   if(pw('midas')&&chance(10)){gold*=pw('midas');pwHit();HOOK.float('m','💰 ×'+pw('midas'),'pw');if(!G.opts.compactLog)HOOK.log(`💰 <b class="pwn">Midas Touch</b>: ×${pw('midas')} gold!`,'power');}
   G.gold+=gold;bountyEvent('kill');bountyEvent('gold',gold);if(m.kind==='elite')bountyEvent('elite');
-  gainXp(m.xp);petGainXp(Math.round(m.xp*.6));
+  gainXp(Math.round(m.xp*(1+(S.xp||0)/100)));petGainXp(Math.round(m.xp*.6));
   if(G.eq.weapon&&G.eq.weapon.soul!=null)G.soulCharge=Math.min(1000,G.soulCharge+(m.kind==='boss'?100:m.kind==='elite'?30:10));
   const mi=G.map.cur;
   const region=m.kind==='boss'&&!m.enc;
@@ -1957,65 +2012,96 @@ function migrate(g){
     const a=g.opts.autoSell||[];g.opts.autoQ=a[2]?4:a[1]?3:a[0]?2:0;g.opts.keepPot=a[2]?3:a[1]?2:2;}g.rec.maxLvl=Math.max(g.rec.maxLvl||0,g.char.level);SKILLS.forEach(s=>{if(g.skills[s.id]==null)g.skills[s.id]=0;});SLOTS.forEach(s=>{if(g.eq[s]===undefined)g.eq[s]=null;});
   return g;
 }
-function loadFrom(str){const g=JSON.parse(str);if(!g||!g.char||!g.skills)throw new Error('Not a Battle without End save.');G=migrate(g);if(G._dustGold){const n=G._dustGold;delete G._dustGold;setTimeout(()=>{try{HOOK.log(`💰 Spell Dust is gone: your old dust was converted into <b>${fmt(n)} gold</b>. Selling gear now pays gold only.`,'loot');HOOK.toast(`Old spell dust converted to ${fmt(n)} gold`);}catch(e){}},900);}initBattle();recalc();B.p.mp=S.mpMax;if(!G.shop.items.length)shopRefresh(true);return true;}
+function loadFrom(str){const g=JSON.parse(str);if(!g||!g.char||!g.skills)throw new Error('Not a Battle without End save.');G=migrate(g);treeState();if(G._treeReset){delete G._treeReset;setTimeout(()=>{try{HOOK.log('🌳 The <b>passive tree was rebuilt</b> with new class sectors, a Warden defense sector and new keystones. All your points were refunded for free.','title');HOOK.toast('Passive tree rebuilt: points refunded');}catch(e){}},1100);}if(G._dustGold){const n=G._dustGold;delete G._dustGold;setTimeout(()=>{try{HOOK.log(`💰 Spell Dust is gone: your old dust was converted into <b>${fmt(n)} gold</b>. Selling gear now pays gold only.`,'loot');HOOK.toast(`Old spell dust converted to ${fmt(n)} gold`);}catch(e){}},900);}initBattle();recalc();B.p.mp=S.mpMax;if(!G.shop.items.length)shopRefresh(true);return true;}
 function encodeSave(){return btoa(unescape(encodeURIComponent(serialize())));}
 function decodeSave(s){s=s.trim();if(s.startsWith('{'))return s;return decodeURIComponent(escape(atob(s)));}
 /* ================= PASSIVE TREE (Path-of-Exile style) =================
    Six sectors around a hub. Each sector: a start, attribute travel nodes, six themed clusters (minor ring + notable),
    a sector keystone on the rim, and a hybrid keystone shared with the next sector. Bridges join neighbouring sectors. */
 const TREE_SECT=[
- {key:'str',name:'Brute',col:'#e0503a',attrs:['str'],
-  cl:[['Constitution',{hpP:3},'Heart of the Mountain',{hpP:10,str:20}],['Bulwark',{defP:6},'Iron Hide',{defP:25,prot:3}],
-      ['Heavy Blows',{meleeP:4},'Crushing Force',{meleeP:12,boss:8}],['Bloodthirst',{leech:.3},'Vampiric Fury',{leech:1.2,dmg:5}],
-      ['Two-handed Mastery',{w2h:5},"Titan's Grip",{w2h:15,critMul:10}],['Resilience',{prot:1},'Unbreakable',{prot:4,hpP:6}]],
-  ks:['k_jugg',"Juggernaut's Oath",'+30% Max HP and +20% Defense. You cannot dodge.']},
- {key:'blade',name:'Blademaster',col:'#e89a3a',attrs:['str','dex'],
-  cl:[['Precision',{crit:1},'Keen Edge',{crit:4,critMul:12}],['Swordplay',{w1h:5},'Blade Flurry',{w1h:15,trigAtk:8}],
-      ['Riposte',{trigDef:4},'Parry Master',{trigDef:14,defP:10}],["Duelist's Focus",{dmg:3},'Coup de Grâce',{dmg:8,ied:8}],
-      ['Dagger Arts',{wDag:6},"Assassin's Mark",{wDag:15,crit:3}],['Footwork',{eva:.6},'Light on Your Feet',{eva:2.5,dex:20}]],
-  ks:['k_reso','Resolute Technique','Your hits never crit, but always roll maximum damage (100% mastery).']},
- {key:'dex',name:'Hunter',col:'#4ac060',attrs:['dex'],
-  cl:[['Marksmanship',{rangedP:4},'Eagle Eye',{rangedP:12,crit:2}],['Evasion',{eva:.7},'Phantom Step',{eva:3,evaCap:3}],
-      ['Venom',{dot:6},'Virulent Toxins',{dot:25,ied:4}],['Bowyer',{wBow:6},'Longshot',{wBow:16,boss:6}],
-      ['Agility',{dexP:2},"Hawk's Grace",{dexP:8,eva:1}],["Hunter's Instinct",{drop:3},'Trophy Hunter',{drop:10,boss:6}]],
-  ks:['k_wind','Wind Dancer','+12% Avoidability and +25% Avoidability cap. −50% Defense, −10% Max HP.']},
- {key:'luk',name:'Trickster',col:'#b070e0',attrs:['luk'],
-  cl:[['Lethality',{critMul:4},'Deadly Aim',{critMul:16,crit:2}],['Fortune',{meso:5},'Midas Hands',{meso:18,drop:6}],
-      ['Opportunist',{crit:1},'Lucky Strike',{crit:5,lukP:5}],['Shadow Craft',{ied:2},'Armor Piercer',{ied:10,dmg:4}],
-      ['Slippery',{eva:.5},'Smoke and Mirrors',{eva:2,trigDef:6}],['Gambler',{lukP:2},'Jackpot',{lukP:8,critMul:8}]],
+ {key:'str',name:'Warrior',col:'#e0503a',attrs:['str'],
+  cl:[['Constitution',{hpP:3},'Heart of the Mountain',{hpP:8,hpLv:3}],
+      ['Heavy Blows',{meleeP:4},'Crushing Force',{meleeP:10,boss:8},{req:['str',6],b:{ied:10}}],
+      ['Shield Wall',{block:1.5},'Bulwark',{block:5,defP:15}],
+      ['Bloodthirst',{leech:.3},'Vampiric Fury',{leech:1,dmg:5,pw_vamp:1}],
+      ['Two-handed Mastery',{w2h:5},"Titan's Grip",{w2h:14,critMul:10}],
+      ['Swordplay',{w1h:5},'Blade Dancer',{w1h:14,trigAtk:8},{req:['str',6],b:{crit:5}}]],
+  ks:['k_jugg',"Juggernaut's Oath",'+30% Max HP, +20% Defense and +5% block. You cannot dodge.']},
+ {key:'dex',name:'Archer',col:'#4ac060',attrs:['dex'],
+  cl:[['Marksmanship',{rangedP:4},'Eagle Eye',{rangedP:10,crit:3},{req:['dex',6],b:{critMul:15}}],
+      ['Evasion',{eva:.7},'Phantom Step',{eva:3,evaCap:3}],
+      ['Venom',{dot:6},'Virulent Toxins',{dot:22,ied:5}],
+      ['Bowyer',{wBow:5},'Longshot',{wBow:14,boss:8}],
+      ['Agility',{dexP:2},"Hawk's Grace",{dexP:7,eva:1.5}],
+      ['Survivalist',{hpP:2},'Wild Endurance',{hpP:6,regen:.6,hpLv:2}]],
+  ks:['k_wind','Wind Dancer','+12% Dodge and +25% Dodge cap. −40% Defense, −10% Max HP.']},
+ {key:'luk',name:'Thief',col:'#b070e0',attrs:['luk'],
+  cl:[['Lethality',{critMul:4},'Deadly Aim',{critMul:14,crit:2}],
+      ['Opportunist',{crit:1},'Lucky Strike',{crit:4,lukP:5},{req:['luk',6],b:{critMul:20}}],
+      ['Shadow Craft',{ied:2},'Armor Piercer',{ied:10,dmg:4}],
+      ['Slippery',{eva:.5},'Smoke and Mirrors',{eva:2,trigDef:8}],
+      ['Fortune',{meso:5},'Midas Hands',{meso:18,drop:6,pw_midas:1}],
+      ['Dirty Fighting',{wThief:5},'Backstab',{wThief:12,pw_execute:1}]],
   ks:['k_glass','Glass Cannon','+80% Critical Damage. −25% Max HP.']},
- {key:'int',name:'Sage',col:'#4a8ae8',attrs:['int'],
-  cl:[['Arcana',{mattP:3},'Arcane Mind',{mattP:10,int:20}],['Spellweaving',{magicP:4},'Elemental Fury',{magicP:12,crit:2}],
-      ['Clarity',{mpP:4},'Wellspring',{mpP:15,mp:40}],['Pyromancy',{dot:6},'Inferno',{dot:22,magicP:5}],
-      ['Staff Lore',{wMag:5},'Channeling',{wMag:14,trigAtk:6}],['Wisdom',{intP:2},"Scholar's Insight",{intP:8,mattP:4}]],
-  ks:['k_arcane','Arcane Ascendant','+40% Magic Attack. −50% Attack Power.']},
- {key:'will',name:'Paladin',col:'#e8d070',attrs:['will'],
-  cl:[['Zeal',{trig:3},'Quickened Faith',{trig:10,willP:4}],['Devotion',{willP:2},'Unyielding Will',{willP:8,hpP:4}],
-      ['Companionship',{pet:8},'Pack Leader',{pet:30,petHp:15}],['Sanctuary',{defP:5},'Divine Shield',{defP:18,trigDef:8}],
-      ['Battle Hymn',{trigAtk:3},'War Chant',{trigAtk:12,dmg:3}],['Restoration',{regen:.4},'Second Wind',{regen:1.5,hpP:4}]],
-  ks:['k_trig','Trigger Happy','All skill trigger chances are increased by 50%. −15% Damage.']}
+ {key:'int',name:'Mage',col:'#4a8ae8',attrs:['int'],
+  cl:[['Arcana',{mattP:3},'Arcane Mind',{mattP:8,int:20},{req:['int',6],b:{magicP:12}}],
+      ['Spellweaving',{magicP:4},'Elemental Fury',{magicP:10,crit:2}],
+      ['Clarity',{mpP:4},'Wellspring',{mpP:14,mp:40,pw_arcane:1}],
+      ['Pyromancy',{dot:6},'Inferno',{dot:20,magicP:5}],
+      ['Warding',{mres:3},'Arcane Ward',{mres:8,dr:4,hpLv:2}],
+      ['Wisdom',{intP:2},"Scholar's Insight",{intP:7,xp:6}]],
+  ks:['k_mom','Mind over Matter','30% of damage taken is paid with MP while you have it. +25% Max MP.']},
+ {key:'will',name:'Monk',col:'#e8d070',attrs:['will'],
+  cl:[['Inner Peace',{regen:.3},'Second Wind',{regen:1.2,hpP:4,pw_phoenix:1}],
+      ['Iron Fist',{wFist:5},'Dragon Palm',{wFist:14,ied:6}],
+      ['Discipline',{dr:1},'Stone Skin',{dr:4,defP:12},{req:['will',6],b:{dr:4}}],
+      ['Zeal',{trig:3},'Quickened Faith',{trig:9,willP:4}],
+      ['Devotion',{willP:2},'Unyielding Will',{willP:7,hpP:4}],
+      ['Chi Flow',{spiritP:4},'Hundred Fists',{spiritP:10,pw_haste:1}]],
+  ks:['k_zen','Zen Master','Heal 2% of Max HP every turn and take 15% less damage. −20% Damage.']},
+ {key:'hp',name:'Warden',col:'#5ad0c8',attrs:['hp'],
+  cl:[['Fortitude',{hpP:3},'Colossus',{hpP:8,hpLv:4}],
+      ['Armor Training',{defP:6},'Iron Hide',{defP:20,prot:3}],
+      ['Resilience',{prot:1},'Unbreakable',{prot:4,bossDr:6}],
+      ['Warding Runes',{mres:3},'Spell Breaker',{mres:10,ign:5}],
+      ['Companionship',{pet:8},'Pack Leader',{pet:30,petHp:20}],
+      ['Recovery',{regen:.3},'Troll Blood',{regen:1,pw_troll:1}]],
+  ks:['k_bastion','Bastion','Any class can block: +12% block chance and 15% less damage taken. −20% Damage.']}
 ];
-const TREE_HYB=[['k_bers',"Berserker's Pact",'+35% Damage. You take 15% more damage.'],['k_riposte',"Duelist's Riposte",'Defense skills trigger 60% more often; attack skills 20% less.'],
-  ['k_agony','Perfect Agony','Damage over time (poison, burn) +100%. Direct hits deal 25% less.'],['k_gold','Golden Touch','+60% Drop rate and +80% Gold. −15% Damage.'],
-  ['k_mom','Mind over Matter','30% of damage taken is paid with MP while you have it. +25% Max MP.'],['k_bond','Ancestral Bond','Pet damage +120%. −15% Damage.']];
+/* hybrid keystones sit between sector s and s+1 */
+const TREE_HYB=[['k_bers',"Berserker's Pact",'+35% Damage. You take 15% more damage.'],
+  ['k_agony','Perfect Agony','Damage over time (poison, burn, venom) +100%. Direct hits deal 25% less.'],
+  ['k_gold','Golden Touch','+60% Drop rate and +80% Gold. −15% Damage.'],
+  ['k_trig','Trigger Happy','All skill trigger chances +50%. −15% Damage.'],
+  ['k_bond','Ancestral Bond','Pet damage +120% and pets take 30% less damage. −15% Damage.'],
+  ['k_riposte',"Duelist's Riposte",'Defense skills trigger 60% more often; attack skills 20% less.']];
+const TREE_V=2;
 const STAT_LBL={hpP:['Max HP','%'],mpP:['Max MP','%'],hp:['Max HP',''],mp:['Max MP',''],str:['STR',''],dex:['DEX',''],int:['INT',''],luk:['LUK',''],will:['WILL',''],
   strP:['STR','%'],dexP:['DEX','%'],intP:['INT','%'],lukP:['LUK','%'],willP:['WILL','%'],defP:['Defense','%'],prot:['Damage taken reduction','%'],meleeP:['Melee damage','%'],
   rangedP:['Ranged damage','%'],magicP:['Magic damage','%'],leech:['of damage leeched as HP','%'],w2h:['Damage with two-handed weapons','%'],w1h:['Damage with one-handed weapons','%'],
   wDag:['Damage with daggers','%'],wBow:['Damage with bows and crossbows','%'],wMag:['Damage with staves and wands','%'],crit:['Critical Rate','%'],critMul:['Critical Damage','%'],
   dmg:['Damage','%'],boss:['Boss Damage','%'],ied:['Ignore DEF','%'],eva:['Avoidability','%'],evaCap:['Avoidability cap','%'],dot:['Damage over time','%'],drop:['Drop rate','%'],
   meso:['Gold gained','%'],mattP:['Magic Attack','%'],attP:['Attack Power','%'],trig:['Skill trigger chance (all)','%'],trigAtk:['Attack skill trigger chance','%'],
-  trigDef:['Defense skill trigger chance','%'],pet:['Pet damage','%'],petHp:['Pet HP','%'],regen:['Max HP regenerated per round','%']};
-function statTxt(k,v){const L=STAT_LBL[k];if(!L)return `${k} ${v}`;const n=Math.round(v*10)/10;return L[1]==='%'?(k==='leech'||k==='regen'?`${n}% ${L[0].replace(/^of /,'of ')}`:`+${n}% ${L[0]}`):`+${n} ${L[0]}`;}
-function nodeLines(n){if(n.k==='key')return [n.d];return Object.entries(n.m).map(([k,v])=>statTxt(k,v));}
+  trigDef:['Defense skill trigger chance','%'],pet:['Pet damage','%'],petHp:['Pet HP','%'],regen:['Max HP regenerated per round','%'],
+  hpLv:['Max HP per level',''],xp:['EXP gained','%'],ign:['Chance to ignore half of a hit','%'],bossDr:['Less damage taken from bosses','%'],block:['Block chance','%'],
+  dr:['Less damage taken','%'],mres:['Magic resistance','%'],wThief:['Damage with daggers and claws','%'],wFist:['Damage with knuckles','%'],
+  thiefP:['Thief damage','%'],spiritP:['Monk damage','%'],att:['Attack Power',''],matt:['Magic Attack','']};
+function statTxt(k,v){if(k.startsWith('pw_')){const P=POWERS[k.slice(3)];return P?`Grants ${P.ic} ${P.n} ${'I'.repeat(v)}: ${P.d(pwVal(k.slice(3),v))}`:k;}const L=STAT_LBL[k];if(!L)return `${k} ${v}`;const n=Math.round(v*10)/10;return L[1]==='%'?(k==='leech'||k==='regen'?`${n}% ${L[0].replace(/^of /,'of ')}`:`+${n}% ${L[0]}`):`+${n} ${L[0]}`;}
+function nodeLines(n){if(n.k==='key')return [n.d];const out=Object.entries(n.m).map(([k,v])=>statTxt(k,v));
+  if(n.req){const [st,ratio]=n.req,lv=G&&G.char?G.char.level:1,need=Math.ceil(ratio*lv),have=S?Math.round(S[st]||0):0;
+    out.push(`If ${st.toUpperCase()} is at least ${ratio}× your level (${have}/${need}): `+Object.entries(n.b).map(([k,v])=>statTxt(k,v)).join(', '));}
+  return out;}
 const TREE=(function build(){
   const N=[],E=[],rad=d=>d*Math.PI/180;
   const P=(r,deg,off=0)=>{const a=rad(deg);return [Math.round(r*Math.cos(a)-off*Math.sin(a)),Math.round(r*Math.sin(a)+off*Math.cos(a))];};
   const node=(k,s,xy,n,m,extra)=>{const o=Object.assign({id:N.length,k,s,x:xy[0],y:xy[1],n,m:m||{}},extra||{});N.push(o);return o.id;};
   const link=(a,b)=>{E.push([a,b]);};
-  const attrNode=(s,xy,i)=>{const S=TREE_SECT[s],a=S.attrs[i%S.attrs.length];return node('attr',s,xy,`+6 ${a.toUpperCase()}, +1% ${a.toUpperCase()}`,{[a]:6,[a+'P']:1},{a});};
-  const cluster=(s,ci,r0,deg,from)=>{const [mn,mm,nn,nm]=TREE_SECT[s].cl[ci];
+  const attrNode=(s,xy,i)=>{const S=TREE_SECT[s],a=S.attrs[i%S.attrs.length];
+    if(a==='hp')return node('attr',s,xy,'Vitality',{hpP:1.5,hpLv:.5},{a});
+    return node('attr',s,xy,`+6 ${a.toUpperCase()}, +1% ${a.toUpperCase()}`,{[a]:6,[a+'P']:1},{a});};
+  const cluster=(s,ci,r0,deg,from)=>{const [mn,mm,nn,nm,cx]=TREE_SECT[s].cl[ci];
     const m1=node('minor',s,P(r0,deg),mn,mm),m2=node('minor',s,P(r0+42,deg,-30),mn,mm),m3=node('minor',s,P(r0+42,deg,30),mn,mm),m4=node('minor',s,P(r0+70,deg,-52),mn,mm);
-    const nt=node('notable',s,P(r0+86,deg),nn,nm);link(from,m1);link(m1,m2);link(m1,m3);link(m2,nt);link(m3,nt);link(m2,m4);return nt;};
+    const nt=node('notable',s,P(r0+86,deg),nn,nm,cx?{req:cx.req,b:cx.b}:null);link(from,m1);link(m1,m2);link(m1,m3);link(m2,nt);link(m3,nt);link(m2,m4);return nt;};
   const starts=[],ringA=[],ringB=[],spokeL=[],spokeR=[],spokeM=[],bridgeIn=[],bridgeOut=[];
   TREE_SECT.forEach((S,s)=>{const th=-90+60*s;starts[s]=node('start',s,P(150,th),S.name,{},{a:S.attrs[0]});});
   TREE_SECT.forEach((S,s)=>{const th=-90+60*s;
@@ -2041,12 +2127,12 @@ const TREE=(function build(){
   const adj=N.map(()=>[]);E.forEach(([a,b])=>{adj[a].push(b);adj[b].push(a);});
   return {N,E,adj,starts};
 })();
-function treeState(){if(!G.tree)G.tree={start:null,alloc:[]};return G.tree;}
+function treeState(){if(!G.tree)G.tree={start:null,alloc:[]};if(G.treeV!==TREE_V){if(G.tree.alloc&&G.tree.alloc.length)G._treeReset=1;G.tree={start:null,alloc:[]};G.treeV=TREE_V;}return G.tree;}
 function treePoints(){return Math.max(0,(G.rec.maxLvl||G.char.level)-1)+2*G.rebirths;}
 function treeSpent(){const t=treeState();return Math.max(0,t.alloc.length-(t.start!=null?1:0));}
 function treeFree(){return treePoints()-treeSpent();}
 function treeSet(){return new Set(treeState().alloc);}
-function treeStats(){const t=treeState(),o={};for(const id of t.alloc){const n=TREE.N[id];if(!n)continue;for(const k in n.m){if(k==='ied'){(o.iedList=o.iedList||[]).push(n.m[k]);continue;}o[k]=(o[k]||0)+n.m[k];}}return o;}
+function treeStats(){const t=treeState(),o={};for(const id of t.alloc){const n=TREE.N[id];if(!n)continue;if(n.req)(o.condList=o.condList||[]).push([n.req[0],n.req[1],n.b]);for(const k in n.m){if(k==='ied'){(o.iedList=o.iedList||[]).push(n.m[k]);continue;}o[k]=(o[k]||0)+n.m[k];}}return o;}
 /* shortest path from the allocated set to target through unallocated nodes */
 function treePath(target){const t=treeState(),A=treeSet();if(A.has(target))return [];
   if(t.start==null)return TREE.N[target].k==='start'?[target]:null;
@@ -3505,10 +3591,10 @@ document.addEventListener('mousemove',e=>{const t=$('tip');if(!t.hidden&&e.targe
 function renderTabs(){renderMNav();const dot=G.ap>0&&SKILLS.some(s=>skillUnlocked(s)&&rankCost(s.id)!=null&&rankCost(s.id)<=G.ap);$('tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab ${UI.tab===k?'on':''}" data-a="tab" data-v="${k}">${n}${(k==='skills'&&dot)||(k==='rebirth'&&canRebirth())||(k==='tree'&&treeFree()>0)||(k==='bounty'&&bountyReady())?'<i class="dot"></i>':''}</button>`).join('');}
 function renderTab(){const b=$('tabBody'),st=b.scrollTop;const fn={skills:tabSkills,tree:tabTree,equip:tabEquip,inv:tabInv,shop:tabShop,pets:tabPets,titles:tabTitles,map:tabMap,bounty:tabBounty,rebirth:tabRebirth,options:tabOptions}[UI.tab];b.innerHTML=fn();b.scrollTop=st;renderTabs();if(UI.tab==='tree')treeApplyFind();}
 function tabSkills(){
-  const trees=[['combat','⚔️ Warrior & Archer'],['shadow','🥷 Thief'],['spirit','☯️ Monk'],['magic','🔮 Mage'],['passive','Passive']];
-  const myTree={melee:'combat',ranged:'combat',magic:'magic',thief:'shadow',spirit:'spirit'}[S?S.cls:'melee'];if(!UI.skTree||UI._skCls!==(S&&S.cls)){UI.skTree=myTree;UI._skCls=S&&S.cls;}
+  const trees=[['combat','⚔️ Warrior'],['archery','🏹 Archer'],['shadow','🥷 Thief'],['spirit','☯️ Monk'],['magic','🔮 Mage'],['passive','Passive']];
+  const myTree={melee:'combat',ranged:'archery',magic:'magic',thief:'shadow',spirit:'spirit'}[S?S.cls:'melee'];if(!UI.skTree||UI._skCls!==(S&&S.cls)){UI.skTree=myTree;UI._skCls=S&&S.cls;}
   let h=`<div class="tabhead"><div><b class="ap">${G.ap}</b> AP · ${fmt(apSpent())} / ${fmt(TOTAL_AP)} spent</div><div class="seg">${trees.map(([k,n])=>`<button class="mbtn sm ${UI.skTree===k?'on':''}" data-a="sktree" data-v="${k}">${n}</button>`).join('')}</div></div>
-   ${classBanner()}<p class="hint">Click a Combat or Magic skill to switch it on (orange glow). Skills of the same kind <b>share</b> their trigger chance, so run one attack skill and one defensive skill. Every rank adds permanent stats.</p>`;
+   ${classBanner()}<p class="hint">Click an attack or defense skill to switch it on (orange glow). Skills of the same kind <b>share</b> their trigger chance, so run one attack skill and one defensive skill. Every rank adds permanent stats.</p>`;
   for(const sk of SKILLS.filter(s=>s.tree===UI.skTree)){
     const r=G.skills[sk.id],unl=skillUnlocked(sk),wok=skillWeaponOk(sk),on=!!G.enabled[sk.id]&&sk.type!=='passive',cost=rankCost(sk.id);
     const stats=Object.entries(sk.stats(r)).filter(([k,v])=>Math.round(v)!==0).map(([k,v])=>`${STAT_NAMES[k]||k} +${f0(v)}`).join(', ');
@@ -3675,7 +3761,7 @@ async function importText(str){let json;try{json=await unpackSave(str);}catch(e)
   if(G&&!confirm(`Load ${s.name} (Lv ${s.lv} ${s.race}${s.rb?`, ${s.rb} rebirths`:''}) saved ${s.when?new Date(s.when).toLocaleString():'?'}?${older?'\n\n⚠ This save is OLDER than the one on this device.':''}\n\nThis replaces the save on this device.`))return;
   doImport(json);}
 /* ---------- passive tree ---------- */
-const ATTR_COL={str:'#e0503a',dex:'#4ac060',int:'#4a8ae8',luk:'#b070e0',will:'#e8d070'};
+const ATTR_COL={str:'#e0503a',dex:'#4ac060',int:'#4a8ae8',luk:'#b070e0',will:'#e8d070',hp:'#5ad0c8'};
 if(!UI.tv)UI.tv={x:-980,y:-980,w:1960,h:1960};
 function tipNode(id){const n=TREE.N[id];if(!n)return '';const A=treeSet(),own=A.has(id),path=own?[]:treePath(id),S0=TREE_SECT[n.s];
   const kind={start:'Starting point',attr:'Attribute',minor:'Passive',notable:'Notable',key:'Keystone'}[n.k];
@@ -4011,7 +4097,7 @@ const ACT={
   salonclose:()=>{UI.salon=null;closeModal();},
   salonapply:()=>{const c=salonCost();if(!c||G.gold<c)return;G.gold-=c;G.char.look=ART.normLook(G.char.race,UI.salon.look);UI.salon=null;closeModal();UI.heroKey='';UI.d.hero=1;UI.d.left=1;saveGame();HOOK.toast('✂ New look applied!');HOOK.log(`✂ You visited the Beauty Salon (−${fmt(c)} gold).`,'sys');},
   crrace:v=>{if(UI.cr.look&&JSON.stringify(ART.normLook(UI.cr.race,null))===JSON.stringify(ART.normLook(UI.cr.race,UI.cr.look)))UI.cr.look=null;UI.cr.name=$('crName').value;UI.cr.age=+$('crAge').value;UI.cr.race=v;createModal();},
-  create:()=>{const name=$('crName').value.trim()||'Hero';newGame(name,UI.cr.race,+$('crAge').value,UI.cr.cls||'melee');G.char.look=ART.normLook(UI.cr.race,UI.cr.look);closeModal();startUI();HOOK.log(`Welcome, <b>${esc(name)}</b>! Your adventure begins in the Town of Beginner.`,'sys');HOOK.log('Tip: spend AP in Skills (Smash is on). Open any item and press Enchant to use your starter scrolls.','sys');saveGame();if(CL.auth){CL.known=CL.known||null;CL.lastTry=0;setTimeout(()=>cloudPush(),500);}},
+  create:()=>{const name=$('crName').value.trim()||'Hero';newGame(name,UI.cr.race,+$('crAge').value,UI.cr.cls||'melee');G.char.look=ART.normLook(UI.cr.race,UI.cr.look);closeModal();startUI();HOOK.log(`Welcome, <b>${esc(name)}</b>! Your adventure begins in the Town of Beginner.`,'sys');HOOK.log(`Tip: spend AP in Skills (${esc(SK[Object.keys(G.enabled)[0]]?SK[Object.keys(G.enabled)[0]].name:'your skill')} is on). Open any item and press Enchant to use your starter scrolls.`,'sys');saveGame();if(CL.auth){CL.known=CL.known||null;CL.lastTry=0;setTimeout(()=>cloudPush(),500);}},
   importstart:()=>{openModal(`<h3>📲 Load a save</h3><p class="small">Paste a save code from your other device, or pick a save file.</p><textarea id="xferIn" rows="4" placeholder="Paste a save code"></textarea><div class="btnrow"><button class="mbtn orange" data-a="xferload">Load code</button><label class="mbtn">📁 Load file<input type="file" id="impFile" accept=".json,.txt,.bwe,application/json,text/plain" hidden></label><button class="mbtn" data-a="backcreate">Back</button></div>`);},
   backcreate:()=>createModal()
 };
@@ -4058,7 +4144,7 @@ window.addEventListener('beforeunload',saveGame);window.addEventListener('pagehi
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 /* ---------- updates: ask the server which build is current (bypassing every cache) ---------- */
-const BWE_BUILD='20261225-174620',BWE_BUILD_LABEL='build Dec 25, 17:46 PT';
+const BWE_BUILD='20261225-181234',BWE_BUILD_LABEL='build Dec 25, 18:12 PT';
 const ONLINE_COPY=/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'||location.hostname==='localhost';
 let UPD_SHOWN=false;
 async function checkUpdate(manual){
