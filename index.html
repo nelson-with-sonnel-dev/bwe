@@ -901,11 +901,125 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(1
 .tgrade.g11{background:linear-gradient(90deg,#04203a,#3ab0ff,#ffffff,#ffe680,#04203a);background-size:300% 100%;animation:gradmove 1.6s linear infinite;text-shadow:0 0 3px #000}
 .tgrade.g12{background:linear-gradient(90deg,#ff4a4a,#ffd04a,#7aff7a,#4ad0ff,#b07aff,#ff4a4a);background-size:300% 100%;animation:gradmove 1.4s linear infinite;text-shadow:0 0 3px #000}
 .tgrade.g13{background:linear-gradient(90deg,#000,#fff,#ffe680,#fff,#000);background-size:300% 100%;animation:gradmove 1.2s linear infinite;color:#000;text-shadow:0 0 4px #fff;box-shadow:0 0 10px #ffe680}
+/* ===== Dec 2026: logo, splash, quick bar, long-haul panels, button polish ===== */
+.lgmark{display:flex;align-items:center;gap:8px;-webkit-text-stroke:0;background:none;color:inherit;filter:none}
+.lgmark .lgsvg{flex:none;filter:drop-shadow(0 2px 0 #0006) drop-shadow(0 0 8px #ffb21e66)}
+.lgword{display:flex;flex-direction:column;line-height:.86;font:900 17px/0.9 "Arial Black","Trebuchet MS",sans-serif;letter-spacing:1px}
+.lgword b{background:linear-gradient(#fffbe0,#ffc23a 50%,#ff7a10);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px #5a2806;filter:drop-shadow(0 2px 0 #5a280688)}
+.lgword i{font:italic 800 10px/1.1 Georgia,serif;color:#fff;letter-spacing:2px;text-shadow:0 1px 2px #000a;padding-left:2px}
+.lgword .end{font-size:21px;background:linear-gradient(#fff,#ffd85a 45%,#ff5a1a);-webkit-background-clip:text;background-clip:text}
+#top .logo{background:none;-webkit-text-stroke:0;color:inherit;font:inherit;filter:none;display:flex;flex-direction:column;align-items:flex-start}
+#top .logo #bver{margin-top:1px}
+.lgmark.big{flex-direction:column;gap:2px}.lgmark.big .lgword{align-items:center;font-size:38px;letter-spacing:2px}.lgmark.big .lgword i{font-size:17px;letter-spacing:6px;margin:2px 0}.lgmark.big .lgword .end{font-size:48px}
+.lgmark.big .lgsvg{animation:lgfloat 3.2s ease-in-out infinite}.lgmark.big .lgshine{animation:lgshine 3.2s ease-in-out infinite}
+.lgmark .lgwing{transform-origin:60px 60px;animation:lgwing 3.2s ease-in-out infinite}
+@keyframes lgfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes lgwing{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.06) translateY(-1px)}}
+@keyframes lgshine{0%,70%,100%{opacity:0}80%{opacity:.55}}
+@media (max-width:820px){#top .logo{display:flex!important;font-size:inherit}#top .logo::before{content:none!important}#top .lgword,#top #bver{display:none!important}#top .lgsvg{width:34px;height:34px}}
+/* splash */
+#splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,#3a2a6a,#120a26 70%);transition:opacity .6s,visibility .6s}
+#splash.out{opacity:0;visibility:hidden}
+#splash .spl{display:flex;flex-direction:column;align-items:center;gap:14px;color:#fff}
+#splash .spb{width:200px;height:8px;border-radius:5px;background:#ffffff22;overflow:hidden;box-shadow:inset 0 1px 2px #0008}
+#splash .spb i{display:block;height:100%;width:40%;border-radius:5px;background:linear-gradient(90deg,#ffd85a,#ff7a10);animation:spload 1.1s ease-in-out infinite}
+#splash small{font:600 12px system-ui;letter-spacing:3px;opacity:.7}
+@keyframes spload{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+/* title screen sparkles */
+#titlebg::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 20%,#ffe9a0,transparent),radial-gradient(1.5px 1.5px at 40% 60%,#fff,transparent),radial-gradient(2px 2px at 85% 55%,#d0b8ff,transparent),radial-gradient(1.5px 1.5px at 25% 80%,#fff,transparent),radial-gradient(2px 2px at 55% 85%,#ffe9a0,transparent);background-size:100% 100%;animation:tsparkle 4s ease-in-out infinite alternate}
+@keyframes tsparkle{0%{opacity:.35;transform:translateY(0)}100%{opacity:1;transform:translateY(-14px)}}
+.tlogo{display:flex;justify-content:center;margin:2px 0 6px}
+/* bar under the stage: next goal + quick buttons */
+#kbar{display:flex;gap:6px;align-items:stretch;margin:6px 0 0;flex:none}
+#goal{flex:1;min-width:0;display:flex;align-items:center;gap:8px;cursor:pointer;border:1px solid #3a4a6a;border-radius:9px;padding:4px 10px;background:linear-gradient(#26324e,#18203a);color:#fff;font:700 12.5px Tahoma,Arial,sans-serif;box-shadow:inset 0 1px 0 #ffffff26,0 2px 0 #0003;text-align:left}
+#goal:hover{filter:brightness(1.15)}#goal i{font-style:normal;font-size:18px}#goal span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#goal b{color:#ffd66b;font-size:18px}
+#goal::before{content:"NEXT";font:800 9px system-ui;letter-spacing:1px;color:#1a1208;background:linear-gradient(#ffe27a,#f5a420);border-radius:4px;padding:2px 4px}
+#qrail{display:flex;gap:5px}
+.qr{position:relative;width:52px;cursor:pointer;border:1px solid #5a4630;border-radius:10px;padding:3px 0 2px;background:linear-gradient(#fffaf0,#e9dcc0);box-shadow:inset 0 1px 0 #fff,0 2px 0 #0003;display:flex;flex-direction:column;align-items:center;gap:0;color:#4a3420}
+.qr:hover{transform:translateY(-1px);filter:brightness(1.05)}.qr:active{transform:translateY(1px)}
+.qr i{font-style:normal;font-size:19px;line-height:1.15}.qr span{font:800 9.5px Tahoma,Arial,sans-serif;text-transform:uppercase;letter-spacing:.2px}
+.qr em{position:absolute;top:-6px;right:-5px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#5a6a8a;color:#fff;font:800 9.5px/16px system-ui;font-style:normal;box-shadow:0 1px 0 #0005;white-space:nowrap}
+.qr.hot em{background:#e8322a;animation:pulse 1.1s infinite}.qr.hot{border-color:#c8761a;background:linear-gradient(#fff6d0,#ffd27a)}
+.qr.live em{background:#2a8ae0}
+.qr[data-a=kchest]{background:conic-gradient(#ffd25a66 var(--f),transparent 0),linear-gradient(#fffaf0,#e9dcc0)}
+.qr.full{animation:qrwiggle 1.6s ease-in-out infinite}
+@keyframes qrwiggle{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-6deg)}90%{transform:rotate(6deg)}95%{transform:rotate(-3deg)}}
+@media (max-width:820px){#kbar{order:2;margin:4px 0;gap:4px}#goal{padding:3px 7px;font-size:11.5px}#goal::before{display:none}.qr{width:38px;padding:2px 0}.qr span{display:none}.qr i{font-size:18px;line-height:1.5}#qrail{gap:3px}}
+#rgprog{position:relative;height:4px;margin:3px 14px 1px 0;border-radius:2px;background:#ffffff26}#rgprog i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#6ac8ff,#b48aff)}#rgprog b{position:absolute;right:-15px;top:-7px;font-size:11px;line-height:1}
+/* bulk bar */
+.kbulk{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:6px 0 8px;padding:4px 6px;border-radius:8px;background:#2a344c;color:#fff;font:700 11.5px Tahoma,Arial,sans-serif}
+.kbulk>span{margin-right:2px;opacity:.85}.kbulk small{opacity:.65;font-weight:400;margin-left:4px}
+.kbk{cursor:pointer;border:1px solid #11182a;border-radius:6px;padding:3px 9px;background:linear-gradient(#4a5878,#33405c);color:#dfe6f5;font:800 12px Tahoma,Arial,sans-serif}
+.kbk.on{background:linear-gradient(#ffe27a,#f5a420);color:#3a2004;border-color:#a85a00}
+/* intro cards */
+.kintro{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin-bottom:8px;border-radius:10px;background:linear-gradient(#fffaf0,#f3e8d0);border:1px solid #d8c8a4}
+.kib{font-size:28px;line-height:1;filter:drop-shadow(0 2px 0 #0003)}
+/* training */
+.trgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:7px}
+.trc{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;background:#fff;border:1px solid #d8cdb8;box-shadow:0 2px 0 #0001}
+.trc.can{border-color:#f0a030;box-shadow:0 0 0 2px #ffd66b55,0 2px 0 #0001}.trc.full{opacity:.7}
+.tri{font-size:26px;width:36px;text-align:center}.trm{flex:1;min-width:0}.trm b{font-size:13px}.trm small{margin-left:5px;color:#8a7458;font-weight:700}
+.trv{font-size:11.5px;color:#2a7a2a;font-weight:700}.trbar{height:5px;border-radius:3px;background:#eee4d0;margin-top:3px;overflow:hidden}.trbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd25a,#f08a1a)}
+.trbtn{display:flex;flex-direction:column;align-items:center;min-width:74px;line-height:1.1}.trbtn b{font-size:14px}.trbtn small{font-size:10px;opacity:.9}
+@media (max-width:600px){.trgrid{grid-template-columns:1fr}}
+/* tower */
+.tower{display:flex;gap:12px;align-items:flex-start}
+.twv{flex:none;width:118px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 6px;border-radius:12px;background:linear-gradient(#1a2a4a,#0c1428);box-shadow:inset 0 0 0 2px #6ac8ff44}
+.twf{position:relative;width:86px;height:30px;border-radius:5px 5px 2px 2px;background:linear-gradient(#5a6a8a,#3a4866);border:1px solid #11182a;color:#cfe0ff;font:800 13px Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center}
+.twf.done{background:linear-gradient(#4a8a5a,#2e6040);color:#e0ffe0}.twf.next{background:linear-gradient(#ffe27a,#f5a420);color:#3a2004;box-shadow:0 0 12px #ffd25a}
+.twf i{position:absolute;left:100%;margin-left:4px;font-style:normal;font-size:10px;color:#ffd66b;white-space:nowrap}.twf em{position:absolute;right:5px;font-style:normal;font-size:11px}
+.twbase{font-size:30px;margin-top:2px}
+.twm{flex:1;min-width:0}.twb{display:inline-flex;flex-direction:column;padding:4px 12px;border-radius:8px;background:#2a344c;color:#fff}.twb small{font-size:10px;opacity:.75;letter-spacing:.5px}.twb b{font:900 26px "Arial Black",sans-serif;color:#ffd66b}
+.twbon{display:flex;gap:6px;margin:6px 0}.twbon div{flex:1;padding:5px;border-radius:8px;background:#fff;border:1px solid #d8cdb8;text-align:center}.twbon span{display:block;font-size:10.5px;color:#8a7458}.twbon b{font-size:15px;color:#2a7a2a}
+@media (max-width:600px){.tower{flex-direction:column;align-items:stretch}.twv{width:auto;flex-direction:row;flex-wrap:wrap;justify-content:center}.twf{width:56px}.twf i{display:none}.twbase{display:none}}
+/* codex */
+.cxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:5px}
+.cx{padding:5px 7px;border-radius:8px;background:#fff;border:1px solid #d8cdb8;font-size:11.5px}.cx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cxs{color:#f0a020;letter-spacing:1px}.cx small{display:block;color:#8a7458}.cxb{height:4px;background:#eee4d0;border-radius:2px;overflow:hidden;margin-top:2px}.cxb i{display:block;height:100%;background:#6ac85a}
+.cx.t4{background:linear-gradient(#fff6d0,#ffe9a0);border-color:#e8b040}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:4px}.rst{padding:3px 5px;border-radius:7px;background:#fff;border:1px solid #d8cdb8;text-align:center;font-size:11px}.rst span{font-weight:800;color:#8a7458;margin-right:3px}.rst b{color:#f0a020}.rst small{display:block;color:#8a7458;font-size:10px}
+/* modals */
+.dtrack{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:10px 0}
+.dday{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 3px;border-radius:10px;background:#fff;border:1px solid #d8cdb8;text-align:center}
+.dday small{font:800 10px Tahoma,Arial,sans-serif;color:#8a7458}.dday i{font-style:normal;font-size:26px}.dday b{font-size:11px}.dday span{font-size:9.5px;color:#7a6a58;line-height:1.15}
+.dday.got{opacity:.5;background:#eef6e8}.dday.got i::after{content:"✓";font-size:13px;color:#2a8a2a;margin-left:-6px}
+.dday.now{border:2px solid #f0a030;background:linear-gradient(#fff6d0,#ffdf8a);box-shadow:0 0 14px #ffc24a;animation:pulse 1.2s infinite}
+.dday.grand{background:linear-gradient(#f6eaff,#e2c8ff);border-color:#a070e0}
+@media (max-width:600px){.dtrack{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.chbig{display:flex;gap:14px;align-items:center;margin:10px 0}.chbig>div:last-child{flex:1}
+.chring{width:84px;height:84px;border-radius:50%;background:conic-gradient(#ffb21e var(--f),#e6dcc8 0);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 #0003}
+.chring span{width:64px;height:64px;border-radius:50%;background:#fffaf0;display:flex;align-items:center;justify-content:center;font-size:34px}
+.chbar{height:8px;border-radius:4px;background:#e6dcc8;overflow:hidden;margin-top:6px}.chbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd25a,#f08a1a)}
+.anag{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}.anag div{padding:8px 4px;border-radius:9px;background:#2a344c;color:#fff;text-align:center}.anag span{display:block;font-size:10.5px;opacity:.75}.anag b{font:900 17px "Arial Black",sans-serif;color:#ffd66b}
+@media (max-width:600px){.anag{grid-template-columns:1fr 1fr}}
+/* button polish: chunkier primary buttons with a bevel and press-in */
+.mbtn{transition:transform .06s,filter .12s}.mbtn.orange:not(:disabled),.mbtn.green:not(:disabled),.mbtn.blue:not(:disabled){box-shadow:inset 0 1px 0 #fffa,inset 0 -3px 0 #0002,0 2px 0 #0004}
+.mbtn.orange:not(:disabled):active,.mbtn.green:not(:disabled):active,.mbtn.blue:not(:disabled):active{box-shadow:inset 0 2px 3px #0003;transform:translateY(2px)}
+.mbtn.big{border-radius:9px;letter-spacing:.3px}
+.tab{transition:filter .12s}.tab:hover:not(.on){filter:brightness(1.08)}
+.subtabs .mbtn,.seg .mbtn{border-radius:14px}
+#tabs .tab{padding:5px 6px 4px;letter-spacing:0}
+.tabhead .seg{flex-wrap:wrap}
+.mbox .lgmark.big .lgword i{color:#8a5a2a;text-shadow:none}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="stickerOL" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="d"/><feFlood flood-color="#3a2418"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
+<div id="splash"><div class="spl"><div class="lgmark big"><svg class="lgsvg" viewBox="0 0 120 120" width="96" height="96" aria-hidden="true"><defs>
+ <linearGradient id="slgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a8"/><stop offset=".5" stop-color="#ffb21e"/><stop offset="1" stop-color="#d0600a"/></linearGradient>
+ <linearGradient id="slgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9f4ff"/><stop offset=".55" stop-color="#9fb6cc"/><stop offset="1" stop-color="#5a6d82"/></linearGradient>
+ <radialGradient id="slgJ" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffd0ff"/><stop offset=".45" stop-color="#d03cff"/><stop offset="1" stop-color="#5a0aa0"/></radialGradient>
+ <linearGradient id="slgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9fd8ff"/></linearGradient></defs>
+ <g class="lgwing"><path d="M44 58 C30 40 14 38 4 44 C14 46 18 52 20 56 C10 56 6 62 4 68 C14 64 22 66 26 70 C18 74 16 80 16 86 C26 78 36 76 46 72Z" fill="url(#slgW)" stroke="#2a3a5a" stroke-width="2.5" stroke-linejoin="round"/>
+ <path d="M76 58 C90 40 106 38 116 44 C106 46 102 52 100 56 C110 56 114 62 116 68 C106 64 98 66 94 70 C102 74 104 80 104 86 C94 78 84 76 74 72Z" fill="url(#slgW)" stroke="#2a3a5a" stroke-width="2.5" stroke-linejoin="round"/></g>
+ <g stroke="#3a2008" stroke-width="2.5" stroke-linejoin="round">
+ <path d="M30 18 L36 14 L86 92 L82 98 L76 94Z" fill="url(#slgB)"/><path d="M90 18 L84 14 L34 92 L38 98 L44 94Z" fill="url(#slgB)"/>
+ <path d="M70 84 L88 100 M50 84 L32 100" stroke-width="7" stroke-linecap="round"/><path d="M70 84 L88 100 M50 84 L32 100" stroke="#ffb21e" stroke-width="3.5" stroke-linecap="round"/>
+ <path d="M60 30 L82 42 L80 70 L60 88 L40 70 L38 42Z" fill="url(#slgG)"/>
+ <path d="M60 40 L72 48 L71 66 L60 76 L49 66 L48 48Z" fill="#7a2a08" stroke-width="1.5"/>
+ <circle cx="60" cy="58" r="10" fill="url(#slgJ)"/></g><circle cx="56" cy="54" r="3" fill="#fff" opacity=".85"/>
+ <path class="lgshine" d="M60 30 L82 42 L80 70 L60 88 L40 70 L38 42Z" fill="#fff" opacity="0"/></svg><div class="lgword"><b>BATTLE</b><i>without</i><b class="end">END</b></div></div><div class="spb"><i></i></div><small>LOADING</small></div></div>
 <div id="app">
-  <header id="top"><div class="logo" title="build Dec 26, 00:45 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 26, 00:45 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
+  <header id="top"><div class="logo" title="build Dec 26, 02:09 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 26, 02:09 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
   <main id="main">
     <aside id="left" class="win"><div class="wt">CHARACTER</div><div id="charBody"></div></aside>
     <section id="center"><div id="stage"></div><div id="chat"><div class="ct">BATTLE LOG</div><div id="log"></div></div></section>
@@ -942,7 +1056,8 @@ const f0 = v=>Math.round(v).toString();
 const f1 = v=>(Math.round(v*10)/10).toString();
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function wpick(w){let t=0;for(const x of w)t+=x;let r=Math.random()*t;for(let i=0;i<w.length;i++){r-=w[i];if(r<0)return i;}return w.length-1;}
-function fmt(n){n=Math.round(n);const a=Math.abs(n);if(a>=1e12)return (n/1e12).toFixed(2)+'T';if(a>=1e9)return (n/1e9).toFixed(2)+'B';if(a>=1e6)return (n/1e6).toFixed(2)+'M';if(a>=1e4)return (n/1e3).toFixed(1)+'k';return n.toLocaleString('en-US');}
+const BIGSUF=['','k','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc'];
+function fmt(n){if(!isFinite(n))return '∞';n=Math.round(n);const a=Math.abs(n);if(a>=1e15){let e=Math.floor(Math.log10(a)/3);if(e<BIGSUF.length)return (n/Math.pow(10,e*3)).toFixed(2)+BIGSUF[e];return n.toExponential(2).replace('+','');}if(a>=1e12)return (n/1e12).toFixed(2)+'T';if(a>=1e9)return (n/1e9).toFixed(2)+'B';if(a>=1e6)return (n/1e6).toFixed(2)+'M';if(a>=1e4)return (n/1e3).toFixed(1)+'k';return n.toLocaleString('en-US');}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
 const HOOK = {log(){},float(){},toast(){},dirty(){},anim(){},vfx(){}};
@@ -2008,7 +2123,7 @@ function mAk(M,mi){return M.ak||(mi>=40?0.68*Math.pow(AK_DECAY,mi-39):1);}
 let AK_DECAY=0.985;
 function bossHpK(t){if(t===15)return BOSS_K.first;if(t===21)return BOSS_K.last;if(t===MAPS.length-1)return BOSS_K.lastR;if(t>=40)return BOSS_K.hpR+BOSS_K.actR*((t-40)%10);if(t>21)return BOSS_K.hpR+BOSS_K.actR*((t-22)%9);return t<=8?BOSS_K.hp:Math.max(BOSS_K.min,BOSS_K.hp-(t-8)*BOSS_K.late);}
 function makeMonster(mi,kind){
-  const M=MAPS[mi],t=mi,stg=(mi===G.map.cur&&!B.dun&&!B.trial&&!B.sp)?(kind==='boss'?2:curStage(mi)):0,r=(M.r||M.cp/117)*stageFactor(mi,stg),v=rnd(.88,1.12);
+  const M=MAPS[mi],t=mi,stg=(mi===G.map.cur&&!B.dun&&!B.trial&&!B.sp)?(kind==='boss'?Math.round(2*(STAGES-1)/9):curStage(mi)):0,r=(M.r||M.cp/117)*stageFactor(mi,stg),v=rnd(.88,1.12);
   const boss=kind==='boss',elite=kind==='elite';
   const spn=boss?M.boss.sp:pick(M.mobs);
   const sp=SPECIES[spn],A=ARCH[sp.arch];
@@ -2123,7 +2238,7 @@ let G=null,S=null,B=null,CP=0;
 function freshRec(){return {kills:0,bosses:0,deaths:0,totalDmg:0,maxHit:0,maxTaken:0,critStreak:0,maxCritStreak:0,failStreak:0,maxFail:0,maxStar:0,maxPot:0,maxAge:0,lv50at10:false,maxCP:0,drops:0,captures:0};}
 function ageGrowth(b,R,age){const f=age<20?1:.5;b.hp+=3*R.hp*f;b.mp+=1.5*R.mp*f;for(const k of ['str','dex','int','will','luk'])b[k]+=GRADE[R.g[k]]*1.6*f;}
 function baseFor(race,age){const R=RACES[race];const b={hp:40*R.hp,mp:20*R.mp,str:10,dex:10,int:10,will:10,luk:10};for(const k in R.start)b[k]+=R.start[k];for(let a=10;a<age;a++)ageGrowth(b,R,a);return b;}
-function defaultOpts(){return {speed:1,autoBoss:true,autoRetreat:true,autoAdvance:true,autoStage:true,autoSell:[true,false,false,false],autoDust:false,autoQ:2,autoT:3,keepG:99,petAR:false,petMinSk:0,petMinQ:0,petWant:[],petWantAll:false,petKeepRoyal:true,petKeepII:true,autoEquip:false,keepPow:true,keepSet:true,keepPot:5,asv:3,autoWeak:-1,autoEqPct:2,petMinDmg:0,petMinHp:0,keepUp:true,autoReveal:true,autoBounty:false,offline:true,compactLog:false,paused:false,vfx:true};}
+function defaultOpts(){return {speed:1,autoBoss:true,autoRetreat:true,autoAdvance:true,autoStage:true,autoSell:[true,false,false,false],autoDust:false,autoQ:2,autoT:3,keepG:99,petAR:false,petMinSk:0,petMinQ:0,petWant:[],petWantAll:false,petKeepRoyal:true,petKeepII:true,autoEquip:false,keepPow:true,keepSet:true,keepPot:5,asv:4,autoWeak:0,upKeep:2,autoClean:true,autoTower:true,autoPetBest:false,bulk:1,autoEqPct:2,petMinDmg:0,petMinHp:0,keepUp:true,autoReveal:true,autoBounty:false,offline:true,compactLog:false,paused:false,vfx:true};}
 /* starting weapon and attack skill per class */
 const STARTER={melee:['sword','Wooden Saber','smash'],ranged:['bow','Wooden Bow','mirage'],magic:['wand','Apprentice Wand','firebolt'],thief:['dagger','Rusty Dagger','luckyseven'],spirit:['knuckle','Cloth Wraps','flurry']};
 function newGame(name,race,age,cls){
@@ -2132,7 +2247,7 @@ function newGame(name,race,age,cls){
     ap:5,gold:150,dust:0,skills:{},enabled:{smash:true},eq:{},bag:[],bagMax:200,bagUpg:0,use:{},etc:{},
     pets:[],petMax:6,petUpg:0,activePet:null,soulCharge:0,tree:{start:null,alloc:[]},cos:{own:{},eq:{},hideGear:false,hideCos:false,hideHat:false},
     titles:{unlocked:{beginner:true},active:'beginner'},map:{cur:0,unlocked:0,meter:{},bossWins:{}},
-    rec:freshRec(),rebirths:0,opts:defaultOpts(),shop:{items:[],refreshAt:0}};
+    rec:freshRec(),rebirths:0,opts:defaultOpts(),shop:{items:[],refreshAt:0},stv:2};
   SKILLS.forEach(s=>G.skills[s.id]=0);SLOTS.forEach(s=>G.eq[s]=null);G.rec.maxAge=age;
   {const SW=STARTER[cls]||STARTER.melee;G.eq.weapon=genItem(SW[0],0,{name:SW[1],flames:'drop',noPower:true});G.eq.weapon.flame={};G.eq.weapon.flameLines=[];G.enabled={[SW[2]]:true};}
   G.eq.overall=genItem('overall',0,{name:'Traveler\'s Tunic'});G.eq.overall.flame={};G.eq.overall.flameLines=[];
@@ -2252,14 +2367,19 @@ function bestInBag(it){const sc=upgradeScore(it);if(sc<=0.5)return false;const s
 function pwStd(t){return t>=30?3:t>=19?2:t>=16?1:0;}
 function bonusPowers(it){return !!(it.pw&&it.pw.length&&((it.q||0)>=5||it.pw.length>pwStd(it.t)+(it.t>=12&&it.t<16?1:0)));}
 function autoSellWhy(it,inBag){const o=G.opts;if(it.locked)return '';
+  /* "weaker than what I wear" wins over the keep list (only locked items are safe) */
+  if(o.autoWeak>=0&&S&&weakerThanWorn(it,o.autoWeak))return 'weak';
+  if(o.upKeep>0&&S&&outclassed(it,o.upKeep))return 'weak';
   if(o.keepSet&&it.set)return '';
   if(o.keepUp&&S&&bestInBag(it))return '';
   if(o.autoT>0){const ref=slotTier(it);if(ref!=null&&it.t<=ref-o.autoT)return 'tier';}
   if(o.keepPow&&bonusPowers(it))return '';
   if(o.keepPot<5&&((it.pot&&it.pot.rank>=o.keepPot)||(it.apot&&it.apot.rank>=o.keepPot)))return '';
   if((it.q||0)<o.autoQ&&!(gradeOf(it.t)>=o.keepG))return 'q';
-  if(o.autoWeak>=0&&S&&upgradeScore(it)<=-o.autoWeak)return 'weak';
   return '';}
+function weakerThanWorn(it,pct){const sl=TYPES[it.type].slot;if(sl==='ring'?!(G.eq.ring1&&G.eq.ring2):!G.eq[sl])return false;return upgradeScore(it)<=-(pct||0);}
+/* an upgrade that the bag already beats N times over for the same slot */
+function outclassed(it,n){const sc=upgradeScore(it);if(sc<=0)return false;const sl=TYPES[it.type].slot;let k=0;for(const b of G.bag)if(b!==it&&TYPES[b.type].slot===sl&&upgradeScore(b)>sc&&++k>=n)return true;return false;}
 function autoSellHit(it){return !!autoSellWhy(it,false);}
 function autoSellBag(){return G.bag.filter(it=>autoSellWhy(it,true));}
 function isUpgrade(it){try{return dmgIncrease(it)>0.5;}catch(e){return false;}}
@@ -2420,7 +2540,9 @@ function retreatBoss(){const m=B.m;if(!m||m.kind!=='boss')return false;
 
 /* ---- level & age ---- */
 const LV_CAP=999;
-function xpNeed(l){const b=10*Math.pow(l,2)+10;if(l<=200)return Math.floor(b);let f=1+(l-200)/80;if(l>455)f*=1+Math.pow((l-455)/190,1.6);return Math.floor(b*f);}
+function xpNeed(l){const b=10*Math.pow(l,2)+10;if(l<=200)return Math.floor(b);let f=1+(l-200)/80;if(l>455)f*=1+Math.pow((l-455)/190,1.6);return Math.floor(b*f*xpLong(l));}
+/* long-haul curve (Dec 2026): reaching level 999 takes about ten months of idle time */
+function xpLong(l){return 1+21*Math.pow(l/999,1.6);}
 function gainXp(x){
   const c=G.char;if(c.level>=LV_CAP)return;c.xp+=x;let lv=false;
   while(c.level<LV_CAP&&c.xp>=xpNeed(c.level)){c.xp-=xpNeed(c.level);c.level++;lv=true;if(c.level>(G.rec.maxLvl||0)){G.rec.maxLvl=c.level;msReached(c.level);if(c.level>1)HOOK.log('🌟 +1 Passive Point (new highest level).','title');}G.ap+=1;const R=RACES[c.race];c.base.hp+=3*R.hp;c.base.mp+=1.5*R.mp;for(const k of ['str','dex','int','will','luk'])c.base[k]+=GRADE[R.g[k]];HOOK.log(`Level up! You are now level <b>${c.level}</b>. (+1 AP)`,'lv');}
@@ -2815,7 +2937,7 @@ function migrate(g){
     const a=g.opts.autoSell||[];g.opts.autoQ=a[2]?4:a[1]?3:a[0]?2:0;g.opts.keepPot=a[2]?3:a[1]?2:2;}g.rec.maxLvl=Math.max(g.rec.maxLvl||0,g.char.level);SKILLS.forEach(s=>{if(g.skills[s.id]==null)g.skills[s.id]=0;});SLOTS.forEach(s=>{if(g.eq[s]===undefined)g.eq[s]=null;});
   return g;
 }
-function loadFrom(str){const g=JSON.parse(str);if(!g||!g.char||!g.skills)throw new Error('Not a Battle without End save.');G=migrate(g);if((G.opts.asv||0)<3){G.opts.keepPot=5;G.opts.asv=3;}migrateDepth(G);treeState();if(G._depthNew){delete G._depthNew;setTimeout(()=>{try{HOOK.log('🌟 <b>New:</b> every region now has 10 stages with auto-progress, plus Job Advancement, Growth Dungeons, Artifacts, Hero Power, companion sub-slots and the Legacy tree (Growth and Rebirth tabs).','title');}catch(e){}},1300);}if(G._treeReset){delete G._treeReset;setTimeout(()=>{try{HOOK.log('🌳 The <b>passive tree was rebuilt</b> with new class sectors, a Warden defense sector and new keystones. All your points were refunded for free.','title');HOOK.toast('Passive tree rebuilt: points refunded');}catch(e){}},1100);}if(G._dustGold){const n=G._dustGold;delete G._dustGold;setTimeout(()=>{try{HOOK.log(`💰 Spell Dust is gone: your old dust was converted into <b>${fmt(n)} gold</b>. Selling gear now pays gold only.`,'loot');HOOK.toast(`Old spell dust converted to ${fmt(n)} gold`);}catch(e){}},900);}initBattle();recalc();B.p.mp=S.mpMax;if(!G.shop.items.length)shopRefresh(true);return true;}
+function loadFrom(str){const g=JSON.parse(str);if(!g||!g.char||!g.skills)throw new Error('Not a Battle without End save.');const stv0=g.stv||0;G=migrate(g);if((G.opts.asv||0)<3){G.opts.keepPot=5;G.opts.asv=3;}if((G.opts.asv||0)<4){if(!(G.opts.autoWeak>=0))G.opts.autoWeak=0;G.opts.autoClean=true;G.opts.upKeep=2;G.opts.asv=4;}migrateStages(G,stv0);migrateDepth(G);treeState();if(G._depthNew){delete G._depthNew;setTimeout(()=>{try{HOOK.log('🌟 <b>New:</b> every region now has 10 stages with auto-progress, plus Job Advancement, Growth Dungeons, Artifacts, Hero Power, companion sub-slots and the Legacy tree (Growth and Rebirth tabs).','title');}catch(e){}},1300);}if(G._treeReset){delete G._treeReset;setTimeout(()=>{try{HOOK.log('🌳 The <b>passive tree was rebuilt</b> with new class sectors, a Warden defense sector and new keystones. All your points were refunded for free.','title');HOOK.toast('Passive tree rebuilt: points refunded');}catch(e){}},1100);}if(G._dustGold){const n=G._dustGold;delete G._dustGold;setTimeout(()=>{try{HOOK.log(`💰 Spell Dust is gone: your old dust was converted into <b>${fmt(n)} gold</b>. Selling gear now pays gold only.`,'loot');HOOK.toast(`Old spell dust converted to ${fmt(n)} gold`);}catch(e){}},900);}initBattle();recalc();B.p.mp=S.mpMax;if(!G.shop.items.length)shopRefresh(true);return true;}
 function encodeSave(){return btoa(unescape(encodeURIComponent(serialize())));}
 function decodeSave(s){s=s.trim();if(s.startsWith('{'))return s;return decodeURIComponent(escape(atob(s)));}
 /* ================= PASSIVE TREE (Path-of-Exile style) =================
@@ -3161,14 +3283,16 @@ TITLES.forEach(t=>TITLE[t.id]=t);
    Stages inside regions, Job Advancement, Growth Dungeons, Artifacts, Hero Power,
    companion sub-slots and the Legacy (rebirth) tree. */
 
-/* ---------- stages: 10 per region, ramping toward the next region ---------- */
-const STAGES=10;
-function stageKills(){return Math.max(4,8-legLv('stagefast'));}
+/* ---------- stages: 30 per region (2,400 in all), ramping toward the next region ---------- */
+const STAGES=30;
+function stageKills(){return Math.max(3,6-legLv('stagefast'));}
+/* saves from the 10-stage era: spread their progress over 30 stages */
+function migrateStages(g,v){if((v==null?(g.stv||0):v)>=2){g.stv=2;return;}const M=g.map;if(M){for(const o of [M.st,M.stMax])if(o)for(const k in o)o[k]=Math.min(29,Math.round((+o[k]||0)*29/9));}g.stv=2;}
 function stState(){if(!G.map.st)G.map.st={};if(!G.map.stMax)G.map.stMax={};}
 function curStage(mi){stState();mi=mi==null?G.map.cur:mi;return Math.min(STAGES-1,G.map.st[mi]||0);}
 function stageMax(mi){stState();return (G.map.bossWins[mi]||0)>0?STAGES-1:Math.min(STAGES-1,G.map.stMax[mi]||0);}
 function regionR(mi){const M=MAPS[mi];return M.r||M.cp/117;}
-/* monsters get tougher through a region's stages, about halfway to the next region by stage 10 */
+/* monsters get tougher through a region's stages, about halfway to the next region by the boss stage */
 function stageFactor(mi,s){const r0=regionR(mi),nx=mi<MAPS.length-1?regionR(mi+1):r0*1.25;return Math.pow(nx/r0,0.5*s/(STAGES-1));}
 function bossReady(){return curStage()===STAGES-1&&meter()>=stageKills();}
 function stageName(mi,s){mi=mi==null?G.map.cur:mi;s=s==null?curStage(mi):s;return `${mi+1}-${s+1}`;}
@@ -3342,7 +3466,7 @@ const ALTERS={
   bloodmoon:{n:'Blood Moon',ic:'🩸',col:'#ff3a4a',d:'+50% monster HP, +40% ATK. Gold, EXP and drops ×1.8, quality ×2.2.',hp:1.5,atk:1.4,gold:1.8,xp:1.8,drop:1.8,q:2.2,cos:3,portal:3,css:'sepia(.5) hue-rotate(-40deg) saturate(2.4) brightness(.7) contrast(1.1)',p:'ember'}
 };
 const ALTER_POOL=['blaze','frost','storm','shadow','bloom','gilded','aurora'];
-function stageAlter(mi,s){if(s!==2&&s!==5&&s!==8)return null;if(s===8&&mi>=5&&mi%3===2)return 'bloodmoon';return ALTER_POOL[(mi*5+s*3+((mi*mi)%5))%ALTER_POOL.length];}
+function stageAlter(mi,s){if(s%3!==2||s>=STAGES-1)return null;if(s===STAGES-2&&mi>=5&&mi%3===2)return 'bloodmoon';if(s%9===8&&mi>=8&&(mi+s)%4===0)return 'bloodmoon';return ALTER_POOL[(mi*5+s*3+((mi*mi)%5))%ALTER_POOL.length];}
 function curAlterId(){if(typeof G==='undefined'||!G||B.dun||B.trial||B.sp||bossReady())return null;return stageAlter(G.map.cur,curStage(G.map.cur));}
 function curAlter(){const id=curAlterId();return id?Object.assign({id},ALTERS[id]):null;}
 function applyAlter(m){const id=curAlterId();if(!id||m.kind==='boss')return;const A=ALTERS[id];
@@ -3439,6 +3563,165 @@ function cosStats(){const st=cosState(),o={};for(const sl of COS_SLOTS){const c=
 function cosAbText(c){return c&&c.ab?Object.entries(c.ab).map(([k,v])=>k==='fd'?`+${v}% Final Damage`:statLine(k,v)).join(', '):'';}
 /* stage-alter cosmetic drops: per kill on the matching altered stage */
 function alterCosRoll(m){if(!m.alt)return;const src=m.alt;if(!ASC_SRC[src])return;ascRoll(src,(m.kind==='elite'?0.8:0.05));}
+
+/* =====================================================================
+   Long-haul systems (Dec 2026 update)
+   Gold Training · Infinite Tower · Monster Codex · Region Mastery stars
+   Idle Chest · Daily Login · Battle Analysis · Next Goal · bulk upgrades
+   ===================================================================== */
+function KS(){if(!G.k)G.k={};const k=G.k;
+  if(!k.train)k.train={};if(!k.codex)k.codex={};if(!k.tower)k.tower={best:0,fail:0,clears:0};
+  if(!k.chest)k.chest={t:Date.now(),n:0};if(!k.login)k.login={day:'',streak:0};return k;}
+
+/* ---------- bulk buying: ×1 / ×10 / ×100 / MAX ---------- */
+const BULK_OPTS=[1,10,100,0];
+function bulkN(){const b=G.opts.bulk;return b===0?100000:(b||1);}
+function bulkLbl(b){return b===0?'MAX':'×'+b;}
+/* repeat fn() up to the bulk count while it succeeds; logs are muted, one summary instead */
+function bulkRun(fn,max){const n=Math.min(max||1e9,bulkN());const lg=HOOK.log;let done=0;if(n>1)HOOK.log=()=>{};
+  try{for(let i=0;i<n;i++){if(!fn())break;done++;}}finally{HOOK.log=lg;}return done;}
+
+/* ---------- Gold Training: stats you buy with gold, in bulk ---------- */
+const TRAIN=[
+  {id:'pow', n:'Power Drill',   ic:'💪',k:['attP','mattP'],per:.4, c0:60, d:'Attack Power and Magic Attack'},
+  {id:'vit', n:'Iron Body',     ic:'❤️',k:['hpP'],         per:.5, c0:50, d:'MaxHP'},
+  {id:'fury',n:'Battle Fury',   ic:'🔥',k:['dmg'],         per:.3, c0:80, d:'Damage'},
+  {id:'slay',n:'Giant Slayer',  ic:'👑',k:['boss'],        per:.4, c0:90, d:'Boss Damage'},
+  {id:'prec',n:'Vital Strikes', ic:'🎯',k:['critDmg'],     per:.3, c0:100,d:'Critical Damage'},
+  {id:'eye', n:'Hawk Eye',      ic:'👁️',k:['crit'],        per:.1, c0:120,d:'Critical Rate',max:200},
+  {id:'fort',n:'Fortune',       ic:'💰',k:['meso'],        per:.5, c0:70, d:'Gold Gain'},
+  {id:'wis', n:'Insight',       ic:'📘',k:['xp'],          per:.15,c0:110,d:'EXP Gain',max:400}];
+const TRAIN_MAX=999,TRAIN_R=1.055;
+function trainLv(id){return KS().train[id]||0;}
+function trainMax(T){return T.max||TRAIN_MAX;}
+function trainCost(T,l){return Math.ceil(T.c0*Math.pow(TRAIN_R,l)+T.c0*l);}
+/* how many levels the current bulk setting buys, and their total cost */
+function trainPlan(T){const n=bulkN();let l=trainLv(T.id),c=0,k=0;const g=G.gold;
+  while(k<n&&l<trainMax(T)){const x=trainCost(T,l);if(G.opts.bulk===0&&c+x>g)break;c+=x;l++;k++;if(c>1e300)break;}
+  return {n:k,cost:c,ok:k>0&&c<=g};}
+function trainBuy(id){const T=TRAIN.find(t=>t.id===id);if(!T)return 0;const p=trainPlan(T);if(!p.ok)return 0;G.gold-=p.cost;KS().train[id]=trainLv(id)+p.n;recalc();HOOK.dirty('tab');return p.n;}
+function trainStats(){const o={};for(const T of TRAIN){const l=trainLv(T.id);if(!l)continue;for(const k of T.k)o[k]=(o[k]||0)+Math.round(l*T.per*100)/100;}return o;}
+function trainAffordable(){return TRAIN.some(T=>trainLv(T.id)<trainMax(T)&&G.gold>=trainCost(T,trainLv(T.id)));}
+function trainCheapest(){let b=null;for(const T of TRAIN){if(trainLv(T.id)>=trainMax(T))continue;const c=trainCost(T,trainLv(T.id));if(!b||c<b.c)b={T,c};}return b;}
+
+/* ---------- Monster Codex: kill counts per species ---------- */
+const CODEX_T=[25,250,2500,25000];
+function codexTier(n){let t=0;for(const x of CODEX_T)if(n>=x)t++;return t;}
+function codexPoints(){let p=0;const C=KS().codex;for(const s in C)p+=codexTier(C[s]);return p;}
+function codexStats(){const p=codexPoints();return p?{dmg:Math.round(p*.1*10)/10,hpP:Math.round(p*.05*10)/10}:{};}
+function codexAll(){const seen=new Set(),out=[];for(let mi=0;mi<MAPS.length;mi++)for(const sp of (MAPS[mi].mobs||[]).concat(MAPS[mi].boss?[MAPS[mi].boss.sp]:[])){if(seen.has(sp))continue;seen.add(sp);out.push([sp,mi]);}return out;}
+
+/* ---------- Region Mastery stars (from boss wins) ---------- */
+const STAR_AT=[1,10,50];
+function regionStars(mi){const w=G.map.bossWins[mi]||0;return STAR_AT.filter(x=>w>=x).length;}
+function starTotal(){let s=0;for(let i=0;i<MAPS.length;i++)s+=regionStars(i);return s;}
+function regionStarStats(){const s=starTotal();return s?{meso:Math.round(s*.3*10)/10,xp:Math.round(s*.1*10)/10,dmg:Math.round(s*.1*10)/10}:{};}
+
+/* ---------- Infinite Tower (endless floors, ten per region, then beyond) ---------- */
+SPD.tower={n:'Infinite Tower',ic:'🗼',col:'#6ac8ff',waves:3,d:'Endless floors. Two guards, then a Floor Guardian. Every floor you clear is a permanent bonus.'};
+WAVE_K.tower=[.7,.9,1.1,1.1];SP_HEAL.tower=.6;
+function towerOpen(){return (G.map.bossWins[0]||0)>0;}
+function towerMap(f){return Math.min(MAPS.length-1,Math.floor((f-1)/10));}
+function towerK(f){const mi=towerMap(f),s=Math.min(STAGES-1,((f-1)%10)*3);let k=stageFactor(mi,s);const top=MAPS.length*10;if(f>top)k*=Math.pow(1.035,f-top);return k;}
+function towerStats(){const F=KS().tower.best;return F?{dmg:Math.round(F*.25*10)/10,hpP:Math.round(F*.2*10)/10,fd:Math.floor(F/25)}:{};}
+const _enterSp=enterSp;
+enterSp=function(type,arg){if(type!=='tower')return _enterSp(type,arg);
+  if(spBusy()||!towerOpen())return false;const T=KS().tower,f=T.best+1;
+  B.sp={type:'tower',mi:towerMap(f),L:f,wave:0,waves:SPD.tower.waves};B.m=null;B.amb=0;B.ambOn=false;
+  if(f%10===1||!G.opts.compactLog)HOOK.log(`🗼 You climb to <b>Floor ${f}</b> of the Infinite Tower.`,'boss');
+  HOOK.dirty('battle');HOOK.dirty('tab');HOOK.dirty('scene');return true;};
+const _makeSpMon=makeSpMon;
+makeSpMon=function(){const P=B.sp;if(!P||P.type!=='tower')return _makeSpMon();
+  const last=P.wave===P.waves-1,mi=P.mi,m=makeMonster(mi,last?'boss':'elite');m.enc='sp';
+  const rk=towerK(P.L),K=WAVE_K.tower,wk=1+P.wave*.03,hk=last?K[2]:K[0],ak=last?K[3]:K[1];
+  m.hp=m.hpMax=Math.round(m.hpMax*Math.pow(rk,3)*wk*hk);m.atkMin*=Math.pow(rk,1.6)*wk*ak;m.atkMax*=Math.pow(rk,1.6)*wk*ak;
+  if(!last&&m.aff){m.aff=m.aff.slice(0,P.L>=300?2:1);m.name=`${m.aff.map(a=>ELITE_AFF[a].n).join(' ')} ${m.sp}`;}
+  m.xp=Math.round(m.xp*rk*1.2);m.gold=Math.round(m.gold*rk*1.2);
+  if(last)m.name=`Floor ${P.L} Guardian`;m.spw=`${P.wave+1}/${P.waves}`;return m;};
+const _spComplete=spComplete;
+spComplete=function(P){if(P.type!=='tower')return _spComplete(P);
+  const T=KS().tower,f=P.L,mi=P.mi,ip=IP[Math.min(mi,MAXT)];T.clears++;const first=f>T.best;if(first)T.best=f;
+  let gold=Math.round(260*Math.pow(ip,1.4)*(1+f*.002));
+  if(f%10===0){spLoot(mi,'emp',10,1,1,1.5);G.stones=(G.stones||0)+3+Math.floor(f/50);if(chance(40))addUse('cubeE');HOOK.vfx('mythic',{g:5,name:'Floor '+f,title:'TOWER'});HOOK.toast(`🗼 Floor ${f} cleared! Chest opened.`);}
+  if(f%50===0){gold*=5;if(chance(60))cosRollDrop('boss',true);if(typeof ascRoll==='function')ascRoll('elite',3+mi*.05);}
+  G.gold+=gold;if(f%10===0||!G.opts.compactLog)HOOK.log(`🗼 <b>Floor ${f} cleared!</b> +${fmt(gold)} gold${first?' · permanent bonus up':''}.`,'boss');
+  recalc();if(G.opts.autoTower!==false)B.spNext='tower';HOOK.dirty('tab');HOOK.dirty('scene');checkTitles();};
+const _spFail=spFail;
+spFail=function(){const P=B.sp;if(!P||P.type!=='tower')return _spFail();B.sp=null;KS().tower.fail=Date.now();
+  HOOK.log(`🗼 Floor ${P.L} is too strong for now. Get stronger and the tower will try again in 10 minutes.`,'sys');HOOK.dirty('tab');HOOK.dirty('scene');};
+
+/* ---------- stats from all of the above ---------- */
+function kStats(){const o={};for(const p of [trainStats(),codexStats(),regionStarStats(),towerStats()])for(const k in p)o[k]=(o[k]||0)+p[k];return o;}
+const _extStats=extStats;
+extStats=function(cls){const o=_extStats(cls);if(!G)return o;const k=kStats();for(const x in k)o[x]=(o[x]||0)+k[x];return o;};
+
+/* ---------- kill hook: codex + battle analysis ---------- */
+const _win=win;
+win=function(){const m=B.m,g0=G.gold;_win();if(!m)return;const A=anaState();
+  A.gold+=Math.max(0,G.gold-g0);A.xp+=Math.round((m.xp||0)*(1+((S&&S.xp)||0)/100));A.kills++;
+  if(!m.enc&&m.sp){const C=KS().codex,b=C[m.sp]||0;C[m.sp]=b+1;if(codexTier(b+1)>codexTier(b)){HOOK.log(`📖 Codex: <b>${esc(m.sp)}</b> reached rank ${codexTier(b+1)} (${fmt(b+1)} defeated).`,'loot');recalc();}}};
+/* game-time sampling so the numbers stay right at 2x/4x speed */
+function anaState(){if(!B.ana)B.ana={gt:0,kills:0,gold:0,xp:0,s:[]};return B.ana;}
+const _advance=advance;
+advance=function(ms){const A=anaState();A.gt+=ms;_advance(ms);const L=A.s[A.s.length-1];if(!L||A.gt-L.t>=5000){A.s.push({t:A.gt,k:A.kills,g:A.gold,x:A.xp});if(A.s.length>61)A.s.shift();}};
+function anaRates(){const A=anaState(),s=A.s;if(s.length<3)return null;const a=s[0],b=s[s.length-1],min=(b.t-a.t)/60000;if(min<.25)return null;
+  const r={kpm:(b.k-a.k)/min,gpm:(b.g-a.g)/min,xpm:(b.x-a.x)/min,span:min};
+  const need=xpNeed(G.char.level)-G.char.xp;r.lvlMin=r.xpm>0?need/r.xpm:Infinity;return r;}
+
+/* ---------- Idle Chest: fills in real time (offline too), up to 12 hours ---------- */
+const CHEST_CAP=12*3600e3;
+function chestFill(){return Math.max(0,Math.min(CHEST_CAP,Date.now()-KS().chest.t));}
+function chestFrac(){return chestFill()/CHEST_CAP;}
+function regionRate(){let g=0,x=0;const mi=G.map.cur;for(let i=0;i<4;i++){const m=makeMonster(mi,'normal');g+=m.gold;x+=m.xp;}
+  const r=anaRates(),kpm=Math.max(6,Math.min(30,r&&r.kpm?r.kpm:8));return {g:g/4*(1+(S.meso||0)/100)*kpm,x:x/4*(1+(S.xp||0)/100)*kpm};}
+function chestPreview(){const min=chestFill()/60000,R=regionRate(),h=min/60;
+  return {min,gold:Math.round(R.g*min*.5),xp:Math.round(R.x*min*.35),stones:Math.floor(h*2),cubes:h>=4?1+Math.floor(h/4):0,epic:h>=8?1:0};}
+function chestClaim(){const P=chestPreview();if(P.min<5)return null;const C=KS().chest;C.t=Date.now();C.n++;
+  G.gold+=P.gold;gainXp(P.xp);G.stones=(G.stones||0)+P.stones;if(P.cubes)addUse('cubeO',P.cubes);if(P.epic)addUse('cubeE',P.epic);
+  HOOK.log(`📦 Idle Chest: +${fmt(P.gold)} gold, +${fmt(P.xp)} EXP${P.stones?`, +${P.stones} stones`:''}${P.cubes?`, +${P.cubes} cubes`:''}.`,'loot');recalc();saveGame();return P;}
+
+/* ---------- Daily login: a 7-day reward track ---------- */
+const LOGIN_R=[
+  {ic:'💰',n:'Gold pouch',d:'20 minutes of gold'},
+  {ic:'🧊',n:'Cubes',d:'3 Occult Cubes'},
+  {ic:'💎',n:'Stones',d:'15 Artifact Stones'},
+  {ic:'⚔️',n:'Dungeon pass',d:'+1 Elite Sigil, +1 Mythic Keystone'},
+  {ic:'🟣',n:'Mystic cubes',d:'2 Mystic Cubes'},
+  {ic:'⚜️',n:'Honor',d:'40 Honor for Hero Power'},
+  {ic:'🎁',n:'Grand chest',d:'Bonus cube, 30 stones and a cosmetic roll'}];
+function loginReady(){return G&&KS().login.day!==dayKey();}
+function loginNext(){return KS().login.streak%7;}
+function loginClaim(){if(!loginReady())return null;const L=KS().login,i=L.streak%7;L.day=dayKey();L.streak++;
+  if(i===0)G.gold+=Math.round(regionRate().g*20);else if(i===1)addUse('cubeO',3);else if(i===2)G.stones=(G.stones||0)+15;
+  else if(i===3){const P=spState();P.sig++;P.key++;}else if(i===4)addUse('cubeM',2);else if(i===5)G.honor=(G.honor||0)+40;
+  else{addUse('cubeB');G.stones=(G.stones||0)+30;cosRollDrop('boss',true);}
+  HOOK.log(`🎁 Day ${L.streak} reward: <b>${LOGIN_R[i].n}</b> (${LOGIN_R[i].d}).`,'loot');recalc();saveGame();return LOGIN_R[i];}
+
+/* ---------- helpers for the UI ---------- */
+function bountyClaimAll(){const B0=bountyState();let n=0;for(let i=B0.list.length-1;i>=0;i--){const b=B0.list[i];if(b&&b.have>=b.need&&claimBounty(i))n++;}return n;}
+function bestPet(){let b=null,v=-1;for(const p of G.pets){const x=petValue(p);if(x>v){v=x;b=p;}}return b;}
+
+/* next thing worth doing, shown on the battle screen */
+function nextGoal(){
+  if(loginReady())return {ic:'🎁',t:'Daily reward is ready',a:'kdaily'};
+  if(chestFill()>=3600e3)return {ic:'📦',t:`Idle Chest is ${Math.round(chestFrac()*100)}% full`,a:'kchest'};
+  const cls=S.cls,ti=jobTier(cls);if(ti<JOB_LV.length-1&&G.char.level>=JOB_LV[ti+1]&&!trialCooldown())return {ic:'🎖️',t:`Job advancement ready: ${JOBS[cls][ti+1]}`,a:'gotab',v:'growth',g:'job'};
+  if(G.ap>0&&SKILLS.some(s=>skillUnlocked(s)&&rankCost(s.id)!=null&&rankCost(s.id)<=G.ap))return {ic:'✨',t:`Spend ${G.ap} AP on skills`,a:'gotab',v:'skills'};
+  if(treeFree()>0)return {ic:'🌳',t:`${treeFree()} passive point${treeFree()>1?'s':''} to place`,a:'gotab',v:'tree'};
+  if(bountyReady())return {ic:'📋',t:'A bounty is ready to claim',a:'gotab',v:'bounty'};
+  const c=trainCheapest();if(c&&G.gold>=c.c)return {ic:c.T.ic,t:`Train ${c.T.n} (${fmt(c.c)} gold)`,a:'gotab',v:'growth',g:'train'};
+  if(towerOpen()&&!(B.sp&&B.sp.type==='tower'))return {ic:'🗼',t:`Infinite Tower: floor ${KS().tower.best+1} awaits`,a:'gotab',v:'growth',g:'tower'};
+  const mi=G.map.cur;if(!(G.map.bossWins[mi]>0))return {ic:'👹',t:`Reach stage ${STAGES} and beat ${MAPS[mi].boss.n}`,a:'gotab',v:'map'};
+  return {ic:'🏆',t:`Next milestone at level ${(msList().find(l=>l>(G.rec.maxLvl||1)))||LV_CAP}`,a:'gotab',v:'growth',g:'ms'};}
+
+/* ---------- background chores (called from the UI loop) ---------- */
+let K_LAST={clean:0,tower:0,pet:0};
+function kTick(now){if(!G||!S)return;
+  if(G.opts.autoClean&&now-K_LAST.clean>4000){K_LAST.clean=now;const r=bulkWhere(it=>autoSellWhy(it,true));
+    if(r.n){G.rec.autoSold=(G.rec.autoSold||0)+r.n;G.rec.autoGold=(G.rec.autoGold||0)+r.g;if(!G.opts.compactLog)HOOK.log(`🧹 Auto-sold ${r.n} weaker item${r.n>1?'s':''} for ${fmt(r.g)} gold.`,'loot');}}
+  if(G.opts.autoTower!==false&&towerOpen()&&now-K_LAST.tower>15000){K_LAST.tower=now;const T=KS().tower;
+    if(!spBusy()&&!bossReady()&&!B.spNext&&Date.now()-(T.fail||0)>600e3&&!(B.m&&B.m.kind==='boss'))B.spNext='tower';}
+  if(G.opts.autoPetBest&&now-K_LAST.pet>10000){K_LAST.pet=now;const p=bestPet();if(p&&G.activePet!==p.id&&!spBusy()){G.activePet=p.id;HOOK.dirty('battle');}}}
 
 </script>
 <script>
@@ -4596,7 +4879,7 @@ return {heroAnim,heroBackSVG,HERO_ARCH,LOOK,normLook,icon,itemIcon,useIcon,miscI
 /* ================= UI ================= */
 const $=id=>document.getElementById(id);
 const UI={tab:'skills',skTree:'combat',invTab:'equip',sort:'new',d:{all:1},lastTab:0,lastHdr:0,loot:[],rb:{race:'Giant',age:10,name:''},cr:{race:'Giant',age:10,name:'',look:null},salon:null,enc:null,heroKey:'',monKey:'',sceneKey:'',tipEl:null,bulk:{on:false,sel:new Set()},inv:{cat:'all',q:0,up:false,nw:false}};
-const TABS=[['skills','Skills'],['tree','Passive Tree'],['equip','Equipment'],['inv','Inventory'],['shop','Shop'],['pets','Pets'],['titles','Titles'],['map','World Map'],['growth','Growth'],['bounty','Bounties'],['rebirth','Rebirth'],['options','System']];
+const TABS=[['skills','✨ Skills'],['tree','🌳 Tree'],['equip','🛡️ Gear'],['inv','🎒 Bag'],['shop','🏪 Shop'],['pets','🐾 Pets'],['titles','🏅 Titles'],['map','🗺️ Map'],['growth','🎖️ Growth'],['bounty','📋 Bounties'],['rebirth','♻️ Rebirth'],['options','⚙️ System']];
 const AUTO_TABS=new Set(['skills','equip','inv','shop','pets','titles','map']);
 const fmtTime=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;return h?`${h}h ${m}m`:`${m}:${String(ss).padStart(2,'0')}`;};
 const pct=(a,b)=>b>0?clamp(a/b*100,0,100):0;
@@ -5066,8 +5349,11 @@ function autoSellModal(){const o=G.opts,odd=i=>{const v=qOdds('normal').slice(0,
      <div class="asrow q">${QUAL.slice(0,QMAX).map((q,i)=>chip('setautoq',i,o.autoQ===i,`<b>${i?'&lt; '+q.n:'Off'}</b><small>${i?`~${odd(i)}% of drops`:'keep all'}</small>`,q.c)).join('')}</div>
      <div class="small" style="margin-top:6px">…but keep <b>every</b> quality from this grade up (top grades are strong even at Common):</div>
      <div class="asrow">${chip('setkeepg',99,o.keepG>=GRADES.length,'<b>Off</b>')}${GRADES.slice(3).map(([n,t],k)=>chip('setkeepg',k+3,o.keepG===k+3,`<b>${n}</b><small>T${t+1}+</small>`)).join('')}</div></div>
-   <div class="asbox"><div class="ash"><b>3 · Weaker than what I wear</b></div><div class="small">Sell drops that would lower your power if you wore them (same check as the ▲ upgrade arrows).</div>
-     <div class="asrow">${[[-1,'Off'],[0,'Not better'],[5,'5%+ weaker'],[15,'15%+ weaker']].map(([v,l])=>chip('setautoweak',v,o.autoWeak===v,`<b>${l}</b>`)).join('')}</div></div>
+   <div class="asbox"><div class="ash"><b>3 · Weaker than what I wear</b></div><div class="small">Sell drops that aren't an upgrade over what you wear (same check as the ▲ arrows). <b>This rule beats the keep list below</b>, so weaker set items and bonus-power items go too. Lock 🔒 anything you want to keep.</div>
+     <div class="asrow">${[[-1,'Off'],[0,'Not better'],[5,'5%+ weaker'],[15,'15%+ weaker']].map(([v,l])=>chip('setautoweak',v,o.autoWeak===v,`<b>${l}</b>`)).join('')}</div>
+     <div class="small" style="margin-top:6px">…and sell an upgrade once the bag already holds this many <b>better</b> ones for the same slot:</div>
+     <div class="asrow">${[[0,'Off'],[1,'1 better'],[2,'2 better'],[3,'3 better']].map(([v,l])=>chip('setupkeep',v,(o.upKeep||0)===v,`<b>${l}</b>`)).join('')}</div></div>
+   <div class="asbox"><div class="ash"><b>4 · Keep the bag clean</b></div><label class="opt"><input type="checkbox" data-a="opt" data-v="autoClean" ${o.autoClean?'checked':''}><span>Every few seconds, re-check the bag and sell what these rules catch (for example after you equip something better, older drops become weaker and get sold)</span></label></div>
    <div class="asbox"><div class="ash"><b>Always keep</b></div>
      ${[['keepUp','The best upgrade for each slot'],['keepPow','Items with bonus powers ✦ (more than their tier normally rolls)'],['keepSet','Set items']].map(([k,l])=>`<label class="opt"><input type="checkbox" data-a="opt" data-v="${k}" ${o[k]?'checked':''}><span>${l}</span></label>`).join('')}
      <label class="opt">Potential of <select data-c="keeppot">${[['5','(off)'],['1','Rare'],['2','Epic'],['3','Unique'],['4','Legendary']].map(([v,l])=>`<option value="${v}" ${String(o.keepPot)===v?'selected':''}>${l}</option>`).join('')}</select> or better</label><div class="small dim">Luck raises potential ranks: past tier 25 most drops have Legendary potential, so this rule would keep almost everything there. Off by default.</div></div>
@@ -5150,7 +5436,7 @@ UI.mpanel=UI.mpanel||'log';UI.msub=UI.msub||{hero:'equip',grow:'skills'};UI.mtil
 const MNAV=[['log','⚔️','Battle'],['hero','🛡️','Hero'],['inv','🎒','Bag'],['grow','✨','Grow'],['more','☰','Menu']];
 const MSUB={hero:[['equip','🛡️','Gear'],['stats','📊','Stats'],['cos','🎀','Look'],['titles','🏅','Titles']],
   grow:[['skills','✨','Skills'],['tree','🌳','Tree'],['growth','🎖️','Growth'],['pets','🐾','Pets'],['rebirth','♻️','Rebirth']]};
-const MMENU=[['shop','🏪','Shop','Gear, cubes, scrolls, bag space'],['map','🗺️','World Map','Regions, stages, altered stages'],['spd','💠','Dungeons','Elite, Secret and Mythic runs'],['bounty','📋','Bounties','Daily goals for rewards'],['titles','🏅','Titles','Bonuses you have earned'],['options','⚙️','System','Save, cloud sync, settings']];
+const MMENU=[['train','💪','Training','Buy stats with gold, in bulk'],['tower','🗼','Infinite Tower','Endless floors, permanent bonuses'],['codex','📖','Codex','Monster ranks and region stars'],['shop','🏪','Shop','Gear, cubes, scrolls, bag space'],['map','🗺️','World Map','Regions, stages, altered stages'],['spd','💠','Dungeons','Elite, Secret and Mythic runs'],['bounty','📋','Bounties','Daily goals for rewards'],['titles','🏅','Titles','Bonuses you have earned'],['options','⚙️','System','Save, cloud sync, settings']];
 const MAIN_TABS=new Set(['skills','tree','equip','inv','shop']);
 function isMobile(){return window.matchMedia&&matchMedia('(max-width:820px)').matches;}
 function mDots(){const sk=G.ap>0&&SKILLS.some(s=>skillUnlocked(s)&&rankCost(s.id)!=null&&rankCost(s.id)<=G.ap),tr=treeFree()>0,rb=canRebirth(),bt=bountyReady(),nw=G.bag.some(it=>it.nw&&upScore(it)>0.5);
@@ -5160,9 +5446,9 @@ function mApply(){const p=UI.mpanel;
   if(p==='inv')UI.tab='inv';
   else if(p==='hero'){const v=UI.msub.hero;if(v==='equip'){UI.tab='equip';UI.eqSub='eq';}else if(v==='cos'){UI.tab='equip';UI.eqSub='cos';}else if(v==='titles')UI.tab='titles';}
   else if(p==='grow')UI.tab=UI.msub.grow;
-  else if(p==='more'){const t=UI.mtile;if(!t)UI.tab='mmenu';else if(t==='spd'){UI.tab='growth';UI.gtab='spd';}else UI.tab=t;}
+  else if(p==='more'){const t=UI.mtile;if(!t)UI.tab='mmenu';else if(t==='spd'||t==='train'||t==='tower'||t==='codex'){UI.tab='growth';UI.gtab=t;}else UI.tab=t;}
   if(p!=='log'&&!(p==='hero'&&UI.msub.hero==='stats'))renderTab();else renderMNav();UI.d.left=1;$('tabBody').scrollTop=0;}
-const MAIN_MENU=[['skills','✨','Skills'],['tree','🌳','Passive Tree'],['equip','🛡️','Equipment'],['inv','🎒','Inventory'],['shop','🏪','Shop'],['pets','🐾','Pets'],['titles','🏅','Titles'],['map','🗺️','World Map'],['growth','🎖️','Growth'],['spd','💠','Dungeons'],['bounty','📋','Bounties'],['rebirth','♻️','Rebirth'],['options','⚙️','System']];
+const MAIN_MENU=[['skills','✨','Skills'],['tree','🌳','Passive Tree'],['equip','🛡️','Equipment'],['inv','🎒','Inventory'],['shop','🏪','Shop'],['pets','🐾','Pets'],['titles','🏅','Titles'],['map','🗺️','World Map'],['growth','🎖️','Growth'],['train','💪','Training'],['tower','🗼','Tower'],['codex','📖','Codex'],['spd','💠','Dungeons'],['bounty','📋','Bounties'],['rebirth','♻️','Rebirth'],['options','⚙️','System']];
 function mainMenuModal(){const d=mDots();const dot={skills:d.sub.skills,tree:d.sub.tree,rebirth:d.sub.rebirth,bounty:d.tile.bounty};
   openModal(`<button class="x" data-a="close">✕</button><h3>Main Menu</h3><div class="mmgrid">${MAIN_MENU.map(([k,ic,n])=>`<button class="mmi" data-a="gotab" data-v="${k}"><i>${ic}</i><span>${n}</span>${dot[k]?'<b class="plus">+</b>':''}</button>`).join('')}</div>`,'mmenuw');}
 const LOG_F=[['all','All'],['battle','Battle'],['loot','Loot'],['sys','System']];
@@ -5308,7 +5594,7 @@ function tabBounty(){const B0=bountyState(),free=Date.now()>=(B0.reroll||0);
   return h+`</div><p class="small dim">One free reroll every 30 minutes. Turn on Auto-claim in System to cash in bounties automatically.</p>`;}
 function stagePicker(){const mi=G.map.cur,cur=curStage(mi),mx=stageMax(mi);
   return `<div class="stgbox"><div class="stgh"><b>${MAPS[mi].n}</b> <span class="dim small">Stage ${stageName()} · ${G.opts.autoStage?'auto-progress on':'auto-progress off'}</span></div><div class="stgrow">${Array.from({length:STAGES},(_,s)=>{const lock=s>mx,on=s===cur,boss=s===STAGES-1;
-    const al=stageAlter(mi,s),A=al&&ALTERS[al];return `<button class="stgb ${on?'on':''} ${lock?'lock':''} ${boss?'boss':''} ${A?'alt':''}" ${A?`style="--ac:${A.col}" title="${A.n}: ${A.d}"`:''} data-a="stage" data-v="${s}" ${lock?'disabled':''}>${boss?'👑':s+1}${A?`<i>${A.ic}</i>`:''}</button>`;}).join('')}</div>${(()=>{const A=curAlter();return A?`<div class="altnote" style="--ac:${A.col}">${A.ic} <b>${A.n} stage</b>: ${A.d}${ASC_SRC[A.id]?` Rare Ascendant cosmetic drops here.`:''}</div>`:'';})()}<div class="dim small">Each stage needs ${stageKills()} kills. Stages 3, 6 and 9 are <b>altered</b>: tougher monsters, better rewards. The Region Boss waits on stage 10.</div></div>`;}
+    const al=stageAlter(mi,s),A=al&&ALTERS[al];return `<button class="stgb ${on?'on':''} ${lock?'lock':''} ${boss?'boss':''} ${A?'alt':''}" ${A?`style="--ac:${A.col}" title="${A.n}: ${A.d}"`:''} data-a="stage" data-v="${s}" ${lock?'disabled':''}>${boss?'👑':s+1}${A?`<i>${A.ic}</i>`:''}</button>`;}).join('')}</div>${(()=>{const A=curAlter();return A?`<div class="altnote" style="--ac:${A.col}">${A.ic} <b>${A.n} stage</b>: ${A.d}${ASC_SRC[A.id]?` Rare Ascendant cosmetic drops here.`:''}</div>`:'';})()}<div class="dim small">Each stage needs ${stageKills()} kills. Every 3rd stage is <b>altered</b>: tougher monsters, better rewards. The Region Boss waits on stage ${STAGES}.</div></div>`;}
 function tabMap(){
   let h=`<div class="tabhead"><div>World Map</div><div class="dim small">${STAGES} stages per region · beat the Region Boss to open the next</div></div>${stagePicker()}`;
   MAPS.forEach((M,i)=>{const lock=i>G.map.unlocked,cur=i===G.map.cur;
@@ -5360,7 +5646,7 @@ function spdPanel(){const P=spState(),busy=spBusy();let h='';
   return h;}
 function ascList(src){const own=cosState().own;return ASC_COS.filter(c=>c.src===src).map(c=>`<span class="ascchip ${own[c.id]?'own':''}" data-tip="cos:${c.id}">${own[c.id]?'✦':'?'} ${esc(c.n)}${c.mL?` <em>+${c.mL}</em>`:''}</span>`).join('');}
 function tabGrowth(){const t=UI.gtab||'job';
-  let h=isMobile()&&UI.mpanel==='more'&&UI.mtile==='spd'?'':`<div class="tabhead"><div>Growth</div><div class="seg">${[['job','🎖️ Job'],['ms','🏆 Milestones'],['dun','🏛️ Dungeons'],['spd','💠 Elite & Mythic'],['art','🏺 Artifacts'],['hp','⚜️ Hero Power']].map(([k,n])=>`<button class="mbtn sm ${t===k?'on':''}" data-a="gtab" data-v="${k}">${n}</button>`).join('')}</div></div>`;
+  let h=isMobile()&&UI.mpanel==='more'&&['spd','train','tower','codex'].includes(UI.mtile)?'':`<div class="tabhead"><div>Growth</div><div class="seg">${[['job','🎖️ Job'],['train','💪 Training'],['tower','🗼 Tower'],['codex','📖 Codex'],['ms','🏆 Milestones'],['dun','🏛️ Dungeons'],['spd','💠 Elite & Mythic'],['art','🏺 Artifacts'],['hp','⚜️ Hero Power']].map(([k,n])=>`<button class="mbtn sm ${t===k?'on':''}" data-a="gtab" data-v="${k}">${n}</button>`).join('')}</div></div>`;
   if(t==='job'){const cls=S.cls,ti=jobTier(cls),last=JOB_LV.length-1;
     h+=`<div class="jobnow"><span class="jn">${JOB_ORD[ti]==='Start'?'Beginner':JOB_ORD[ti]+' job'}</span><b>${jobName(cls)}</b><small>Awakening ranks open: ${awakeOpen()}/${AWAKE_MAX}</small></div>`;
     h+=`<div class="jobgrid">${JOBS[cls].map((n,i)=>`<div class="jobstep ${i<=ti?'done':''} ${i===ti+1?'next':''}"><em>${JOB_ORD[i]}</em><b>${n}</b><small>${i?`Lv ${JOB_LV[i]}`:'Start'}</small>${i?`<span>${Object.entries(JOB_BONUS[i]).map(([k,v])=>k==='fd'?`+${v}% Final Damage`:statLine(k,v)).join('<br>')}${JOB_PERK_AT.includes(i)?'<br>'+Object.entries(JOB_PERK[cls]).map(([k,v])=>statLine(k,v)).join(', '):''}${JOB_UNLOCK[i]?`<br><i>✦ ${JOB_UNLOCK[i]}</i>`:''}</span>`:''}</div>`).join('')}</div>`;
@@ -5369,6 +5655,9 @@ function tabGrowth(){const t=UI.gtab||'job';
       <div class="btnrow"><button class="mbtn orange" data-a="trial" ${canTrial()&&!cd&&!B.trial&&!B.dun&&!B.sp?'':'disabled'}>🎖️ Start the Trial</button><span class="dim small">${G.char.level<need?`Reach level ${need} first (you are ${G.char.level}).`:cd?`Ready again in ${fmtTime(cd)}.`:B.trial?'Trial in progress!':''}</span></div></div>`;}
     h+=`<p class="dim small">Final Damage multiplies all your damage after every other bonus.</p>`;}
   else if(t==='spd')h+=spdPanel();
+  else if(t==='train')h+=trainPanel();
+  else if(t==='tower')h+=towerPanel();
+  else if(t==='codex')h+=codexPanel();
   else if(t==='ms'){const mx=G.rec.maxLvl||1,b=msBand(mx),tot=msStats(),L=msList();const nx=L.find(l=>l>mx);
     h+=`<div class="msnow" style="--mc:${b?b[2]:'#9aa0aa'}"><span>Rank</span><b>${b?b[1]:'Unranked'}</b><small>Highest level ${mx} / ${LV_CAP}${nx?` · next milestone at ${nx}`:''}</small></div>
       <p class="hint">Past level 200 every 10 levels gives a permanent bonus, and every new <b>rank</b> gives a big one. They count your highest level ever, so they stay through Rebirth. The level cap is now <b>${LV_CAP}</b>.</p>
@@ -5402,6 +5691,7 @@ function tabOptions(){
    <div class="wsub">Version</div><div class="dim small">You're running <b>${BWE_BUILD_LABEL}</b>. The game checks for a newer version when it opens and every 10 minutes while online.</div><div class="btnrow"><button class="mbtn" data-a="chkupd">🔄 Check for updates</button><button class="mbtn orange" data-a="forceupd">🧹 Force refresh (keeps your save)</button></div>
    <label class="lbl">Import save (paste code or choose file)</label><textarea id="impText" rows="3" placeholder="Paste save code"></textarea><div class="btnrow"><button class="mbtn" data-a="import">Load code</button><input type="file" id="impFile" accept=".json,.txt"></div>
    <div class="wsub">Gameplay</div>${tg('autoBoss','Auto-fight Region Boss','Challenge the boss as soon as the meter is full.')}${tg('autoRetreat','Auto-retreat','Step back one area after 3 defeats in a row.')}${tg('autoSecret','Auto-enter Secret portals','Jump into a Secret Dungeon the moment a portal opens.')}${tg('autoStage','Auto-progress stages','Move to the next stage as soon as a stage is cleared.')}${tg('autoAdvance','Auto-progress regions','After beating a Region Boss for the first time, move straight into the next region. Older text: after a boss win, move to the next area.')}${tg('offline','Offline progress','Simulate every battle while the game is closed, with no time limit.')}${tg('autoReveal','Auto-reveal potential','Drops arrive with potential already revealed (no reveal fee).')}${tg('autoBounty','Auto-claim bounties','Finished bounties pay out right away, even while offline.')}
+   ${tg('autoTower','Auto-climb the Infinite Tower','Keep climbing floors after every clear; after a loss, try again every 10 minutes.')}${tg('autoPetBest','Auto-summon my best pet','Every few seconds, bring out the pet worth the most.')}${tg('autoClean','Keep the bag clean','Re-check the bag every few seconds and sell what your auto-sell rules catch.')}
    <div class="wsub">Display</div>${tg('vfx','Battle effects','Skill effects, screen shake and flashes.')}${tg('compactLog','Compact log','Only encounters, rewards and loot.')}
    <div class="wsub">Auto-sell</div><div class="btnrow"><span class="small">${autoSellSummary()}</span><button class="mbtn sm" data-a="autosellcfg">⚙ Change</button></div>
    <div class="wsub">Danger zone</div><button class="mbtn red" data-a="reset">Delete save and start over</button>
@@ -5527,6 +5817,7 @@ function encSoul(it){
 function encFx(kind){const e=$('ebox');if(!e)return;const d=document.createElement('div');d.className='efx '+kind;d.textContent=kind==='ok'?'SUCCESS':kind==='boom'?'DESTROYED':kind==='fail'?'FAILED':'';e.appendChild(d);}
 function helpModal(){openModal(`<button class="x" data-a="close">✕</button><div class="help"><h3>How to play</h3>
  <p>Battles run by themselves. You build the hero: spend <b>AP</b> on skills, gear up, enchant, and choose where to fight. You age one year every 20 real minutes; at 20 you can <b>Rebirth</b>, keeping AP, skills, gear and pets.</p>
+ <p><b>The long road.</b> Every region has <b>${STAGES} stages</b> (${MAPS.length*STAGES} in all), with altered stages every third stage and the Region Boss at the end. The <b>Infinite Tower</b> (Growth › Tower) never ends: every floor is a permanent bonus. <b>Gold Training</b> turns gold into stats, and the <b>Buy ×1 / ×10 / ×100 / MAX</b> bar upgrades skills, artifacts and legacy in bulk. The <b>Codex</b> rewards kills of each species and <b>Region stars</b> reward repeat boss wins. Under the battle screen: the <b>Next</b> button points at the best thing to do, the 📦 <b>Idle Chest</b> fills for up to 12 hours, and the 🎁 <b>Daily Rewards</b> track pays out every day.</p>
  <p><b>Damage</b> follows (4 × main stat + secondary) × Attack ÷ 100 × weapon multiplier. Warriors use STR (secondary DEX), Bowmen DEX (secondary STR), Magicians INT with Magic Attack (secondary LUK). Boss Damage, Ignore DEF, Damage % and crits multiply on top.</p>
  <p><b>Enchanting</b> (open an item → Enchant):</p><ul>
  <li><b>Quality</b> is rolled on every drop: ${QUAL.map(q=>`<span style="color:${q.c};font-weight:700">${q.n}</span>`).join(' → ')}. Higher quality multiplies base stats (up to ×4.5) and adds powers. Bosses and elites roll better. The rarest drop about once in millions of kills.</li>
@@ -5570,7 +5861,7 @@ function classBanner(){const c=S?S.cls:'melee',I=CLASS_INFO.find(x=>x[0]===c)||C
 function titleBg(on){const m=$('modal');let bg=$('titlebg');if(on&&!bg){bg=document.createElement('div');bg.id='titlebg';bg.innerHTML=ART.scene('town')+'<div class="tbshade"></div>';m.insertBefore(bg,m.firstChild);}if(!on&&bg)bg.remove();m.classList.toggle('title',!!on);}
 function createModal(){
   const c=UI.cr;if(!c.look)c.look=ART.normLook(c.race,null);
-  openModal(`<div class="tlogo"><span class="emb">⚔</span><div class="logo big">Battle <i>without</i> End</div></div><p class="tsub">Create your hero. You can change race and starting age at every Rebirth. You can change race and starting age at every Rebirth.</p>
+  openModal(`<div class="tlogo">${logoMark('big')}</div><p class="tsub">Create your hero. You can change race and starting age at every Rebirth.</p>
    <label class="lbl">Name</label><input id="crName" maxlength="16" value="${esc(c.name)}" placeholder="Hero">
    <label class="lbl">Race</label>${raceCards(c.race,'crrace')}<label class="lbl">Appearance</label>${lookEditor(c.race,{},c.look)}<label class="lbl">Class</label>${classCards(c.cls||'melee')}<label class="lbl">Starting age</label>${ageSelect('crAge',c.age)}
    <div class="btnrow"><button class="mbtn big orange" data-a="create">Begin the adventure</button><button class="mbtn" data-a="importstart">📲 Load a save from another device</button></div>`,'wide create');titleBg(true);
@@ -5611,7 +5902,7 @@ const ACT={
   legbuy:v=>{if(legBuy(v))HOOK.toast('Legacy upgraded!');},
   equipbest:()=>{const n=equipBest();HOOK.toast(n?`⚡ Equipped ${n} upgrade${n>1?'s':''}.`:'Nothing better to equip.');saveGame();},
   sellbelow:()=>{UI.asArm=true;autoSellModal();},
-  autosellcfg:()=>{UI.asArm=false;autoSellModal();},setautoq:v=>{G.opts.autoQ=+v;UI.asArm=false;autoSellModal();},setautot:v=>{G.opts.autoT=+v;UI.asArm=false;autoSellModal();},setkeepg:v=>{G.opts.keepG=+v;UI.asArm=false;autoSellModal();},setautoweak:v=>{G.opts.autoWeak=+v;UI.asArm=false;autoSellModal();},setautoeq:v=>{G.opts.autoEqPct=+v;autoSellModal();},
+  autosellcfg:()=>{UI.asArm=false;autoSellModal();},setautoq:v=>{G.opts.autoQ=+v;UI.asArm=false;autoSellModal();},setautot:v=>{G.opts.autoT=+v;UI.asArm=false;autoSellModal();},setkeepg:v=>{G.opts.keepG=+v;UI.asArm=false;autoSellModal();},setupkeep:v=>{G.opts.upKeep=+v;UI.asArm=false;autoSellModal();},setautoweak:v=>{G.opts.autoWeak=+v;UI.asArm=false;autoSellModal();},setautoeq:v=>{G.opts.autoEqPct=+v;autoSellModal();},
   asbag:()=>{UI.asArm=true;autoSellModal();},asbagno:()=>{UI.asArm=false;autoSellModal();},asbaggo:()=>{UI.asArm=false;const ids=new Set(autoSellBag().map(it=>it.id));const r=bulkWhere(it=>ids.has(it.id),false);HOOK.toast(r.n?`💰 Sold ${r.n} item${r.n>1?'s':''} for ${fmt(r.g)} gold`:'Nothing to sell.');saveGame();autoSellModal();},
   seenall:()=>{G.bag.forEach(it=>it.nw=false);},
   qsopen:()=>{UI.qsOpen=!UI.qsOpen;UI.qsArm=null;if(UI.qsOpen)UI.bulk.on=false;},
@@ -5654,7 +5945,7 @@ const ACT={
   opt:(v,el)=>{G.opts[v]=el.checked;},autosell:(v,el)=>{G.opts.autoSell[+v]=el.checked;},
   mnav:v=>{if(v==='more'&&UI.mpanel==='more')UI.mtile=null;UI.mpanel=v;mApply();},msub:v=>{UI.msub[UI.mpanel]=v;mApply();},mtile:v=>{UI.mtile=v;mApply();},mback:()=>{UI.mtile=null;mApply();},
   mbanner:()=>{if(isMobile())ACT.mgo('map');else{UI.tab='map';renderTab();}},
-  gotab:v=>{closeModal();if(isMobile()){const grow=['skills','tree','growth','pets','rebirth'],hero={equip:'equip',titles:'titles'};if(grow.includes(v)){UI.mpanel='grow';UI.msub.grow=v;}else if(v==='inv'){UI.mpanel='inv';}else if(hero[v]){UI.mpanel='hero';UI.msub.hero=hero[v];}else{UI.mpanel='more';UI.mtile=v;}mApply();return;}if(v==='spd'){UI.tab='growth';UI.gtab='spd';}else UI.tab=v;renderTab();},
+  gotab:v=>{closeModal();if(isMobile()){const grow=['skills','tree','growth','pets','rebirth'],hero={equip:'equip',titles:'titles'};if(grow.includes(v)){UI.mpanel='grow';UI.msub.grow=v;}else if(v==='inv'){UI.mpanel='inv';}else if(hero[v]){UI.mpanel='hero';UI.msub.hero=hero[v];}else{UI.mpanel='more';UI.mtile=v;}mApply();return;}if(v==='spd'||v==='train'||v==='tower'||v==='codex'){UI.tab='growth';UI.gtab=v;}else UI.tab=v;renderTab();},
   mainmenu:()=>mainMenuModal(),logf:v=>{UI.logF=v;renderChatTabs();const el=$('log');el.scrollTop=el.scrollHeight;},
   mgo:v=>{UI.mpanel='more';UI.mtile=v;mApply();},
   transfer:()=>{transferModal(null);},
@@ -5738,7 +6029,7 @@ window.addEventListener('beforeunload',saveGame);window.addEventListener('pagehi
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 /* ---------- updates: ask the server which build is current (bypassing every cache) ---------- */
-const BWE_BUILD='20261226-004527',BWE_BUILD_LABEL='build Dec 26, 00:45 PT';
+const BWE_BUILD='20261226-020902',BWE_BUILD_LABEL='build Dec 26, 02:09 PT';
 const ONLINE_COPY=/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'||location.hostname==='localhost';
 let UPD_SHOWN=false;
 async function checkUpdate(manual){
@@ -5929,6 +6220,126 @@ async function cloudBoot(raw){openModal(`<h3>☁ Syncing your save…</h3><p cla
   if(CL.auth&&navigator.onLine!==false){cloudBoot(raw);return;}
   bootLocal(raw,false);
 })();
+
+/* =====================================================================
+   UI for the long-haul systems + interface polish (Dec 2026)
+   ===================================================================== */
+
+/* ---------- logo mark: crest + wordmark ---------- */
+var LG_N=0;function logoSVG(sz){const u='lg'+(++LG_N);return `<svg class="lgsvg" viewBox="0 0 120 120" width="${sz}" height="${sz}" aria-hidden="true"><defs>
+ <linearGradient id="${u}G" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a8"/><stop offset=".5" stop-color="#ffb21e"/><stop offset="1" stop-color="#d0600a"/></linearGradient>
+ <linearGradient id="${u}B" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9f4ff"/><stop offset=".55" stop-color="#9fb6cc"/><stop offset="1" stop-color="#5a6d82"/></linearGradient>
+ <radialGradient id="${u}J" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffd0ff"/><stop offset=".45" stop-color="#d03cff"/><stop offset="1" stop-color="#5a0aa0"/></radialGradient>
+ <linearGradient id="${u}W" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9fd8ff"/></linearGradient></defs>
+ <g class="lgwing"><path d="M44 58 C30 40 14 38 4 44 C14 46 18 52 20 56 C10 56 6 62 4 68 C14 64 22 66 26 70 C18 74 16 80 16 86 C26 78 36 76 46 72Z" fill="url(#${u}W)" stroke="#2a3a5a" stroke-width="2.5" stroke-linejoin="round"/>
+ <path d="M76 58 C90 40 106 38 116 44 C106 46 102 52 100 56 C110 56 114 62 116 68 C106 64 98 66 94 70 C102 74 104 80 104 86 C94 78 84 76 74 72Z" fill="url(#${u}W)" stroke="#2a3a5a" stroke-width="2.5" stroke-linejoin="round"/></g>
+ <g stroke="#3a2008" stroke-width="2.5" stroke-linejoin="round">
+ <path d="M30 18 L36 14 L86 92 L82 98 L76 94Z" fill="url(#${u}B)"/><path d="M90 18 L84 14 L34 92 L38 98 L44 94Z" fill="url(#${u}B)"/>
+ <path d="M70 84 L88 100 M50 84 L32 100" stroke-width="7" stroke-linecap="round"/><path d="M70 84 L88 100 M50 84 L32 100" stroke="#ffb21e" stroke-width="3.5" stroke-linecap="round"/>
+ <path d="M60 30 L82 42 L80 70 L60 88 L40 70 L38 42Z" fill="url(#${u}G)"/>
+ <path d="M60 40 L72 48 L71 66 L60 76 L49 66 L48 48Z" fill="#7a2a08" stroke-width="1.5"/>
+ <circle cx="60" cy="58" r="10" fill="url(#${u}J)"/></g><circle cx="56" cy="54" r="3" fill="#fff" opacity=".85"/>
+ <path class="lgshine" d="M60 30 L82 42 L80 70 L60 88 L40 70 L38 42Z" fill="#fff" opacity="0"/></svg>`;}
+function logoMark(kind){return `<div class="lgmark ${kind||''}">${logoSVG(kind==='big'?96:40)}<div class="lgword"><b>BATTLE</b><i>without</i><b class="end">END</b></div></div>`;}
+
+/* ---------- bulk bar ---------- */
+function kBulkBar(note){const b=G.opts.bulk===undefined?1:G.opts.bulk;return `<div class="kbulk"><span>Buy</span>${BULK_OPTS.map(v=>`<button class="kbk ${b===v?'on':''}" data-a="kbulk" data-v="${v}">${bulkLbl(v)}</button>`).join('')}${note?`<small>${note}</small>`:''}</div>`;}
+
+/* ---------- Growth › Training ---------- */
+function trainPanel(){let h=`<div class="kintro"><div class="kib">💪</div><div><b>Gold Training</b><div class="small">Turn gold into permanent stats. Each level costs a little more; buy one at a time, in tens or hundreds, or MAX to spend everything you can on that line.</div></div></div>${kBulkBar('Applies to skills, artifacts, legacy and training')}`;
+  const st=trainStats();h+=`<div class="trgrid">`;
+  for(const T of TRAIN){const l=trainLv(T.id),mx=trainMax(T),p=trainPlan(T),full=l>=mx,val=Math.round(l*T.per*100)/100;
+    h+=`<div class="trc ${p.ok?'can':''} ${full?'full':''}"><div class="tri">${T.ic}</div><div class="trm"><b>${T.n}</b><small>Lv ${fmt(l)}${mx<TRAIN_MAX?` / ${mx}`:''}</small><div class="trv">+${val}% ${T.d}</div><div class="trbar"><i style="width:${Math.min(100,l/mx*100)}%"></i></div></div>
+      <button class="mbtn ${p.ok?'orange':''} trbtn" data-a="ktrain" data-v="${T.id}" ${p.ok&&!full?'':'disabled'}>${full?'MAX':`<b>+${p.n||1}</b><small>${fmt(p.n?p.cost:trainCost(T,l))} 💰</small>`}</button></div>`;}
+  h+=`</div><p class="dim small">You have <b>${fmt(G.gold)}</b> gold. Training stays through Rebirth.</p>`;return h;}
+
+/* ---------- Growth › Infinite Tower ---------- */
+function towerPanel(){const T=KS().tower,F=T.best,open=towerOpen(),inT=B.sp&&B.sp.type==='tower',ts=towerStats();
+  let h=`<div class="tower">
+   <div class="twv">${Array.from({length:7},(_,i)=>{const f=F+4-i;return f<1?'':`<div class="twf ${f===F+1?'next':f<=F?'done':''}"><span>${f}</span>${f===F+1?'<i>▶ you</i>':f<=F?'<em>✓</em>':''}</div>`;}).join('')}<div class="twbase">🏰</div></div>
+   <div class="twm"><div class="twb"><small>Highest floor</small><b>${fmt(F)}</b></div>
+    <p class="small">Ten floors per region, then the climb goes on forever: past floor ${MAPS.length*10} every floor is 3.5% tougher. Each floor has two guards and a Floor Guardian. Every 10th floor opens a chest, every 50th pays five times the gold.</p>
+    <div class="twbon"><div><span>Damage</span><b>+${ts.dmg||0}%</b></div><div><span>MaxHP</span><b>+${ts.hpP||0}%</b></div><div><span>Final Damage</span><b>+${ts.fd||0}%</b></div></div>
+    <div class="small dim">Per floor: +0.25% Damage, +0.2% MaxHP. Every 25 floors: +1% Final Damage.</div>
+    <div class="btnrow">${open?`<button class="mbtn big orange" data-a="ktower" ${inT||spBusy()?'disabled':''}>${inT?`🗼 Climbing floor ${B.sp.L}…`:`🗼 Climb floor ${F+1}`}</button>`:'<span class="dim">Beat the first Region Boss to open the tower.</span>'}</div>
+    <label class="opt"><input type="checkbox" data-a="opt" data-v="autoTower" ${G.opts.autoTower!==false?'checked':''}><span>Auto-climb: keep going after each clear, retry every 10 minutes after a loss</span></label>
+    <div class="small dim">Floors cleared in total: ${fmt(T.clears||0)}</div></div></div>`;return h;}
+
+/* ---------- Growth › Codex ---------- */
+function codexPanel(){const C=KS().codex,all=codexAll(),pts=codexPoints(),cs=codexStats(),stars=starTotal(),ss=regionStarStats();
+  let h=`<div class="kintro"><div class="kib">📖</div><div><b>Monster Codex</b><div class="small">Every monster you defeat counts. Ranks at ${CODEX_T.map(fmt).join(' / ')} kills give a codex point (+0.1% Damage, +0.05% MaxHP each). You have <b>${pts}</b> / ${all.length*4} points: <b>+${cs.dmg||0}% Damage, +${cs.hpP||0}% MaxHP</b>.</div></div></div>
+   <div class="kintro"><div class="kib">⭐</div><div><b>Region Mastery</b><div class="small">Beat a Region Boss 1, 10 and 50 times for up to 3 stars. Each star: +0.3% Gold, +0.1% EXP, +0.1% Damage. You have <b>${stars}</b> / ${MAPS.length*3} stars: <b>+${ss.meso||0}% Gold, +${ss.xp||0}% EXP, +${ss.dmg||0}% Damage</b>.</div></div></div>
+   <div class="cxgrid">`;
+  const upto=Math.min(MAPS.length-1,G.map.unlocked+1);
+  for(const [sp,mi] of all){if(mi>upto)continue;const n=C[sp]||0,t=codexTier(n),nx=CODEX_T[t];
+    h+=`<div class="cx t${t}" title="${esc(sp)} · first seen in ${esc(MAPS[mi].n)}"><b>${esc(sp)}</b><span class="cxs">${'★'.repeat(t)}${'☆'.repeat(4-t)}</span><small>${fmt(n)}${nx?` / ${fmt(nx)}`:' · complete'}</small><div class="cxb"><i style="width:${nx?Math.min(100,n/nx*100):100}%"></i></div></div>`;}
+  h+=`</div><div class="wsub">Region stars</div><div class="stgrid">${MAPS.slice(0,upto+1).map((M,i)=>`<div class="rst"><span>${i+1}</span><b>${'★'.repeat(regionStars(i))}${'☆'.repeat(3-regionStars(i))}</b><small>${fmt(G.map.bossWins[i]||0)} wins</small></div>`).join('')}</div>`;return h;}
+
+/* ---------- modals: daily, chest, battle analysis ---------- */
+function dailyModal(){const L=KS().login,nx=loginNext(),rd=loginReady();
+  openModal(`<button class="x" data-a="close">✕</button><h3>🎁 Daily Rewards</h3><p class="small">Come back each day to move along the track. Day 7 is the grand chest, then the track starts again. Login streak: <b>${L.streak}</b> day${L.streak===1?'':'s'}.</p>
+   <div class="dtrack">${LOGIN_R.map((r,i)=>`<div class="dday ${i<nx||(!rd&&i===((L.streak-1)%7))?'got':''} ${i===nx&&rd?'now':''} ${i===6?'grand':''}"><small>Day ${i+1}</small><i>${r.ic}</i><b>${r.n}</b><span>${r.d}</span></div>`).join('')}</div>
+   <div class="btnrow">${rd?`<button class="mbtn big orange" data-a="kloginGo">Claim day ${nx+1}</button>`:`<span class="dim">Claimed for today. Next reward in ${fmtTime(msToMidnight())}.</span>`}</div>`,'kmod');}
+function msToMidnight(){const d=new Date(),m=new Date(d);m.setHours(24,0,0,0);return m-d;}
+function chestModal(){const P=chestPreview(),f=chestFrac();
+  openModal(`<button class="x" data-a="close">✕</button><h3>📦 Idle Chest</h3><p class="small">The chest fills while you play and while you're away, up to <b>12 hours</b>. Open it any time after 5 minutes; a full chest wastes time, so check in twice a day.</p>
+   <div class="chbig"><div class="chring" style="--f:${(f*100).toFixed(1)}%"><span>📦</span></div><div><b>${fmtTime(chestFill())}</b> of 12 h stored<div class="chbar"><i style="width:${(f*100).toFixed(1)}%"></i></div></div></div>
+   <div class="stats2"><div class="sr"><span>Gold</span><b>${fmt(P.gold)}</b></div><div class="sr"><span>EXP</span><b>${fmt(P.xp)}</b></div><div class="sr"><span>Artifact Stones</span><b>${P.stones}</b></div><div class="sr"><span>Occult Cubes</span><b>${P.cubes}</b></div><div class="sr"><span>Echo Cube</span><b>${P.epic}</b></div></div>
+   <div class="btnrow"><button class="mbtn big orange" data-a="kchestgo" ${P.min>=5?'':'disabled'}>Open the chest</button>${P.min<5?'<span class="dim small">Needs at least 5 minutes.</span>':''}</div>`,'kmod');}
+function anaModal(){const r=anaRates();const T=KS().tower;
+  openModal(`<button class="x" data-a="close">✕</button><h3>📊 Battle Analysis</h3>${r?`<p class="small">Measured over the last ${r.span.toFixed(1)} minutes of battle.</p>
+   <div class="anag"><div><span>Kills / min</span><b>${r.kpm.toFixed(1)}</b></div><div><span>Gold / hour</span><b>${fmt(r.gpm*60)}</b></div><div><span>EXP / hour</span><b>${fmt(r.xpm*60)}</b></div><div><span>Next level in</span><b>${isFinite(r.lvlMin)?fmtTime(r.lvlMin*60000):'—'}</b></div></div>`:'<p>Fight for a minute and the numbers will appear here.</p>'}
+   <div class="wsub">Long-run progress</div><div class="stats2"><div class="sr"><span>Stage</span><b>${stageName()}</b></div><div class="sr"><span>Regions cleared</span><b>${Object.keys(G.map.bossWins).filter(k=>G.map.bossWins[k]>0).length} / ${MAPS.length}</b></div><div class="sr"><span>Tower floor</span><b>${fmt(T.best)}</b></div><div class="sr"><span>Codex points</span><b>${codexPoints()}</b></div><div class="sr"><span>Region stars</span><b>${starTotal()}</b></div><div class="sr"><span>Training levels</span><b>${fmt(TRAIN.reduce((a,t)=>a+trainLv(t.id),0))}</b></div></div>
+   <div class="btnrow"><button class="mbtn orange" data-a="close">Close</button></div>`,'kmod');}
+
+/* ---------- battle-screen quick rail and goal strip ---------- */
+function ensureKbar(){if($('kbar'))return;const st=$('stage');if(!st||!st.parentNode)return;const k=document.createElement('div');k.id='kbar';k.innerHTML='<button id="goal" data-a="kgoal"></button><div id="qrail"></div>';st.parentNode.insertBefore(k,st.nextSibling);UI._rail='';UI._goal='';}
+function renderRail(){ensureKbar();const r=$('qrail');if(!r||!G||!S)return;const f=chestFrac(),T=KS().tower,an=anaRates();
+  const it=[
+    ['kdaily','🎁','Daily',loginReady()?'!':'',loginReady()?'hot':''],
+    ['kchest','📦','Chest',`${Math.floor(f*100)}%`,f>=1?'hot full':f>=.5?'warm':'',`--f:${(f*100).toFixed(0)}%`],
+    ['kgo','🗼','Tower',B.sp&&B.sp.type==='tower'?B.sp.L:fmt(T.best),B.sp&&B.sp.type==='tower'?'live':'','','growth:tower'],
+    ['kgo','💪','Train',trainAffordable()?'+':'',trainAffordable()?'hot':'','','growth:train'],
+    ['kclaimall','📋','Bounty',bountyReady()?'!':'',bountyReady()?'hot':''],
+    ['kana','📊','Stats',an?fmt(an.gpm*60)+'/h':'','']];
+  const h=it.map(([a,ic,n,b,cls,sty,v])=>`<button class="qr ${cls||''}" data-a="${a}" ${v?`data-v="${v}"`:''} ${sty?`style="${sty}"`:''} title="${n}"><i>${ic}</i><span>${n}</span>${b!==''&&b!=null?`<em>${b}</em>`:''}</button>`).join('');
+  if(h!==UI._rail){r.innerHTML=h;UI._rail=h;}
+  {const mt=document.querySelector('#stage .meter');if(mt){let rp=$('rgprog');if(!rp){rp=document.createElement('div');rp.id='rgprog';mt.appendChild(rp);}const mi=G.map.cur,st=curStage(mi),won=(G.map.bossWins[mi]||0)>0,x=`<i style="width:${((st+1)/STAGES*100).toFixed(1)}%"></i><b>${won?'👑':'👹'}</b>`;if(rp.innerHTML!==x)rp.innerHTML=x;rp.title=`Region progress: stage ${st+1} of ${STAGES}`;}}
+  const g=$('goal'),G0=nextGoal(),gh=`<i>${G0.ic}</i><span>${esc(G0.t)}</span><b>›</b>`;if(g&&gh!==UI._goal){g.innerHTML=gh;UI._goal=gh;}UI._goalObj=G0;}
+const _render=render;
+render=function(now){_render(now);if(!G||document.hidden)return;if(now-(UI._kt||0)>500){UI._kt=now;try{kTick(now);renderRail();}catch(e){console.warn(e);}}};
+
+/* ---------- bulk-aware actions ---------- */
+const _rank=ACT.rank,_artup=ACT.artup,_legbuy=ACT.legbuy,_trankup=ACT.trankup;
+Object.assign(ACT,{
+  kbulk:v=>{G.opts.bulk=+v;UI.d.tabNow=1;},
+  ktrain:v=>{const n=trainBuy(v);if(n){const T=TRAIN.find(t=>t.id===v);HOOK.toast(`${T.ic} ${T.n} +${n} → Lv ${trainLv(v)}`);}},
+  rank:v=>{const n=bulkRun(()=>rankUp(v));if(n>1){HOOK.log(`<b>${SK[v].name}</b> +${n} ranks → <b>${RANKS[G.skills[v]]}</b>.`,'lv');HOOK.toast(`${SK[v].name} +${n} ranks`);}},
+  artup:v=>{const n=bulkRun(()=>{const l=artLv(v),c=artCost(l);if(l&&l<ART_MAX&&(G.stones||0)>=c){G.stones-=c;artState().own[v]=l+1;return true;}return false;});if(n){recalc();if(n>1)HOOK.toast(`Artifact +${n} levels`);}},
+  legbuy:v=>{const n=bulkRun(()=>legBuy(v));if(n)HOOK.toast(n>1?`Legacy +${n} levels`:'Legacy upgraded!');},
+  trankup:v=>{if(bulkN()===1)return _trankup(v);const n=bulkRun(()=>treeRankUp(+v).ok);if(n){HOOK.log(`🌳 <b>${esc(TREE.N[+v].n)}</b> +${n} levels.`,'sys');saveGame();ACT.tnode(v);}else _trankup(v);},
+  ktower:()=>{if(enterSp('tower')){HOOK.toast('🗼 Climbing the tower!');}},
+  kdaily:()=>dailyModal(),
+  kloginGo:()=>{const r=loginClaim();if(r){HOOK.toast(`${r.ic} ${r.n} claimed!`);HOOK.vfx&&HOOK.vfx('mythic',{g:4,name:r.n,title:'DAILY REWARD'});}dailyModal();},
+  kchest:()=>chestModal(),
+  kchestgo:()=>{const P=chestClaim();if(P){HOOK.toast(`📦 +${fmt(P.gold)} gold, +${fmt(P.xp)} EXP`);closeModal();}},
+  kana:()=>anaModal(),
+  kclaimall:()=>{const n=bountyClaimAll();if(n)HOOK.toast(`📋 Claimed ${n} bount${n>1?'ies':'y'}`);else ACT.gotab('bounty');},
+  kgo:v=>{const [t,g]=String(v).split(':');if(t==='growth'&&g){ACT.gotab(['train','tower','codex','spd'].includes(g)?g:'growth');UI.gtab=g;renderTab();}else ACT.gotab(t);},
+  kgoal:()=>{const o=UI._goalObj;if(!o)return;if(o.a==='gotab'){ACT.kgo(o.g?`${o.v}:${o.g}`:o.v);}else if(ACT[o.a])ACT[o.a](o.v);}
+});
+
+/* bulk bar on the pages that have repeatable upgrades */
+const _tabSkills=tabSkills;tabSkills=function(){return _tabSkills().replace('<p class="hint">',kBulkBar()+'<p class="hint">');};
+const _tabRebirth=tabRebirth;tabRebirth=function(){const h=_tabRebirth();return h.replace(/(<div class="tabhead">[\s\S]*?<\/div><\/div>)/,'$1'+kBulkBar('Legacy upgrades'));};
+const _tabGrowth=tabGrowth;tabGrowth=function(){const h=_tabGrowth();return (UI.gtab==='art'||UI.gtab==='hp')?h.replace(/(<div class="tabhead">[\s\S]*?<\/div><\/div>)/,'$1'+kBulkBar()):h;};
+
+/* ---------- loading splash ---------- */
+(function(){const s=document.getElementById('splash');if(!s)return;const go=()=>setTimeout(()=>{s.classList.add('out');setTimeout(()=>s.remove(),700);},450);if(document.readyState==='complete')go();else window.addEventListener('load',go);})();
+/* header logo */
+(function(){const l=document.querySelector('#top .logo');if(l){const v=l.querySelector('#bver');l.innerHTML=logoMark('top');if(v)l.appendChild(v);}})();
+/* daily reward nudge once per session */
+setTimeout(()=>{try{if(G&&loginReady())HOOK.toast('🎁 Your daily reward is ready: tap the gift on the battle screen.');}catch(e){}},3000);
 
 </script>
 </body>
