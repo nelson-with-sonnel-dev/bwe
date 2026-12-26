@@ -500,6 +500,33 @@ html{-webkit-text-size-adjust:100%}button,.tn,.cell,[data-a]{touch-action:manipu
  .invbar .chips.acts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.invbar .chips.acts::-webkit-scrollbar{display:none}
  .invbar .chips.acts .mbtn{flex:0 0 auto;white-space:nowrap}
 }
+/* ===== equipment compare ===== */
+.imodal.hascur{align-items:flex-start}
+.cmpcur,.cmpnew{display:flex;flex-direction:column;gap:3px}
+.cmpcur .mtip{opacity:.9;filter:saturate(.85)}
+.cmplbl{font:800 10px/1 Arial,sans-serif;letter-spacing:2px;color:#cfd3dc;background:#3a3f4c;border-radius:6px;padding:4px 8px;align-self:flex-start}
+.cmplbl.new{background:#2e7d32;color:#fff}
+.iside{display:flex;flex-direction:column;gap:8px;width:230px}
+.iside .iacts{width:100%}
+.cmp{background:#262629f2;color:#eee;border:1px solid #7a7a80;border-radius:10px;padding:8px 10px;font:12px/1.4 Arial,"Segoe UI",sans-serif}
+.cmph{font-size:11px;color:#cfd3dc;margin-bottom:4px}
+.cmpbig{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed #555;padding:2px 0 6px;margin-bottom:4px}
+.cmpbig small{font-size:10px;letter-spacing:1px;color:#aaa}.cmpbig b{font:900 22px/1 Georgia,serif;color:#ddd}
+.cmpbig.up b,.cmp .up,.cmpmini .up{color:#7dff7a}.cmpbig.dn b,.cmp .dn,.cmpmini .dn{color:#ff7a7a}
+.cmpt{width:100%;border-collapse:collapse;font-size:11.5px}.cmpt td{padding:1px 2px;white-space:nowrap}.cmpt td:first-child{white-space:normal;color:#ddd}.cmpt td:last-child{text-align:right;font-weight:700}
+.cmpn{margin-top:6px;border-top:1px dashed #555;padding-top:5px;font-size:11px;display:flex;flex-direction:column;gap:3px;color:#ffd98a}
+.cmptabs{display:flex;gap:4px;margin-bottom:4px}
+.cmpmini{margin-top:6px;border-top:1px dashed #666;padding-top:5px;font-size:11.5px}
+.cmpmini>div{display:flex;justify-content:space-between}.cmpmini .cmph{display:block}
+@media (max-width:900px){.imodal.hascur{flex-wrap:wrap;justify-content:center}}
+@media (max-width:600px){
+ .imodal .iside{display:contents}
+ .imodal .cmpwrap{order:0;width:100%;max-width:420px;align-self:center;margin-top:22px}
+ .imodal .iacts{order:5}
+ .imodal.hascur .cmpcur{order:3;width:100%;align-items:center}
+ .imodal.hascur .cmpnew{order:1;align-items:center}
+ .cmpcur .mtip{width:100%;max-width:300px}
+}
 /* ===== inventory v5: quality frames, chips, badges ===== */
 .grid{grid-template-columns:repeat(auto-fill,60px);gap:6px}
 .cell{width:60px;height:60px;border-radius:9px;background:radial-gradient(circle at 50% 38%,#ffffff 0,#f1f2f5 55%,#e2e4ea 100%);border:2px solid #c4c8d0;box-shadow:inset 0 0 0 1px #fff,0 1px 2px #0002;transition:transform .12s}
@@ -551,7 +578,7 @@ html{-webkit-text-size-adjust:100%}button,.tn,.cell,[data-a]{touch-action:manipu
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="stickerOL" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="d"/><feFlood flood-color="#3a2418"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
 <div id="app">
-  <header id="top"><div class="logo" title="build Dec 25, 18:12 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 25, 18:12 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
+  <header id="top"><div class="logo" title="build Dec 25, 18:24 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 25, 18:24 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
   <main id="main">
     <aside id="left" class="win"><div class="wt">CHARACTER</div><div id="charBody"></div></aside>
     <section id="center"><div id="stage"></div><div id="chat"><div class="ct">BATTLE LOG</div><div id="log"></div></div></section>
@@ -3578,7 +3605,7 @@ function showTip(e,html){const t=$('tip');t.innerHTML=html;t.hidden=false;const 
 document.addEventListener('mouseover',e=>{
   const el=e.target.closest('[data-tip]');if(!el||!G){$('tip').hidden=true;return;}
   const [k,v]=el.dataset.tip.split(/:(.+)/);let html='';
-  if(k==='it'){const f=findItem(v);if(f)html=tipEquip(f.it,f.where);}
+  if(k==='it'){const f=findItem(v);if(f){html=tipEquip(f.it,f.where);if(f.where==='bag'&&S){try{html=html.replace(/<\/div>\s*$/,'')+cmpMini(f.it)+'</div>';}catch(e){}}}}
   else if(k==='shop'){const it=G.shop.items[+v];if(it)html=tipEquip(it,'shop');}
   else if(k==='use')html=tipUse(v);
   else if(k==='tn')html=tipNode(+v);
@@ -3882,18 +3909,52 @@ function tabOptions(){
 
 /* ---------- modals ---------- */
 function openModal(html,cls){UI.modalLock=false;$('mbox').className='mbox '+(cls||'');$('mbox').innerHTML=html;$('modal').hidden=false;$('tip').hidden=true;}
-function closeModal(){$('modal').hidden=true;UI.modalLock=false;UI.enc=null;UI.salon=null;}
+function closeModal(){$('modal').hidden=true;UI._imId=null;UI.modalLock=false;UI.enc=null;UI.salon=null;}
+/* ---------- equipment compare ---------- */
+const CMP_ROWS=[['hpMax','Max HP'],['mpMax','Max MP'],['def','Defense'],['prot','Damage taken reduction','%'],['dr','Less damage taken','%'],['mres','Magic resistance','%'],
+  ['block','Block chance','%'],['eva','Dodge','%'],['regen','HP regen per turn','%'],['leech','Life steal','%'],['crit','Critical rate','%'],['critMul','Critical damage','%'],
+  ['dmg','Damage','%'],['boss','Boss damage','%'],['ied','Ignore DEF','%'],['att','Attack Power'],['matt','Magic Attack'],
+  ['str','STR'],['dex','DEX'],['int','INT'],['luk','LUK'],['will','WILL'],['drop','Drop rate','%'],['meso','Gold gained','%'],['xp','EXP gained','%']];
+function cmpSlots(it){const sl=TYPES[it.type].slot;return sl==='ring'?['ring1','ring2']:[sl];}
+function cmpData(it,slot){
+  const eq=Object.assign({},G.eq),cur=G.eq[slot]||null;eq[slot]=it;const notes=[];
+  if(slot==='weapon'&&eq.secondary&&!secondaryOk(eq.secondary,it)){notes.push(`Your ${esc(eq.secondary.name)} comes off (it doesn't fit this weapon).`);eq.secondary=null;}
+  if(TYPES[it.type].slot==='secondary'&&!secondaryOk(it,G.eq.weapon))notes.push('This off-hand does not fit your current weapon, so you cannot equip it yet.');
+  const A=S,Bs=computeStats({eq});
+  if(A.cls!==Bs.cls)notes.push(`Your class changes from <b>${CLASS_NAME[A.cls]}</b> to <b>${CLASS_NAME[Bs.cls]}</b>: different skills switch on and your main stat becomes ${Bs.main.toUpperCase()}.`);
+  const pa=Object.keys(A.pw||{}),pb=Object.keys(Bs.pw||{});
+  for(const k of pb)if(!A.pw[k]||Bs.pw[k]>A.pw[k])notes.push(`<span class="up">Gain</span> ${POWERS[k].ic} ${POWERS[k].n}`);
+  for(const k of pa)if(!Bs.pw[k]||Bs.pw[k]<A.pw[k])notes.push(`<span class="dn">Lose</span> ${POWERS[k].ic} ${POWERS[k].n}`);
+  const ps0=powerScore(A),ps1=powerScore(Bs),dmgPct=ps0>0?(ps1-ps0)/ps0*100:0;
+  const rows=[];for(const [k,n,u] of CMP_ROWS){const a=+A[k]||0,b=+Bs[k]||0;if(Math.abs(b-a)<(u?0.05:0.5))continue;rows.push({k,n,a,b,u});}
+  return {cur,slot,dmgPct,rows,notes,ehp0:A.hpMax,ehp1:Bs.hpMax};
+}
+function cmpVal(v,u){return u?`${f1(v)}%`:fmt(Math.round(v));}
+function cmpPanel(it,slot){const c=cmpData(it,slot);const up=c.dmgPct>=0;
+  return `<div class="cmp"><div class="cmph">${c.cur?`Compared with your <b>${esc(c.cur.name)}</b>`:`Your ${SLOT_NAMES[slot]||slot} slot is empty`}</div>
+   <div class="cmpbig ${c.dmgPct>0.05?'up':c.dmgPct<-0.05?'dn':''}"><small>DAMAGE</small><b>${up?'+':''}${f1(c.dmgPct)}%</b></div>
+   ${c.rows.length?`<table class="cmpt">${c.rows.map(r=>{const d=r.b-r.a,g=d>0;return `<tr><td>${r.n}</td><td class="dim">${cmpVal(r.a,r.u)}</td><td>→</td><td>${cmpVal(r.b,r.u)}</td><td class="${g?'up':'dn'}">${g?'▲':'▼'} ${g?'+':'−'}${cmpVal(Math.abs(d),r.u)}</td></tr>`;}).join('')}</table>`:'<div class="dim small">No stat changes.</div>'}
+   ${c.notes.length?`<div class="cmpn">${c.notes.map(n=>`<div>${n}</div>`).join('')}</div>`:''}</div>`;}
+/* short version for hover tooltips */
+function cmpMini(it){const sl=TYPES[it.type].slot==='ring'?bestSlotFor(it):TYPES[it.type].slot;const c=cmpData(it,sl);
+  const pri=['hpMax','def','dr','prot','block','eva','mres','crit','critMul'];const key=c.rows.filter(r=>pri.includes(r.k)).sort((x,y)=>pri.indexOf(x.k)-pri.indexOf(y.k)).slice(0,4);
+  const dl=`<div><span>Damage</span><b class="${c.dmgPct>0.05?'up':c.dmgPct<-0.05?'dn':''}">${c.dmgPct>=0?'+':''}${f1(c.dmgPct)}%</b></div>`;
+  return `<div class="cmpmini"><div class="cmph">If you equip it (vs ${c.cur?esc(c.cur.name):'empty slot'})</div>${dl}${key.map(r=>{const d=r.b-r.a,g=d>0;return `<div><span>${r.n}</span><b class="${g?'up':'dn'}">${g?'+':'−'}${cmpVal(Math.abs(d),r.u)}</b></div>`;}).join('')}${c.notes.some(n=>/class changes/i.test(n))?'<div class="dn">Changes your class</div>':''}<div class="dim small">Click for the full comparison</div></div>`;}
 function itemModal(id,msg){
   const f=findItem(id);if(!f){closeModal();return;}const it=f.it,eqd=f.where!=='bag',T=TYPES[it.type];
   const sealed=(it.pot&&it.pot.sealed)||(it.apot&&it.apot.sealed);
-  openModal(`<button class="x" data-a="close">✕</button>${msg?`<div class="msg ${msg.c}">${msg.t}</div>`:''}<div class="imodal">${tipEquip(it,f.where)}
-   <div class="iacts">
+  const slots=!eqd?cmpSlots(it):[],cs=slots.length>1?(slots.includes(UI.cmpSlot)?UI.cmpSlot:bestSlotFor(it)):slots[0],curIt=cs?G.eq[cs]:null;
+  const cmp=!eqd?`<div class="cmpwrap">${slots.length>1?`<div class="cmptabs">${slots.map(x=>`<button class="mbtn xs ${x===cs?'on':''}" data-a="cmpslot" data-v="${it.id}|${x}">vs ${x==='ring1'?'Ring 1':x==='ring2'?'Ring 2':SLOT_NAMES[x]||x}</button>`).join('')}</div>`:''}${cmpPanel(it,cs)}</div>`:'';
+  const curTip=curIt?`<div class="cmpcur"><div class="cmplbl">EQUIPPED NOW</div>${tipEquip(curIt,cs)}</div>`:'';
+  openModal(`<button class="x" data-a="close">✕</button>${msg?`<div class="msg ${msg.c}">${msg.t}</div>`:''}<div class="imodal ${curTip?'hascur':''}">${curTip}<div class="cmpnew">${curTip?'<div class="cmplbl new">THIS ITEM</div>':''}${tipEquip(it,f.where)}</div>
+   <div class="iside">${cmp}<div class="iacts">
     ${eqd?`<button class="mbtn" data-a="unequip" data-v="${f.where}">Unequip</button>`:T.slot==='ring'?`<button class="mbtn green" data-a="equip" data-v="${it.id}|ring1">Equip Ring 1</button><button class="mbtn green" data-a="equip" data-v="${it.id}|ring2">Equip Ring 2</button>`:`<button class="mbtn green" data-a="equip" data-v="${it.id}">Equip</button>`}
     <button class="mbtn orange" data-a="enchant" data-v="${it.id}">⚒ Enchant</button>
     ${sealed?`<button class="mbtn blue" data-a="reveal" data-v="${it.id}">🔍 Reveal</button>`:''}
     <button class="mbtn" data-a="lock" data-v="${it.id}">${it.locked?'🔓 Unlock':'🔒 Lock'}</button>
     ${!eqd?`<button class="mbtn" data-a="sell" data-v="${it.id}" ${it.locked?'disabled':''}>Sell ${fmt(itemValue(it))} gold</button>`:''}
-   </div></div>`,'tipmodal');
+   </div></div></div>`,'tipmodal');
+  if(UI._imId!==id){UI._imId=id;$('mbox').scrollTop=0;}
 }
 function useModal(key){
   const can=key.startsWith('shard|')&&(G.etc[key]||0)>=10;
@@ -4030,6 +4091,7 @@ const ACT={
   reveal:v=>{if(!reveal(v))HOOK.toast('Not enough gold.');else{if(UI.enc)enchantModal(v);else itemModal(v);}},
   bclaim:v=>{if(claimBounty(+v)){HOOK.toast('📋 Bounty claimed!');saveGame();}},breroll:v=>{if(!rerollBounty(+v))HOOK.toast('Not enough gold.');},
   invf:v=>{UI.inv.cat=v;},invup:()=>{UI.inv.up=!UI.inv.up;},invnew:()=>{UI.inv.nw=!UI.inv.nw;},
+  cmpslot:v=>{const [id,sl]=v.split('|');UI.cmpSlot=sl;itemModal(+id);},
   equipbest:()=>{const n=equipBest();HOOK.toast(n?`⚡ Equipped ${n} upgrade${n>1?'s':''}.`:'Nothing better to equip.');saveGame();},
   sellbelow:()=>{const th=G.opts.autoQ;if(!th){HOOK.toast('Pick an auto-sell quality first (⚙ Auto-sell).');return;}const hit=it=>!it.locked&&(it.q||0)<th&&!(G.opts.keepSet&&it.set)&&!(G.opts.keepPow&&it.pw&&it.pw.length)&&!(G.opts.keepPot<5&&it.pot&&it.pot.rank>=G.opts.keepPot)&&!(G.opts.keepUp&&upScore(it)>0.5);
     const n=G.bag.filter(hit).length;if(!n){HOOK.toast('Nothing to sell with your current rules.');return;}if(n>=10&&!confirm(`Sell ${n} items below ${QUAL[th].n} quality?`))return;const r=bulkWhere(hit,false);HOOK.toast(`💰 Sold ${r.n} items for ${fmt(r.g)} gold.`);saveGame();},
@@ -4144,7 +4206,7 @@ window.addEventListener('beforeunload',saveGame);window.addEventListener('pagehi
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 /* ---------- updates: ask the server which build is current (bypassing every cache) ---------- */
-const BWE_BUILD='20261225-181234',BWE_BUILD_LABEL='build Dec 25, 18:12 PT';
+const BWE_BUILD='20261225-182446',BWE_BUILD_LABEL='build Dec 25, 18:24 PT';
 const ONLINE_COPY=/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'||location.hostname==='localhost';
 let UPD_SHOWN=false;
 async function checkUpdate(manual){
