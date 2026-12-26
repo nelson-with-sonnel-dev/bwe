@@ -1096,6 +1096,9 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(1
 @keyframes dpop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}.dlines{text-align:center;font-size:12px;font-weight:700;color:#3a6a3a}
 @media (max-width:600px){.dhero{flex-direction:column}.drow{gap:16px}.die,.cube{width:58px;height:58px}.f1{transform:translateZ(29px)}.f6{transform:rotateY(180deg) translateZ(29px)}.f3{transform:rotateY(90deg) translateZ(29px)}.f4{transform:rotateY(-90deg) translateZ(29px)}.f5{transform:rotateX(90deg) translateZ(29px)}.f2{transform:rotateX(-90deg) translateZ(29px)}}
 .ppl{display:flex;flex-wrap:wrap;gap:3px;margin:2px 0}.ppass{display:inline-block;padding:0 5px;border-radius:6px;background:#eef0ff;border:1px solid #a8b0e8;color:#3a3a9a;font-weight:700;font-size:10.5px;cursor:help}.ppass.t2{background:#f2e8ff;border-color:#b07aff;color:#5a2a9a}.ppass.t3{background:linear-gradient(90deg,#fff0c0,#ffd8f0);border-color:#e8a020;color:#8a4a00;box-shadow:0 0 6px #ffd04a88}
+.arck{flex-direction:row!important;align-items:center;gap:4px}.armsg{margin-top:5px;padding:4px 8px;border-radius:6px;background:#fff;border:1px solid #a8c0e0;font-weight:700;font-size:12px}
+.dunauto{margin:6px 0;padding:6px 8px;border-radius:9px;background:linear-gradient(#eef6ff,#dde9fb);border:1px solid #9ab8e0}.dunrare{margin:6px 0;padding:6px 8px;border-radius:9px;background:linear-gradient(#fff8e0,#ffecc0);border:1px solid #e0b860;font-size:12px}
+.esec.lbk{background:linear-gradient(#fff6d8,#ffe6a8);border:1px solid #e8b040;border-radius:8px;padding:6px 8px;margin-top:6px}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="stickerOL" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="d"/><feFlood flood-color="#3a2418"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
@@ -1114,7 +1117,7 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(1
  <circle cx="60" cy="58" r="10" fill="url(#slgJ)"/></g><circle cx="56" cy="54" r="3" fill="#fff" opacity=".85"/>
  <path class="lgshine" d="M60 30 L82 42 L80 70 L60 88 L40 70 L38 42Z" fill="#fff" opacity="0"/></svg><div class="lgword"><b>BATTLE</b><i>without</i><b class="end">END</b></div></div><div class="spb"><i></i></div><small>LOADING</small></div></div>
 <div id="app">
-  <header id="top"><div class="logo" title="build Dec 26, 13:38 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 26, 13:38 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
+  <header id="top"><div class="logo" title="build Dec 26, 13:50 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 26, 13:50 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
   <main id="main">
     <aside id="left" class="win"><div class="wt">CHARACTER</div><div id="charBody"></div></aside>
     <section id="center"><div id="stage"></div><div id="chat"><div class="ct">BATTLE LOG</div><div id="log"></div></div></section>
@@ -1402,6 +1405,8 @@ function qOf(it){return it.q||0;}
 function qCol(it){return QUAL[qOf(it)].c;}
 function qOneIn(i,kind){const p=qOdds(kind)[i];return p>0?Math.round(1/p):Infinity;}
 function maxStars(t){return t<3?5:t<6?8:t<9?10:t<12?15:20;}
+/* Star Limit Breaks raise one item's cap by 5 each, up to +25 */
+function itemMaxStars(it){return maxStars(it.t)+5*Math.min(5,it.sbk||0);}
 /* item grades by tier: shown on tooltips, drive the glow on item frames */
 const GRADES=[['Novice',0],['Adept',4],['Veteran',9],['Elite',12],['Ascended',16],['Divine',19],['Transcendent',22],['Empyrean',28],['Origin',34],['Primeval',40],['Voidforged',48],['Starborn',56],['Infinite',64],['Absolute',72],['Abyssal',80],['Clockwork',88],['Dreambound',96],['Doomforged',104],['Endless',112],['Starshattered',120],['Titanforged',128],['Nullwrought',136],['Genesis',144],['Omnipotent',152]];
 function gradeOf(t){let g=0;for(let i=0;i<GRADES.length;i++)if(t>=GRADES[i][1])g=i;return g;}
@@ -1647,7 +1652,9 @@ function dropSetItem(setId,t){
 
 /* ---- Star Force ---- */
 const SF_SUCC=[95,90,85,85,80,75,70,65,60,55,50,45,40,35,30,30,30,30,30,30];
+for(let s=20;s<45;s++)SF_SUCC.push(Math.max(5,30-(s-19)));
 const SF_BOOM={12:0.6,13:1.3,14:1.4,15:2.1,16:2.1,17:2.1,18:2.8,19:2.8};
+for(let s=20;s<45;s++)SF_BOOM[s]=+(3.5+(s-20)*.3).toFixed(1);
 const SF_HP=[5,5,5,10,10,15,15,20,20,25,25,25,25,25,25];
 function starStats(it,star){
   star=star==null?it.star:star;const T=TYPES[it.type],o={};if(!star)return o;
@@ -1659,9 +1666,13 @@ function starStats(it,star){
       if(wep){const a=Math.ceil((catt+(o.att||0))*0.02),b=Math.ceil((cmatt+(o.matt||0))*0.02);o.att=(o.att||0)+a;if(cmatt)o.matt=(o.matt||0)+b;}
       else if(T.slot==='gloves'&&[5,7,9,11,13,14,15].includes(s)){o.att=(o.att||0)+1;o.matt=(o.matt||0)+1;}
       if(T.cat==='armor')o.hp=(o.hp||0)+SF_HP[s-1];
-    }else{
+    }else if(s<=20){
       const st=4+Math.round(it.t/2);MAIN5.forEach(m=>o[m]=(o[m]||0)+st);
       const a=wep?Math.round(6+it.t/1.5):Math.round(5+it.t/2);o.att=(o.att||0)+a;o.matt=(o.matt||0)+a;
+    }else{
+      /* beyond 20★ (Limit Break): bigger steps */
+      const st=6+Math.round(it.t/1.6);MAIN5.forEach(m=>o[m]=(o[m]||0)+st);
+      const a=wep?Math.round(9+it.t/1.2):Math.round(7+it.t/1.6);o.att=(o.att||0)+a;o.matt=(o.matt||0)+a;
     }
   }
   return o;
@@ -1672,7 +1683,7 @@ function sfRates(it,safe){
   succ=Math.min(100,succ);
   let boom=SF_BOOM[s]||0;if(S)boom*=1-S.bs.boomRed;if(safe&&s>=12&&s<=16)boom=0;
   const fail=100-succ;boom=Math.min(boom,fail);
-  const dropping=s>10&&s!==15&&s!==20;
+  const dropping=s>10&&s!==15&&s!==20&&s!==25&&s!==30&&s!==35&&s!==40;
   return {succ,keep:dropping?0:fail-boom,drop:dropping?fail-boom:0,boom,chance:false};
 }
 function sfCost(it,safe){return Math.max(5,Math.round(8*Math.pow(IP[it.t],1.7)*Math.pow(it.star+1,1.6)*(safe&&it.star>=12&&it.star<=16?2:1)));}
@@ -1705,6 +1716,7 @@ const USE = {
   bchaos:{n:'Blessed Chaos Scroll 60%',d:'Like a Chaos Scroll, but stats can only go up (0 to +5). Uses 1 upgrade slot.',ic:'scroll',tint:'bchaos'},
   white:{n:'White Scroll 10%',d:'Restores one upgrade slot that was used up by a failed scroll.',ic:'scroll',tint:'white'},
   clean:{n:'Clean Slate Scroll 50%',d:'Resets all scroll and Star Force upgrades on an item, restoring its upgrade slots. Potential and bonus stats are kept.',ic:'scroll',tint:'clean'},
+  starbreak:{n:'Star Limit Break',d:"Raises one item's Star Force cap by 5 (up to +25 over its normal cap, so 45★ on top gear). 100% success. Very rare: from high Growth Dungeons and Region Bosses.",ic:'hammer',tint:'flameE'},
   hammer:{n:'Golden Hammer',d:'Adds 1 upgrade slot to an item (max 2 per item). 100% success.',ic:'hammer',tint:'hammer'},
   potR:{n:'Potential Scroll 70%',d:'Gives Rare potential to an item without potential.',ic:'scroll',tint:'rare'},
   potE:{n:'Epic Potential Scroll 50%',d:'Gives Epic potential to an item that is Rare or below.',ic:'scroll',tint:'epic'},
@@ -2831,7 +2843,7 @@ let G=null,S=null,B=null,CP=0;
 function freshRec(){return {kills:0,bosses:0,deaths:0,totalDmg:0,maxHit:0,maxTaken:0,critStreak:0,maxCritStreak:0,failStreak:0,maxFail:0,maxStar:0,maxPot:0,maxAge:0,lv50at10:false,maxCP:0,drops:0,captures:0};}
 function ageGrowth(b,R,age){const f=age<20?1:.5;b.hp+=3*R.hp*f;b.mp+=1.5*R.mp*f;for(const k of ['str','dex','int','will','luk'])b[k]+=GRADE[R.g[k]]*1.6*f;}
 function baseFor(race,age){const R=RACES[race];const b={hp:40*R.hp,mp:20*R.mp,str:10,dex:10,int:10,will:10,luk:10};for(const k in R.start)b[k]+=R.start[k];for(let a=10;a<age;a++)ageGrowth(b,R,a);return b;}
-function defaultOpts(){return {speed:1,autoBoss:true,autoRetreat:true,autoAdvance:true,autoStage:true,autoSell:[true,false,false,false],autoDust:false,autoQ:2,autoT:3,keepG:99,petAR:false,petMinSk:0,petMinQ:0,petWant:[],petWantAll:false,petKeepRoyal:true,petKeepII:true,autoEquip:false,keepPow:true,keepSet:true,keepPot:5,asv:4,autoWeak:0,upKeep:2,autoClean:true,autoTower:true,autoGate:true,autoPetBest:false,bulk:1,autoEqPct:2,petMinDmg:0,petMinHp:0,keepUp:true,autoReveal:true,autoBounty:false,offline:true,compactLog:false,paused:false,vfx:true};}
+function defaultOpts(){return {speed:1,autoBoss:true,autoRetreat:true,autoAdvance:true,autoStage:true,autoSell:[true,false,false,false],autoDust:false,autoQ:2,autoT:3,keepG:99,petAR:false,petMinSk:0,petMinQ:0,petWant:[],petWantAll:false,petKeepRoyal:true,petKeepII:true,autoEquip:false,keepPow:true,keepSet:true,keepPot:5,asv:4,autoWeak:0,upKeep:2,autoClean:true,autoTower:true,autoGate:true,autoDun:false,autoPetBest:false,bulk:1,autoEqPct:2,petMinDmg:0,petMinHp:0,keepUp:true,autoReveal:true,autoBounty:false,offline:true,compactLog:false,paused:false,vfx:true};}
 /* starting weapon and attack skill per class */
 const STARTER={melee:['sword','Wooden Saber','smash'],ranged:['bow','Wooden Bow','mirage'],magic:['wand','Apprentice Wand','firebolt'],thief:['dagger','Rusty Dagger','luckyseven'],spirit:['knuckle','Cloth Wraps','flurry']};
 function newGame(name,race,age,cls){
@@ -3013,7 +3025,7 @@ function afterEnhance(f,ok){if(ok){G.rec.failStreak=0;}else{G.rec.failStreak++;i
 /* ---- Star Force ---- */
 function starForce(id,safe){
   const f=findItem(id);if(!f)return {r:'none'};const it=f.it;
-  if(it.star>=maxStars(it.t))return {r:'max'};
+  if(it.star>=itemMaxStars(it))return {r:'max'};
   const cost=sfCost(it,safe);if(G.gold<cost)return {r:'gold'};
   G.gold-=cost;const R=sfRates(it,safe);const x=Math.random()*100;let res;
   if(x<R.succ){it.star++;it.chance=0;if(it.star>G.rec.maxStar)G.rec.maxStar=it.star;res={r:'ok',it};afterEnhance(f,true);bountyEvent('star');}
@@ -3040,6 +3052,7 @@ function useOnItem(id,key){
   const f=findItem(id);if(!f)return {r:'none'};const it=f.it,T=TYPES[it.type];
   if(!(G.use[key]>0))return {r:'none'};
   if(key.startsWith('sc|')){const [,cat,stat,rate]=key.split('|');if(scrollCat(it)!==cat)return {r:'type'};return applyScroll(id,stat,+rate,key);}
+  if(key==='starbreak'){if((it.sbk||0)>=5)return {r:'max'};takeUse(key);it.sbk=(it.sbk||0)+1;afterEnhance(f,true);HOOK.log(`⭐ <b>${esc(it.name)}</b> can now reach <b>${itemMaxStars(it)}★</b>!`,'loot');return {r:'ok',it};}
   switch(key){
     case 'chaos':case 'bchaos':{
       if(it.slots<=0)return {r:'slots'};takeUse(key);it.slots--;
@@ -3504,7 +3517,7 @@ const OLD_TYPE={helmet:'hat',armor:'overall',boots:'shoes',gloves:'gloves',neckl
 const OLD_SLOT={weapon:'weapon',offhand:'secondary',head:'hat',body:'overall',hands:'gloves',feet:'shoes',ring:'ring1',neck:'pendant'};
 function convertOldItem(o){
   const type=TYPES[o.type]?o.type:OLD_TYPE[o.type];if(!type)return null;
-  const it=genItem(type,o.t||0,{pot:o.q>=2?Math.min(4,o.q-1):0});it.star=Math.min(o.up||0,maxStars(it.t));it.locked=!!o.locked;return it;
+  const it=genItem(type,o.t||0,{pot:o.q>=2?Math.min(4,o.q-1):0});it.star=Math.min(o.up||0,itemMaxStars(it));it.locked=!!o.locked;return it;
 }
 function migrate(g){
   if(!g.v||g.v.startsWith('1.')){
@@ -3945,14 +3958,15 @@ const DUNGEONS=[
   {id:'honor',n:'Hall of Heroes',ic:'🏅',d:'Spar with echoes of old heroes for Honor (Hero Power).',sp:'Skeleton Warrior',rw:'Honor'},
   {id:'forge',n:'Forge Depths',ic:'⚒️',d:'A molten golem guards scrolls, cubes and flames.',sp:'Fire Sprite',rw:'Enhancement items'}
 ];
-const DUN_MAX=60;
+const DUN_MAX=999;
 function dayKey(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function dunState(){if(!G.dun)G.dun={day:'',keys:{},lvl:{}};const D=G.dun,k=dayKey();
-  if(D.day!==k){D.day=k;for(const x of DUNGEONS)D.keys[x.id]=dunKeysMax();}return D;}
+  if(D.day!==k){D.day=k;D.fail={};for(const x of DUNGEONS)D.keys[x.id]=Math.max(D.keys[x.id]||0,dunKeysMax());}return D;}
 function dunKeysMax(){return 3+legLv('keys');}
 function dunLevel(id){return dunState().lvl[id]||0;}
-function dunMap(L){return Math.min(MAPS.length-1,Math.floor((L-1)/3));}
-function dunReward(id,L){const mi=dunMap(L),ip=IP[Math.min(mi,MAXT)];
+function dunMap(L){return Math.min(MAPS.length-1,Math.floor((L-1)*1.5));}
+function dunOver(L){return Math.max(0,(L-1)*1.5-(MAPS.length-1));}
+function dunReward(id,L){const mi=dunMap(L),ip=IP[Math.min(mi,MAXT)]*Math.pow(1.08,dunOver(L));
   if(id==='gold')return {gold:Math.round(600*Math.pow(ip,1.4)*(1+L*.12))};
   if(id==='stone')return {stones:4+Math.round(L*1.5),art:Math.min(30,4+L*.6)};
   if(id==='honor')return {honor:8+L*3};
@@ -3964,7 +3978,7 @@ function giveDunReward(id,L){const r=dunReward(id,L),lb=1+legLv('honor')*.1;if(r
 function enterDungeon(id,L){const D=dunState();L=+L;if(!D.keys[id]||L>dunLevel(id)+1||L<1||B.trial||B.dun)return false;B.dun={id,L};B.m=null;HOOK.dirty('battle');return true;}
 function quickClear(id){const D=dunState(),L=dunLevel(id);if(!L||!D.keys[id])return null;D.keys[id]--;const g=giveDunReward(id,L);G.rec.dunClears=(G.rec.dunClears||0)+1;return g;}
 function makeDunMon(){const {id,L}=B.dun,Dg=DUNGEONS.find(x=>x.id===id),mi=dunMap(L);const m=makeMonster(mi,'elite');
-  const k=Math.pow(1.06,(L-1)%3);m.kind='boss';m.enc='dun';m.aff=null;m.mech=L>=10?['slam']:[];m.hp=m.hpMax=Math.round(m.hpMax*2.6*k);m.atkMin*=1.05*k;m.atkMax*=1.05*k;
+  const k=Math.pow(1.12,dunOver(L))*(1+.04*(((L-1)*1.5)%1>0?1:0));m.kind='boss';m.enc='dun';m.aff=null;m.mech=L>=10?['slam']:[];m.hp=m.hpMax=Math.round(m.hpMax*2.6*k);m.atkMin*=1.05*k;m.atkMax*=1.05*k;
   m.name=`${Dg.n} Guardian · Lv ${L}`;m.sp=Dg.sp;m.art=null;m.xp=Math.round(m.xp*3);m.gold=Math.round(m.gold*2);return m;}
 
 /* ---------- Artifacts ---------- */
@@ -4667,6 +4681,44 @@ legCost=function(n){const l=legLv(n.id);return Math.round(n.c*Math.pow(1.35,Math
 {const _ao=awakeOpen;awakeOpen=function(){return Math.min(AWAKE_MAX,_ao()+legLv('awaksoul'));};}
 {const _tb=treeBonusPts;treeBonusPts=function(){return _tb()+5*legLv('kings');};}
 {const _df=diceFinish;diceFinish=function(){const D=diceState(),p0=D.pity,r=_df();if(r&&!r.mon&&D.pity>p0&&legLv('gildfate'))D.pity=Math.min(100,D.pity+2*legLv('gildfate'));return r;};}
+
+/* =====================================================================
+   Dungeons: rare key drops, rare loot (Star Limit Break), auto dungeon
+   ===================================================================== */
+function dunKeyGive(why){const Dg=pick(DUNGEONS),D=dunState();D.keys[Dg.id]=(D.keys[Dg.id]||0)+1;HOOK.log(`🗝️ <b>${Dg.n} key</b> found${why?` (${why})`:''}!`,'loot');HOOK.toast(`🗝️ ${Dg.n} key!`);}
+const _win4=win;win=function(){const m=B.m;_win4();if(!m||m.enc==='dun')return;
+  const p=m.kind==='boss'&&!m.enc?6:m.kind==='elite'||m.enc==='sp'?1:.15;if(chance(p))dunKeyGive(m.kind==='boss'?'boss drop':'');
+  if(m.kind==='boss'&&!m.enc&&chance(.3)){addUse('starbreak');HOOK.log('⭐ <b>Star Limit Break</b> dropped from the Region Boss!','boss');HOOK.toast('⭐ Star Limit Break!');}
+  if(chance(m.kind==='boss'?.8:.02)){const P=spState();if(chance(50))P.sig++;else P.key++;}};
+const _gdr=giveDunReward;giveDunReward=function(id,L){const out=_gdr(id,L),D=dunState();if(!D.first)D.first={};const extra=[];
+  const sb=Math.min(8,Math.max(0,(L-15)*.15));if(chance(sb)){addUse('starbreak');extra.push('⭐ Star Limit Break');}
+  if(L%25===0&&!D.first[id+L]){D.first[id+L]=1;addUse('starbreak');extra.push('⭐ Star Limit Break (Lv '+L+' first clear)');}
+  if(chance(Math.min(6,1+L*.05))){diceState().n++;extra.push('🎲 Fate Die');}
+  if(chance(Math.min(25,4+L*.2))){addUse('cubeB');extra.push('✨ Bright Cube');}
+  if(chance(Math.min(15,2+L*.1))){addUse('hammer');extra.push('🔨 Golden Hammer');}
+  if(extra.length){HOOK.log(`🏛️ Rare dungeon drop: <b>${extra.join(', ')}</b>!`,'boss');if(extra.some(x=>x.includes('Star')))HOOK.vfx('mythic',{g:6,name:'Star Limit Break',title:'RARE DROP'});else HOOK.toast(extra[0]+'!');}
+  out.extra=extra;return out;};
+/* auto dungeon: push the next level while keys last; after a loss, quick-clear the best level */
+let DUN_TRY=null;
+function autoDunTick(){if(!G.opts.autoDun)return;const D=dunState();if(!D.fail)D.fail={};
+  if(DUN_TRY&&!B.dun){const {id,L}=DUN_TRY;if(dunLevel(id)<L)D.fail[id]=L;DUN_TRY=null;}
+  if(B.dun||B.trial||spBusy()||(B.m&&B.m.kind==="boss"&&!B.m.enc&&B.m.hp<B.m.hpMax))return;
+  for(const Dg of DUNGEONS){const id=Dg.id;if(!(D.keys[id]>0))continue;const best=dunLevel(id),nx=Math.min(DUN_MAX,best+1);
+    if(D.fail[id]===nx||nx===best){if(best){const g=quickClear(id);if(g)HOOK.log(`🤖 Auto dungeon: Quick Clear ${Dg.n} Lv ${best} (${esc(dunRewardTxt(g.r))}).`,'loot');}continue;}
+    if(enterDungeon(id,nx)){DUN_TRY={id,L:nx};HOOK.log(`🤖 Auto dungeon: entering <b>${Dg.n} Lv ${nx}</b>.`,'sys');return;}}}
+const _kTick2=kTick;kTick=function(now){_kTick2(now);if(G&&now-(K_LAST.dun||0)>2500){K_LAST.dun=now;try{autoDunTick();}catch(e){console.warn(e);}}};
+
+/* =====================================================================
+   Hero Power: roll until the lines match what you want
+   ===================================================================== */
+function hpCheck(c){const H=hpState(),P=H.pages[H.page]||[],n=hpSlots();let hits=0,minG=99;
+  for(let i=0;i<n;i++){const l=P[i];if(!l)return false;if(c.stat&&l.k===c.stat&&l.g>=c.g)hits++;if(!c.stat&&l.g>=c.g)hits++;minG=Math.min(minG,l.g);}
+  if(c.all)return minG>=c.g;return hits>=(c.n||1);}
+function hpAutoRoll(c){let n=0,spent=0,why='max';const max=Math.max(1,Math.min(10000,c.max||200));if(hpCheck(c))return {n,spent,why:'already'};
+  while(n<max){const cost=hpCost();if((G.honor||0)<cost){why='honor';break;}if(c.cap&&spent+cost>c.cap){why='cap';break;}if(!hpReroll()){why='honor';break;}n++;spent+=cost;
+    if(c.lockHits){const H=hpState(),P=H.pages[H.page];for(let i=0;i<hpSlots();i++){const l=P[i];if(l&&!l.lock&&l.g>=c.g&&(!c.stat||l.k===c.stat))l.lock=true;}}
+    if(hpCheck(c)){why='hit';break;}}
+  recalc();if(n)HOOK.log(`⚜️ Hero Power: ${n} roll${n>1?'s':''} for ${fmt(spent)} Honor${why==='hit'?' and hit your target':''}.`,'loot');return {n,spent,why};}
 
 </script>
 <script>
@@ -6101,7 +6153,7 @@ function renderLeft(){
 }
 
 /* ---------- tooltips ---------- */
-function starsHTML(it){const mx=maxStars(it.t);let h='';for(let i=0;i<mx;i++){h+=`<i class="${i<it.star?'on':''}">★</i>`;if(i%5===4&&i<mx-1)h+=i===14?'<br>':' ';}return `<div class="tstars">${h}</div>`;}
+function starsHTML(it){const mx=itemMaxStars(it);let h='';for(let i=0;i<mx;i++){h+=`<i class="${i<it.star?'on':''}">★</i>`;if(i%5===4&&i<mx-1)h+=(i===14||i===29)?'<br>':' ';}return `<div class="tstars">${h}</div>`;}
 function statRows(it){
   const T=TYPES[it.type],st=starStats(it),keys=STAT_ORDER.filter(k=>k!=='ied'&&((it.base[k]||0)+(it.flame[k]||0)+(it.scr[k]||0)+(st[k]||0))!==0);
   let h='';
@@ -6625,7 +6677,9 @@ function tabGrowth(){const t=UI.gtab||'job';
     for(let bi=0;bi<MS_BANDS.length;bi++){const [bl,bn,bc]=MS_BANDS[bi],end=(MS_BANDS[bi+1]||[1e9])[0];const ls=L.filter(l=>l>=bl&&l<end&&l>200);if(!ls.length)continue;
       h+=`<div class="msband" style="--mc:${bc}"><div class="msbh"><b>${bn}</b><small>Lv ${bl}${end<1e9?'–'+(end-1):'+'}</small></div><div class="msrow">${ls.map(l=>{const r=msReward(l),got=mx>=l,big=MS_BANDS.some(x=>x[0]===l);return `<span class="ms ${got?'got':''} ${big?'big':''}" title="${Object.entries(r).map(([k,v])=>k==='fd'?`+${v}% Final Damage`:statLine(k,v)).join(', ')}"><b>${l}</b><small>${Object.entries(r).map(([k,v])=>k==='fd'?`FD +${v}%`:(STAT_NAMES[k]||k).replace('Ignored Enemy DEF','IED').replace('Critical Damage','Crit Dmg').replace('Crit Mult','Crit Dmg')+` +${v}%`).join('<br>')}</small></span>`;}).join('')}</div></div>`;}}
   else if(t==='dun'){const D=dunState();
-    h+=`<p class="hint">Each dungeon has <b>${dunKeysMax()} keys a day</b> (resets at midnight). A key is only used when you win. Clear a level once to unlock the next and to <b>Quick Clear</b> it instantly with a key.</p><div class="dungrid">`;
+    h+=`<p class="hint">Each dungeon has <b>${dunKeysMax()} keys a day</b> (topped up at midnight; extra keys you find are kept). Monsters also drop keys now and then: bosses about 6%, elites 1%, others rarely. A key is only used when you win. Every level is a big jump in strength (1.5 regions per level), and rewards climb just as fast.</p>
+    <div class="dunauto"><label class="opt"><input type="checkbox" data-a="opt" data-v="autoDun" ${G.opts.autoDun?'checked':''}><span><b>🤖 Auto dungeon</b>: whenever a dungeon has keys, push the next level by itself; after a loss, Quick Clear your best level with the rest of that day's keys.</span></label></div>
+    <div class="dunrare"><b>✨ Rare dungeon drops</b> (chances grow with level): ⭐ Star Limit Break (raises an item's star cap by 5, up to +25) · 🎲 Fate Die · ✨ Bright Cube · 🔨 Golden Hammer. First clear of every 25th level: a guaranteed Star Limit Break.</div><div class="dungrid">`;
     for(const Dg of DUNGEONS){const lv=dunLevel(Dg.id),nx=Math.min(DUN_MAX,lv+1),k=D.keys[Dg.id]||0,sel=Math.min(nx,Math.max(1,(UI.dunSel&&UI.dunSel[Dg.id])||nx));
       h+=`<div class="dun"><div class="dunh"><span class="dic">${Dg.ic}</span><div><b>${Dg.n}</b><div class="dim small">${Dg.d}</div></div><span class="keys">🗝️ ${k}/${dunKeysMax()}</span></div>
         <div class="small">Best: <b>${lv?'Lv '+lv:'none'}</b> · Reward: ${Dg.rw}</div>
@@ -6642,7 +6696,7 @@ function tabGrowth(){const t=UI.gtab||'job';
     h+=`<p class="hint">Hero Power lines are rolled with <b>Honor</b> from the Hall of Heroes (you have <b>${fmt(G.honor||0)}</b>). Lock lines you like; each lock makes a reroll cost more. Two pages: one for farming, one for bosses. Lines open as you level (${ns}/6).</p>
       <div class="btnrow">${[0,1].map(i=>`<button class="mbtn sm ${H.page===i?'on':''}" data-a="hppage" data-v="${i}">Page ${i?'B':'A'}</button>`).join('')}<span class="spacer"></span><button class="mbtn orange" data-a="hproll" ${(G.honor||0)>=hpCost()?'':'disabled'}>🎲 Reroll · ${hpCost()} Honor</button></div><div class="hplines">`;
     for(let i=0;i<6;i++){const l=P[i],lock=i>=ns;h+=`<div class="hpl ${lock?'lock':''}">${lock?`<span class="dim">🔒 Opens at level ${i*25}</span>`:l?`<span class="hpg" style="background:${HP_GRADES[l.g][1]}">${HP_GRADES[l.g][0]}</span><b>${HP_LINES[l.k][0]}</b><span class="hpv">+${l.v}${['fd'].includes(l.k)?'%':''}${PCT.has(l.k)||['nmd','fd','attP','mattP','allStat','hpP','dmg'].includes(l.k)?'%':''}</span><label class="hplk"><input type="checkbox" data-a="hplock" data-v="${i}" ${l.lock?'checked':''}> lock</label>`:'<span class="dim">Empty: press Reroll</span>'}</div>`;}
-    h+='</div>';}
+    h+='</div>'+hpAutoBox();}
   return h;}
 function tabOptions(){
   const o=G.opts,tg=(k,l,d)=>`<label class="opt"><input type="checkbox" data-a="opt" data-v="${k}" ${o[k]?'checked':''}><span><b>${l}</b><br><span class="dim small">${d}</span></span></label>`;
@@ -6740,14 +6794,14 @@ function encScroll(it){
    <div class="ebtns"><button class="mbtn green big" data-a="encgo" ${sel&&sel.ok?'':'disabled'}>✚ Enhance</button><button class="mbtn" data-a="close">Cancel</button></div>`;
 }
 function encStar(it){
-  const mx=maxStars(it.t);if(it.star>=mx)return `<div class="esec">This item has reached its maximum of ${mx}★.</div>${starsHTML(it)}`;
+  const mx=itemMaxStars(it),lbk=(G.use.starbreak||0)>0&&(it.sbk||0)<5?`<div class="esec lbk"><b>⭐ Star Limit Break</b> · you have ${G.use.starbreak}. Raises this item's cap from ${mx}★ to ${mx+5}★ (${it.sbk||0}/5 breaks used). <button class="mbtn orange" data-a="encuse" data-v="starbreak">Break the limit</button></div>`:'';if(it.star>=mx)return `<div class="esec">This item has reached its maximum of ${mx}★.</div>${starsHTML(it)}${lbk}`;
   const E2=UI.enc,R=sfRates(it,E2.safe),cost=sfCost(it,E2.safe),cur=starStats(it),nx=starStats(it,it.star+1);
   const gain=Object.keys(nx).filter(k=>(nx[k]||0)-(cur[k]||0)).map(k=>`<div>${STAT_NAMES[k]} : <span class="en">+${f0((nx[k]||0)-(cur[k]||0))}</span></div>`).join('');
   return `${starsHTML(it)}<div class="sfline"><b>${it.star}★</b> → <b class="gold">${it.star+1}★</b>${R.chance?' <span class="chance">CHANCE TIME! 100%</span>':''}</div>
    <div class="sfgrid"><div class="sfgain">${gain}</div><div class="rates"><div>Success <b class="g">${f1(R.succ)}%</b></div><div>Fail (keep) <b>${f1(R.keep)}%</b></div><div>Fail (drop) <b class="o">${f1(R.drop)}%</b></div><div>Destroy <b class="r">${f1(R.boom)}%</b></div></div></div>
    <div class="esec">${R.boom>0||(it.star>=12&&it.star<=16)?`<label class="opt inl"><input type="checkbox" data-a="encsafe" ${E2.safe?'checked':''}><span>Safeguard (2× cost, no destruction from 12★ to 17★)</span></label>`:'<span class="dim">No destruction risk at this level.</span>'} ${it.star>10&&it.star!==15&&it.star!==20?'<br><span class="o small">Above 10★ a failure drops a star. Two drops in a row trigger Chance Time.</span>':''}</div>
    <div class="ebtns"><span class="cost">${img(ART.miscIcon('coin'),'pxs')} ${fmt(cost)}</span><button class="mbtn green big" data-a="sfgo" ${G.gold>=cost?'':'disabled'}>✚ Enhance</button>
-    <span class="small">Auto to <input id="sfTo" type="number" min="1" max="${mx}" value="${Math.min(mx,Math.max(it.star+1,10))}" style="width:46px">★</span><label class="small"><input type="checkbox" id="sfRisk"> allow destroy risk</label><button class="mbtn" data-a="sfauto">Auto</button></div>`;
+    <span class="small">Auto to <input id="sfTo" type="number" min="1" max="${mx}" value="${Math.min(mx,Math.max(it.star+1,10))}" style="width:46px">★</span><label class="small"><input type="checkbox" id="sfRisk"> allow destroy risk</label><button class="mbtn" data-a="sfauto">Auto</button></div>${lbk}`;
 }
 function potLines(p,add){if(!p)return `<div class="dim">${add?'No additional potential.':'No potential.'}</div>`;if(p.sealed)return '<div class="dim">Sealed — reveal first.</div>';return `<div class="phead" style="color:${RANK_COL[p.rank]}"><span class="rk" style="background:${RANK_COL[p.rank]}">${RANK_L[p.rank]}</span>${PR[p.rank]}</div>`+p.lines.map(l=>`<div>${add?'+ ':''}${statLine(l.k,l.v)}</div>`).join('');}
 function encPot(it){
@@ -6881,7 +6935,7 @@ const ACT={
     if(E2.sel.startsWith('use|')&&!(G.use[E2.sel.slice(4)]>0))E2.sel=null;enchantModal(E2.id,null,{c:M[0],t:M[1]});encFx(r.r==='ok'?'ok':'fail');},
   encsafe:(v,el)=>{UI.enc.safe=el.checked;enchantModal(UI.enc.id);},
   sfgo:()=>{const E2=UI.enc;const r=starForce(E2.id,E2.safe);sfResult(r);},
-  sfauto:()=>{const E2=UI.enc,f=findItem(E2.id);if(!f)return;const it=f.it,to=clamp(+$('sfTo').value||0,1,maxStars(it.t)),risk=$('sfRisk').checked;let n=0,spent=0,r=null,stop='';
+  sfauto:()=>{const E2=UI.enc,f=findItem(E2.id);if(!f)return;const it=f.it,to=clamp(+$('sfTo').value||0,1,itemMaxStars(it)),risk=$('sfRisk').checked;let n=0,spent=0,r=null,stop='';
     while(it.star<to&&n<400){const R=sfRates(it,E2.safe);if(!risk&&(R.boom>0||R.drop>0)){stop=` Stopped: ${R.boom>0?'destruction':'star-drop'} risk at ${it.star}★.`;break;}const c=sfCost(it,E2.safe);if(G.gold<c){stop=' Out of gold.';break;}r=starForce(it.id,E2.safe);n++;spent+=c;if(r.r==='boom')break;}
     if(r&&r.r==='boom'){sfResult(r);return;}enchantModal(it.id,null,{c:it.star>=to?'ok':'warn',t:`${n} attempts, ${fmt(spent)} gold spent. Now ${it.star}★.${stop}`});},
   encuse:v=>{const E2=UI.enc;let r;if(v.startsWith('cube')){r=useCube(E2.id,v);if(r.r==='choose'){E2.choose=r;enchantModal(E2.id);return;}}else r=useOnItem(E2.id,v);
@@ -6989,7 +7043,7 @@ window.addEventListener('beforeunload',saveGame);window.addEventListener('pagehi
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 /* ---------- updates: ask the server which build is current (bypassing every cache) ---------- */
-const BWE_BUILD='20261226-133810',BWE_BUILD_LABEL='build Dec 26, 13:38 PT';
+const BWE_BUILD='20261226-135055',BWE_BUILD_LABEL='build Dec 26, 13:50 PT';
 const ONLINE_COPY=/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'||location.hostname==='localhost';
 let UPD_SHOWN=false;
 async function checkUpdate(manual){
@@ -7457,6 +7511,21 @@ const togList=(k,v)=>{const L=G.opts[k]||(G.opts[k]=[]);const i=L.indexOf(v);if(
 Object.assign(ACT,{petnatwant:v=>togList('petNatWant',v),petpasswant:v=>togList('petPassWant',v),petkeeppass:v=>togList('petKeepPass',v),
   petminpass:v=>{G.opts.petMinPass=+v;petARModal();},petoldreg:v=>{G.opts.petOldReg=+v;petARModal();},petpersp:v=>{G.opts.petPerSp=+v;petARModal();},
   optk:(v,el)=>{G.opts[v]=el?!!el.checked:!(G.opts[v]!==false);petARModal();}});
+
+/* ---------- Hero Power: roll until ---------- */
+function hpAutoBox(){const c=G.opts.hpAR||(G.opts.hpAR={stat:'',g:3,n:1,all:0,max:200,cap:0,lockHits:1});const opt=(v,l,sel)=>`<option value="${v}" ${sel?'selected':''}>${l}</option>`;
+  return `<div class="arbox"><div class="arh"><b>🎲 Roll until…</b><small>Keeps rerolling this page until it matches, you run out of Honor, or you reach a limit.</small></div><div class="arrow">
+   <label>Line<select id="hp_stat">${opt('','Any line',!c.stat)}${Object.keys(HP_LINES).map(k=>opt(k,HP_LINES[k][0],c.stat===k)).join('')}</select></label>
+   <label>Grade at least<select id="hp_g">${HP_GRADES.map((g,i)=>opt(i,g[0],c.g===i)).join('')}</select></label>
+   <label>How many lines<select id="hp_n">${[1,2,3,4,5,6].map(n=>opt(n,n+'+',c.n===n)).join('')}${opt(0,'Every line',c.all)}</select></label>
+   <label>Max rolls<input id="hp_max" type="number" min="1" max="10000" value="${c.max||200}"></label>
+   <label>Honor cap<input id="hp_cap" type="number" min="0" value="${c.cap||0}" title="0 = no cap"></label>
+   <label class="arck"><span>Lock hits</span><input id="hp_lock" type="checkbox" ${c.lockHits?'checked':''}></label>
+   <button class="mbtn orange" data-a="hpgo">▶ Start</button></div>
+   <div class="small dim">Lock hits: a matching line gets locked as soon as it appears, so the next rolls only change the rest (locks make rolls cost more). Honor cap 0 means no cap.</div>${UI.hpMsg?`<div class="armsg">${UI.hpMsg}</div>`:''}</div>`;}
+ACT.hpgo=()=>{const c=G.opts.hpAR,g=id=>document.getElementById(id);c.stat=g('hp_stat').value;c.g=+g('hp_g').value;const n=+g('hp_n').value;c.all=n===0?1:0;c.n=n||1;c.max=clamp(+g('hp_max').value||200,1,10000);c.cap=Math.max(0,+g('hp_cap').value||0);c.lockHits=g('hp_lock').checked?1:0;
+  if(c.stat&&HP_LINES[c.stat][1][c.g]<=0){UI.hpMsg=`${HP_LINES[c.stat][0]} can't roll at ${HP_GRADES[c.g][0]}. Pick a higher grade.`;UI.d.tabNow=1;return;}
+  const r=hpAutoRoll(c);UI.hpMsg={hit:`🎯 Target hit after ${r.n} roll${r.n===1?'':'s'} (${fmt(r.spent)} Honor).`,already:'This page already matches.',honor:`Out of Honor after ${r.n} rolls (${fmt(r.spent)} spent).`,cap:`Reached your Honor cap after ${r.n} rolls.`,max:`Stopped at ${r.n} rolls without a match.`}[r.why];UI.d.tabNow=1;saveGame();};
 
 </script>
 </body>
