@@ -773,11 +773,12 @@ html{-webkit-text-size-adjust:100%}button,.tn,.cell,[data-a]{touch-action:manipu
 .petcard.sub{border-color:#3ac070;box-shadow:0 0 0 1px #3ac070 inset}
 .opt.big{font-size:14px;padding:8px;border-radius:10px;background:#eef8ff;border:2px solid #9ac8f0}
 .asrow.wrap{flex-wrap:wrap!important}
+.pq{display:inline-flex;align-items:baseline;gap:2px;margin-right:6px;padding:0 6px;border-radius:7px;background:var(--pc);color:#fff;font-weight:900;font-size:12px;text-shadow:0 1px 0 #0005;cursor:help}.pq small{font-size:10px;font-weight:700;opacity:.9}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="stickerOL" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="d"/><feFlood flood-color="#3a2418"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
 <div id="app">
-  <header id="top"><div class="logo" title="build Dec 25, 23:04 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 25, 23:04 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
+  <header id="top"><div class="logo" title="build Dec 25, 23:16 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 25, 23:16 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
   <main id="main">
     <aside id="left" class="win"><div class="wt">CHARACTER</div><div id="charBody"></div></aside>
     <section id="center"><div id="stage"></div><div id="chat"><div class="ct">BATTLE LOG</div><div id="log"></div></div></section>
@@ -1717,7 +1718,7 @@ let G=null,S=null,B=null,CP=0;
 function freshRec(){return {kills:0,bosses:0,deaths:0,totalDmg:0,maxHit:0,maxTaken:0,critStreak:0,maxCritStreak:0,failStreak:0,maxFail:0,maxStar:0,maxPot:0,maxAge:0,lv50at10:false,maxCP:0,drops:0,captures:0};}
 function ageGrowth(b,R,age){const f=age<20?1:.5;b.hp+=3*R.hp*f;b.mp+=1.5*R.mp*f;for(const k of ['str','dex','int','will','luk'])b[k]+=GRADE[R.g[k]]*1.6*f;}
 function baseFor(race,age){const R=RACES[race];const b={hp:40*R.hp,mp:20*R.mp,str:10,dex:10,int:10,will:10,luk:10};for(const k in R.start)b[k]+=R.start[k];for(let a=10;a<age;a++)ageGrowth(b,R,a);return b;}
-function defaultOpts(){return {speed:1,autoBoss:true,autoRetreat:true,autoAdvance:true,autoStage:true,autoSell:[true,false,false,false],autoDust:false,autoQ:2,autoT:3,keepG:99,petAR:false,petMinSk:0,petWant:[],petWantAll:false,petKeepRoyal:true,petKeepII:true,autoEquip:false,keepPow:true,keepSet:true,keepPot:2,keepUp:true,autoReveal:true,autoBounty:false,offline:true,compactLog:false,paused:false,vfx:true};}
+function defaultOpts(){return {speed:1,autoBoss:true,autoRetreat:true,autoAdvance:true,autoStage:true,autoSell:[true,false,false,false],autoDust:false,autoQ:2,autoT:3,keepG:99,petAR:false,petMinSk:0,petMinQ:0,petWant:[],petWantAll:false,petKeepRoyal:true,petKeepII:true,autoEquip:false,keepPow:true,keepSet:true,keepPot:2,keepUp:true,autoReveal:true,autoBounty:false,offline:true,compactLog:false,paused:false,vfx:true};}
 /* starting weapon and attack skill per class */
 const STARTER={melee:['sword','Wooden Saber','smash'],ranged:['bow','Wooden Bow','mirage'],magic:['wand','Apprentice Wand','firebolt'],thief:['dagger','Rusty Dagger','luckyseven'],spirit:['knuckle','Cloth Wraps','flurry']};
 function newGame(name,race,age,cls){
@@ -1968,10 +1969,15 @@ function buyPetBag(){const c=petBagCost();if(G.gold<c||G.petMax>=PET_CAP)return 
 /* ---- pets ---- */
 function activePet(){return G.pets.find(p=>p.id===G.activePet)||null;}
 function setPet(id){id=+id;G.activePet=G.activePet===id?null:id;if(B){const p=activePet();B.pet=p;B.petS=p?petStats(p):null;B.petHp=p?B.petS.hp:0;}HOOK.dirty('tab');HOOK.dirty('battle');}
+/* base quality: the 90-110% roll every pet gets (Royal's x1.35 is a separate bonus) */
+const PET_QR=[['D',0,'#9aa0aa'],['C',95,'#3ab05a'],['B',99,'#3a8ae0'],['A',103,'#a05ae0'],['S',107,'#ff8a1a']];
+function petBaseQ(p){return Math.round((p.q||1)/(p.boss?1.35:1)*100);}
+function petQRank(p){const b=petBaseQ(p);let r=PET_QR[0];for(const x of PET_QR)if(b>=x[1])r=x;return r;}
 function petValue(p){const sk=p.skills.reduce((a,x)=>a+x.t,0);return Math.max(10,Math.round(40*Math.pow(IP[Math.min(p.mi,MAXT)],1.4)*(1+p.lvl/20)*(p.q||1)*(p.boss?3:1)*(1+sk*0.6)));}
 function releasePet(id){id=+id;const p=G.pets.find(x=>x.id===id);if(!p)return 0;const v=petValue(p);G.pets=G.pets.filter(x=>x.id!==id);if(G.activePet===id)G.activePet=null;if(G.subPets)G.subPets=G.subPets.filter(x=>x!==id);G.gold+=v;G.rec.petGold=(G.rec.petGold||0)+v;recalc();HOOK.dirty('tab');return v;}
 /* auto-release: keep rules first, then release if too few abilities or missing the wanted ones */
 function petAutoWhy(p){const o=G.opts;if(p.lock)return '';if(o.petKeepRoyal&&p.boss)return '';if(o.petKeepII&&p.skills.some(x=>x.t===2))return '';
+  if(o.petMinQ&&petBaseQ(p)<o.petMinQ)return 'quality';
   if(o.petMinSk&&p.skills.length<o.petMinSk)return 'few';
   if(o.petWant&&o.petWant.length){const has=o.petWant.filter(w=>p.skills.some(x=>x.id===w)).length;if(o.petWantAll?has<o.petWant.length:has===0)return 'want';}
   return '';}
@@ -2297,9 +2303,9 @@ function win(){
   const M=MAPS[mi],canPet=(m.kind==='boss'&&m.enc!=='sp')||M.pets.includes(m.sp);
   if(canPet){let pc=(m.kind==='boss'?12:m.kind==='elite'?2:0.5)*(1+S.luk/200)*(ALT&&ALT.pet||1);
     if(chance(pc)){const p=makePet(m.sp,mi,m.kind==='boss');G.rec.captures++;
-      if(G.opts.petAR&&petAutoWhy(p)){const v=petValue(p);G.gold+=v;G.rec.petGold=(G.rec.petGold||0)+v;G.rec.petAuto=(G.rec.petAuto||0)+1;bountyEvent('capture');HOOK.log(`🐾 Captured <b>${esc(p.name)}</b> (${p.skills.map(x=>PET_SKILLS[x.id].n+(x.t===2?' II':'')).join(', ')}) and auto-released it for ${fmt(v)} gold.`,'dim');}
+      if(G.opts.petAR&&petAutoWhy(p)){const v=petValue(p);G.gold+=v;G.rec.petGold=(G.rec.petGold||0)+v;G.rec.petAuto=(G.rec.petAuto||0)+1;bountyEvent('capture');HOOK.log(`🐾 Captured <b>${esc(p.name)}</b> (quality ${petQRank(p)[0]} ${petBaseQ(p)}%; ${p.skills.map(x=>PET_SKILLS[x.id].n+(x.t===2?' II':'')).join(', ')}) and auto-released it for ${fmt(v)} gold.`,'dim');}
       else if(G.pets.length>=G.petMax){G.rec.captures--;HOOK.log(`You could have captured ${esc(m.sp)}, but your pet bag is full.`,'dim');}
-      else{G.pets.push(p);bountyEvent('capture');if(!G.activePet)G.activePet=p.id;HOOK.log(`🐾 You captured a pet: <b>${esc(p.name)}</b>!`,'pet');HOOK.toast(`Captured a pet: ${p.name}`);HOOK.dirty('tab');}}}
+      else{G.pets.push(p);bountyEvent('capture');if(!G.activePet)G.activePet=p.id;HOOK.log(`🐾 You captured a pet: <b>${esc(p.name)}</b> (quality ${petQRank(p)[0]} ${petBaseQ(p)}%)!`,'pet');HOOK.toast(`Captured a pet: ${p.name}`);HOOK.dirty('tab');}}}
   B.p.mp=Math.min(S.mpMax,B.p.mp+S.mpMax*.15);
   HOOK.vfx('kill');checkTitles();HOOK.dirty('tab');
 }
@@ -4576,6 +4582,7 @@ function tabShop(){
   return h;
 }
 const PET_PAGE=20;
+function petQBadge(p){const r=petQRank(p);return `<span class="pq" style="--pc:${r[2]}" title="Base quality ${petBaseQ(p)}% (rolls 90–110%). Raises damage, HP, sub bonus and release gold.">${r[0]} <small>${petBaseQ(p)}%</small></span>`;}
 function petSkPills(p){return p.skills.map(x=>`<span class="pill ${x.t===2?'p2':''} ${(G.opts.petWant||[]).includes(x.id)?'want':''}" title="${PET_SKILLS[x.id].d(x.t)}">${PET_SKILLS[x.id].n}${x.t===2?' II':''}</span>`).join('');}
 function tabPets(){const sp=subPets(),ns=subSlots(),P=UI.pet||(UI.pet={sort:'lvl',f:'',pg:0});
   const rl=petRuleList(),rg=rl.reduce((a,p)=>a+petValue(p),0);
@@ -4584,14 +4591,14 @@ function tabPets(){const sp=subPets(),ns=subSlots(),P=UI.pet||(UI.pet={sort:'lvl
   h+=`<div class="subbox"><b>🐾 Companion sub-slots ${sp.length}/${ns}</b><span class="dim small"> Beast: crit · Warrior: attack · Protector: HP and toughness · Archer: boss damage and ignore DEF · Mage: normal monster damage. Bonuses grow with level. Slots open at level ${SUB_LV.join(', ')}.</span><div class="subl">${sp.map(id=>{const q=G.pets.find(x=>x.id===id);return q?`<span class="pill">${esc(q.name)} Lv ${q.lvl}: ${Object.entries(subBonus(q)).map(([k,v])=>statLine(k,v)).join(', ')}</span>`:'';}).join('')||'<span class="dim small">Press ＋ Sub on a pet below.</span>'}</div></div>`;
   if(rl.length)h+=`<div class="petrules"><span><b>${rl.length}</b> pet${rl.length>1?'s':''} break your release rules (${fmt(rg)} gold). Active, sub and 🔒 locked pets are skipped.</span>${UI.petArm?`<button class="mbtn green sm" data-a="petrulego">✔ Release ${rl.length}</button><button class="mbtn sm" data-a="petruleno">Cancel</button>`:`<button class="mbtn orange sm" data-a="petrule">Release them</button>`}</div>`;
   if(!G.pets.length)return h+'<p class="dim">No pets yet. Luck raises the capture chance; Blooming stages double it.</p>';
-  let L=G.pets.slice();if(P.f)L=L.filter(q=>P.f==='royal'?q.boss:P.f==='ii'?q.skills.some(x=>x.t===2):q.skills.some(x=>x.id===P.f));
-  const srt={lvl:(a,b)=>b.lvl-a.lvl,sk:(a,b)=>b.skills.reduce((s,x)=>s+x.t,0)-a.skills.reduce((s,x)=>s+x.t,0)||b.lvl-a.lvl,val:(a,b)=>petValue(b)-petValue(a),new:(a,b)=>b.id-a.id,reg:(a,b)=>b.mi-a.mi||b.lvl-a.lvl}[P.sort]||((a,b)=>b.lvl-a.lvl);
+  let L=G.pets.slice();if(P.f)L=L.filter(q=>P.f[0]==='q'&&P.f.length<5?petBaseQ(q)>=+P.f.slice(1):P.f==='royal'?q.boss:P.f==='ii'?q.skills.some(x=>x.t===2):q.skills.some(x=>x.id===P.f));
+  const srt={q:(a,b)=>petBaseQ(b)-petBaseQ(a)||b.lvl-a.lvl,lvl:(a,b)=>b.lvl-a.lvl,sk:(a,b)=>b.skills.reduce((s,x)=>s+x.t,0)-a.skills.reduce((s,x)=>s+x.t,0)||b.lvl-a.lvl,val:(a,b)=>petValue(b)-petValue(a),new:(a,b)=>b.id-a.id,reg:(a,b)=>b.mi-a.mi||b.lvl-a.lvl}[P.sort]||((a,b)=>b.lvl-a.lvl);
   L.sort((a,b)=>(b.id===G.activePet)-(a.id===G.activePet)||(sp.includes(b.id))-(sp.includes(a.id))||srt(a,b));
   const pages=Math.max(1,Math.ceil(L.length/PET_PAGE));P.pg=Math.min(P.pg,pages-1);
-  h+=`<div class="petbar"><label class="sel">Sort <select data-c="petsort">${[['lvl','Level'],['sk','Abilities'],['val','Gold value'],['reg','Region'],['new','Newest']].map(([k,l])=>`<option value="${k}" ${P.sort===k?'selected':''}>${l}</option>`).join('')}</select></label>
-    <label class="sel">Show <select data-c="petf"><option value="">All (${G.pets.length})</option><option value="royal" ${P.f==='royal'?'selected':''}>Royal</option><option value="ii" ${P.f==='ii'?'selected':''}>Has a rank II ability</option>${PET_SK_IDS.map(k=>`<option value="${k}" ${P.f===k?'selected':''}>${PET_SKILLS[k].n}</option>`).join('')}</select></label></div>`;
+  h+=`<div class="petbar"><label class="sel">Sort <select data-c="petsort">${[['lvl','Level'],['q','Quality'],['sk','Abilities'],['val','Gold value'],['reg','Region'],['new','Newest']].map(([k,l])=>`<option value="${k}" ${P.sort===k?'selected':''}>${l}</option>`).join('')}</select></label>
+    <label class="sel">Show <select data-c="petf"><option value="">All (${G.pets.length})</option><option value="royal" ${P.f==='royal'?'selected':''}>Royal</option><option value="ii" ${P.f==='ii'?'selected':''}>Has a rank II ability</option>${PET_QR.slice(1).map(x=>`<option value="q${x[1]}" ${P.f==='q'+x[1]?'selected':''}>Quality ${x[0]} or better</option>`).join('')}${PET_SK_IDS.map(k=>`<option value="${k}" ${P.f===k?'selected':''}>${PET_SKILLS[k].n}</option>`).join('')}</select></label></div>`;
   for(const q of L.slice(P.pg*PET_PAGE,(P.pg+1)*PET_PAGE)){const st=petStats(q),on=G.activePet===q.id,sb=sp.includes(q.id);
-    h+=`<div class="petcard ${on?'on':''} ${sb?'sub':''}"><div class="pa">${ART.petSVG(q.sp)}</div><div class="pm"><b>${esc(q.name)}</b> <span class="dim">Lv ${q.lvl}${q.boss?' · Royal':''} · ${MAPS[q.mi].n}</span>${bar('exp',q.xp,petNeed(q.lvl),q.lvl>=100?'MAX':null)}<div class="small">Damage ${f0(st.pct)}% of yours · HP ${fmt(st.hp)} · Prot ${f0(st.prot)}%</div><div>${petSkPills(q)}</div></div>
+    h+=`<div class="petcard ${on?'on':''} ${sb?'sub':''}"><div class="pa">${ART.petSVG(q.sp)}</div><div class="pm">${petQBadge(q)}<b>${esc(q.name)}</b> <span class="dim">Lv ${q.lvl}${q.boss?' · Royal':''} · ${MAPS[q.mi].n}</span>${bar('exp',q.xp,petNeed(q.lvl),q.lvl>=100?'MAX':null)}<div class="small">Damage ${f0(st.pct)}% of yours · HP ${fmt(st.hp)} · Prot ${f0(st.prot)}%</div><div>${petSkPills(q)}</div></div>
      <div class="pb"><button class="mbtn xs ${on?'on':''}" data-a="setpet" data-v="${q.id}">${on?'Active':'Summon'}</button>${on?'':`<button class="mbtn xs ${sb?'green':''}" data-a="subpet" data-v="${q.id}" title="${Object.entries(subBonus(q)).map(([k,v])=>statLine(k,v)).join(', ')}">${sb?'✓ Sub':'＋ Sub'}</button>`}<button class="mbtn xs ${q.lock?'on':''}" data-a="petlock" data-v="${q.id}" title="Locked pets are never released by rules">${q.lock?'🔒':'🔓'}</button>${on||q.lock?'':(UI.petRel===q.id?`<button class="mbtn xs green" data-a="relpetgo" data-v="${q.id}">✔ +${fmt(petValue(q))}</button>`:`<button class="mbtn xs red" data-a="relpet" data-v="${q.id}">Release</button>`)}</div></div>`;}
   if(pages>1)h+=`<div class="pager"><button class="mbtn sm" data-a="petpg" data-v="${P.pg-1}" ${P.pg>0?'':'disabled'}>‹ Prev</button><span>Page ${P.pg+1} / ${pages}</span><button class="mbtn sm" data-a="petpg" data-v="${P.pg+1}" ${P.pg<pages-1?'':'disabled'}>Next ›</button></div>`;
   return h;
@@ -4600,9 +4607,11 @@ function petARModal(){const o=G.opts,W=o.petWant||(o.petWant=[]);const chip=(a,v
   const n=petRuleList().length;
   openModal(`<button class="x" data-a="close">✕</button><h3>⚙ Pet auto-release</h3>
    <label class="opt big"><input type="checkbox" data-a="opt" data-v="petAR" ${o.petAR?'checked':''}><span><b>Auto-release new captures</b> that break these rules, for gold. They never take a bag slot.</span></label>
-   <div class="asbox"><div class="ash"><b>1 · Too few abilities</b></div><div class="small">Release pets with fewer abilities than this.</div>
+   <div class="asbox"><div class="ash"><b>1 · Low base quality</b><span class="small dim">rolls 90–110%</span></div><div class="small">Release pets whose base quality is below this rank.</div>
+     <div class="asrow wrap">${chip('petminq',0,!o.petMinQ,'Off')}${PET_QR.slice(1).map(x=>`<button class="aschip ${o.petMinQ===x[1]?'on':''}" data-a="petminq" data-v="${x[1]}" style="--qc:${x[2]}"><b>Below ${x[0]}</b><small>&lt; ${x[1]}%</small></button>`).join('')}</div></div>
+   <div class="asbox"><div class="ash"><b>2 · Too few abilities</b></div><div class="small">Release pets with fewer abilities than this.</div>
      <div class="asrow">${[[0,'Off'],[2,'Fewer than 2'],[3,'Fewer than 3']].map(([v,l])=>chip('petminsk',v,o.petMinSk===v,l)).join('')}</div></div>
-   <div class="asbox"><div class="ash"><b>2 · Abilities I want</b><span class="small dim">${W.length?W.length+' picked':'none picked = off'}</span></div>
+   <div class="asbox"><div class="ash"><b>3 · Abilities I want</b><span class="small dim">${W.length?W.length+' picked':'none picked = off'}</span></div>
      <div class="small">Release pets that have ${o.petWantAll?'<b>not all</b>':'<b>none</b>'} of the abilities you pick.</div>
      <div class="asrow wrap">${PET_SK_IDS.map(k=>chip('petwant',k,W.includes(k),PET_SKILLS[k].n)).join('')}</div>
      <div class="asrow wrap">${chip('petwantall',0,!o.petWantAll,'Keep if it has any of them')}${chip('petwantall',1,!!o.petWantAll,'Keep only if it has all of them')}</div></div>
@@ -5106,7 +5115,7 @@ const ACT={
   setpet:v=>setPet(v),relpet:v=>{UI.petRel=+v;},relpetgo:v=>{const p=G.pets.find(x=>x.id===+v);UI.petRel=null;if(p){const g=releasePet(v);HOOK.toast(`🐾 Released ${p.name} for ${fmt(g)} gold`);saveGame();}},
   petlock:v=>{const p=G.pets.find(x=>x.id===+v);if(p)p.lock=!p.lock;},petpg:v=>{UI.pet.pg=Math.max(0,+v);$('tabBody').scrollTop=0;},
   petrule:()=>{UI.petArm=true;},petruleno:()=>{UI.petArm=false;},petrulego:()=>{UI.petArm=false;const r=releaseByRules();HOOK.toast(`🐾 Released ${r.n} pet${r.n===1?'':'s'} for ${fmt(r.g)} gold`);saveGame();},
-  petarcfg:()=>petARModal(),petminsk:v=>{G.opts.petMinSk=+v;petARModal();},petwantall:v=>{G.opts.petWantAll=!!+v;petARModal();},
+  petarcfg:()=>petARModal(),petminsk:v=>{G.opts.petMinSk=+v;petARModal();},petminq:v=>{G.opts.petMinQ=+v;petARModal();},petwantall:v=>{G.opts.petWantAll=!!+v;petARModal();},
   petwant:v=>{const W=G.opts.petWant||(G.opts.petWant=[]);const i=W.indexOf(v);if(i>=0)W.splice(i,1);else W.push(v);petARModal();},
   settitle:v=>setTitle(v),travel:v=>{travel(v);shopRefresh(true);haPlay('walk',{loops:2});},boss:()=>{challengeBoss();HOOK.toast('The Region Boss will appear next!');},retreat:()=>{if(retreatBoss())HOOK.toast('Retreated: back to training in this region.');},
   pause:()=>{G.opts.paused=!G.opts.paused;},speed:v=>{G.opts.speed=+v;},
@@ -5195,7 +5204,7 @@ window.addEventListener('beforeunload',saveGame);window.addEventListener('pagehi
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 /* ---------- updates: ask the server which build is current (bypassing every cache) ---------- */
-const BWE_BUILD='20261225-230440',BWE_BUILD_LABEL='build Dec 25, 23:04 PT';
+const BWE_BUILD='20261225-231617',BWE_BUILD_LABEL='build Dec 25, 23:16 PT';
 const ONLINE_COPY=/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'||location.hostname==='localhost';
 let UPD_SHOWN=false;
 async function checkUpdate(manual){
