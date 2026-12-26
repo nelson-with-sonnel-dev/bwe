@@ -500,6 +500,42 @@ html{-webkit-text-size-adjust:100%}button,.tn,.cell,[data-a]{touch-action:manipu
  .invbar .chips.acts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.invbar .chips.acts::-webkit-scrollbar{display:none}
  .invbar .chips.acts .mbtn{flex:0 0 auto;white-space:nowrap}
 }
+/* ===== depth systems ===== */
+#mapBanner em.stg{font-style:normal;font-size:.8em;background:#ffcc33;color:#5a3a10;border-radius:6px;padding:0 6px;margin-left:4px}
+.stgbox{background:#fffaf0;border:1.5px solid #ead8b0;border-radius:12px;padding:8px 10px;margin-bottom:10px}
+.stgh{margin-bottom:6px}.stgrow{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:6px}
+.stgb{height:34px;border-radius:8px;border:2px solid #d8c8a4;background:#fff;font:800 14px/1 inherit;color:#5a4630;cursor:pointer}
+.stgb.on{background:#ff9a2a;border-color:#d8780a;color:#fff;box-shadow:0 0 0 2px #ffd08a}.stgb.boss{background:#fff1f1;border-color:#e0a0a0}.stgb.boss.on{background:#d84a3a;border-color:#a02a1a}
+.stgb.lock{opacity:.35;cursor:default;background:#eee}
+.jobpath{display:flex;align-items:stretch;gap:4px;flex-wrap:wrap;margin:6px 0 10px}
+.jobstep{flex:1;min-width:110px;display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:10px;border:2px solid #e0d0b0;background:#fff;font-size:11.5px}
+.jobstep b{font-size:14px;color:#4a3420}.jobstep small{color:#a08060;font-weight:700}.jobstep span{color:#5a4a3a;line-height:1.35}
+.jobstep.done{border-color:#6ac04a;background:#f0fbe8}.jobstep.done b::before{content:"✔ ";color:#3a9a2a}.jobstep.next{border-color:#ff9a2a;background:#fff4e2;box-shadow:0 0 0 2px #ffd08a}
+.jobarrow{align-self:center;color:#c0a070;font-weight:900}
+.dungrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px}
+.dun{background:#fff;border:1.5px solid #e0cfa8;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:5px}
+.dunh{display:flex;align-items:center;gap:8px}.dic{font-size:26px}.dunh>div{flex:1}.keys{font-weight:800;color:#8a5a10;background:#fff4d8;border-radius:8px;padding:2px 7px;white-space:nowrap}
+.dunsel{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.dunsel b{min-width:44px;text-align:center}
+.artgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px}
+.art{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #e0cfa8;border-radius:10px;padding:7px}
+.art.on{border-color:#ff9a2a;background:#fff6e6;box-shadow:0 0 0 2px #ffd08a}.art.unk{opacity:.55}
+.aic{font-size:28px;width:40px;text-align:center}.am{flex:1;font-size:12px}.ab{display:flex;flex-direction:column;gap:4px}
+.hplines{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.hpl{display:flex;align-items:center;gap:8px;background:#232634;color:#eee;border-radius:9px;padding:7px 10px;font-size:13px}
+.hpl.lock{background:#e8e8ec}.hpg{font:800 10px/1 Arial,sans-serif;color:#111;border-radius:5px;padding:4px 6px;min-width:62px;text-align:center}
+.hpl b{flex:1}.hpv{font-weight:900;color:#7dff7a}.hplk{font-size:11px;display:flex;align-items:center;gap:3px;color:#ccc}
+.subbox{background:#fffaf0;border:1.5px solid #ead8b0;border-radius:10px;padding:8px;margin-bottom:8px}.subl{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.essbox{margin-top:10px;background:linear-gradient(90deg,#fff3d0,#fff);border:1.5px solid #f0c860;border-radius:10px;padding:8px 10px}
+.legacy{margin-top:14px;background:linear-gradient(#1d2a20,#26382a);color:#eef6e8;border-radius:14px;padding:10px 12px}
+.leghead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.leghead b{font-size:16px}.leghead .ess{color:#ffd86a;font-size:18px}
+.legacy .dim{color:#a8c0a0}
+.legrow{display:flex;gap:8px;align-items:stretch;padding:8px 0;border-top:1px dashed #4a6a4a;position:relative}.legrow.locked{opacity:.5}
+.legrl{width:72px;font:800 12px/1.2 Georgia,serif;color:#cfe8b0;display:flex;flex-direction:column;justify-content:center}.legrl small{font:600 10px/1.2 Arial,sans-serif;color:#a8c0a0}
+.legnodes{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:6px}
+.legn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#2e4432;border:1.5px solid #5a7a5a;border-radius:10px;padding:7px 8px;color:#eef6e8;font-family:inherit;cursor:pointer}
+.legn .li{font-size:20px}.legn b{font-size:12.5px}.legn small{font-size:10.5px;color:#cfe0c0;line-height:1.3}.legn i{font-style:normal;font-size:10.5px;font-weight:800;color:#ffd86a;margin-top:auto}
+.legn.has{border-color:#9ae06a;background:#35553a}.legn.max{border-color:#ffd86a;box-shadow:0 0 8px #ffd86a66}.legn[disabled]{cursor:default}.legn:not([disabled]):hover{background:#3d6444}
+@media (max-width:600px){.stgrow{gap:3px}.stgb{height:30px;font-size:12px}.legrl{width:58px}.legnodes{grid-template-columns:1fr 1fr}}
 /* ===== quick sell ===== */
 .qspanel{background:#fffaf0;border:2px solid #ffb35a;border-radius:12px;padding:8px;margin-bottom:8px;display:flex;flex-direction:column;gap:7px}
 .qshead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.qshead b{font-size:14px;color:#8a4a10}
@@ -512,6 +548,9 @@ html{-webkit-text-size-adjust:100%}button,.tn,.cell,[data-a]{touch-action:manipu
 .qsb.armed,.qsb.armed:not([disabled]):hover{background:#ff7a2a;border-color:#d85a10;animation:qsarm .5s ease-in-out infinite alternate}.qsb.armed b,.qsb.armed small{color:#fff}
 @keyframes qsarm{to{box-shadow:0 0 0 3px #ffb35a}}
 .qsb i.here{font-style:normal;font-size:9.5px;background:#4a8a2a;color:#fff;border-radius:4px;padding:0 4px;margin-left:3px}
+.qsconfirm{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#2e7d32;color:#fff;border-radius:10px;padding:8px 10px;box-shadow:0 4px 12px #0003}
+.qsconfirm span{flex:1;min-width:150px;font-size:13px}.qsconfirm small{display:block;opacity:.85;font-size:11px}.qsconfirm .mbtn{font-size:14px}
+.qsb.armed small{color:#fff}
 .qsgrp.keep .qsrow{gap:4px 12px}.qsk{display:flex;align-items:center;gap:4px;font-size:12px}
 @media (max-width:600px){.qsrow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.qsrow::-webkit-scrollbar{display:none}.qsb{flex:0 0 auto}.qsgrp.keep .qsrow{flex-wrap:wrap}}
 /* ===== projectiles ===== */
@@ -625,7 +664,7 @@ html{-webkit-text-size-adjust:100%}button,.tn,.cell,[data-a]{touch-action:manipu
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="stickerOL" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="d"/><feFlood flood-color="#3a2418"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
 <div id="app">
-  <header id="top"><div class="logo" title="build Dec 25, 18:45 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 25, 18:45 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
+  <header id="top"><div class="logo" title="build Dec 25, 19:32 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 25, 19:32 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
   <main id="main">
     <aside id="left" class="win"><div class="wt">CHARACTER</div><div id="charBody"></div></aside>
     <section id="center"><div id="stage"></div><div id="chat"><div class="ct">BATTLE LOG</div><div id="log"></div></div></section>
@@ -1343,7 +1382,7 @@ const BOSS_K={hp:6,late:.22,min:3.2,first:4.6,last:2.1,atk:1.35,atkEarly:1.2};
 /* late regions already have long fights, so bosses there carry a smaller health multiplier */
 function bossHpK(t){if(t===15)return BOSS_K.first;if(t===MAPS.length-1)return BOSS_K.last;return t<=8?BOSS_K.hp:Math.max(BOSS_K.min,BOSS_K.hp-(t-8)*BOSS_K.late);}
 function makeMonster(mi,kind){
-  const M=MAPS[mi],t=mi,r=(M.r||M.cp/117),v=rnd(.88,1.12);
+  const M=MAPS[mi],t=mi,stg=(mi===G.map.cur&&!B.dun&&!B.trial)?(kind==='boss'?2:curStage(mi)):0,r=(M.r||M.cp/117)*stageFactor(mi,stg),v=rnd(.88,1.12);
   const boss=kind==='boss',elite=kind==='elite';
   const spn=boss?M.boss.sp:pick(M.mobs);
   const sp=SPECIES[spn],A=ARCH[sp.arch];
@@ -1356,7 +1395,7 @@ function makeMonster(mi,kind){
     hp,hpMax:hp,
     atkMin:MON.atk[0]*Math.pow(r,MON.atkExp)*v*A.atk*km.atk,atkMax:MON.atk[1]*Math.pow(r,MON.atkExp)*v*A.atk*km.atk,
     def:0.5*r,prot:mapProt(t)*A.prot+(boss?5:0)+(aff&&aff.includes('armor')?12:0),crit:(4+t*.8)*A.crit,magic:!!A.magic,
-    cp:Math.round(M.cp*v*km.cp),lv:Math.max(1,Math.round(LV[t]+irnd(0,6))),
+    cp:Math.round(M.cp*v*km.cp),lv:Math.max(1,Math.round(LV[t]+stg+irnd(0,4))),
     xp:Math.max(1,Math.round(6*Math.pow(r,1.1)*v*km.rew*(1+M.mod*.05))),
     gold:Math.max(1,Math.round(2*Math.pow(r,1.1)*v*km.rew)),
     poison:0,poisonStacks:0,burn:0,burnT:0,corr:0,frozen:0,stun:0};
@@ -1456,7 +1495,7 @@ let G=null,S=null,B=null,CP=0;
 function freshRec(){return {kills:0,bosses:0,deaths:0,totalDmg:0,maxHit:0,maxTaken:0,critStreak:0,maxCritStreak:0,failStreak:0,maxFail:0,maxStar:0,maxPot:0,maxAge:0,lv50at10:false,maxCP:0,drops:0,captures:0};}
 function ageGrowth(b,R,age){const f=age<20?1:.5;b.hp+=3*R.hp*f;b.mp+=1.5*R.mp*f;for(const k of ['str','dex','int','will','luk'])b[k]+=GRADE[R.g[k]]*1.6*f;}
 function baseFor(race,age){const R=RACES[race];const b={hp:40*R.hp,mp:20*R.mp,str:10,dex:10,int:10,will:10,luk:10};for(const k in R.start)b[k]+=R.start[k];for(let a=10;a<age;a++)ageGrowth(b,R,a);return b;}
-function defaultOpts(){return {speed:1,autoBoss:true,autoRetreat:true,autoAdvance:false,autoSell:[true,false,false,false],autoDust:false,autoQ:2,autoEquip:false,keepPow:true,keepSet:true,keepPot:2,keepUp:true,autoReveal:true,autoBounty:false,offline:true,compactLog:false,paused:false,vfx:true};}
+function defaultOpts(){return {speed:1,autoBoss:true,autoRetreat:true,autoAdvance:true,autoStage:true,autoSell:[true,false,false,false],autoDust:false,autoQ:2,autoEquip:false,keepPow:true,keepSet:true,keepPot:2,keepUp:true,autoReveal:true,autoBounty:false,offline:true,compactLog:false,paused:false,vfx:true};}
 /* starting weapon and attack skill per class */
 const STARTER={melee:['sword','Wooden Saber','smash'],ranged:['bow','Wooden Bow','mirage'],magic:['wand','Apprentice Wand','firebolt'],thief:['dagger','Rusty Dagger','luckyseven'],spirit:['knuckle','Cloth Wraps','flurry']};
 function newGame(name,race,age,cls){
@@ -1481,7 +1520,7 @@ function setBonus(setId,n){const o={};const fx=SETS[setId].fx;for(const k in fx)
 const CLASS_HP={melee:0,ranged:8,magic:20,thief:20,spirit:4};
 function computeStats(o={}){
   const eq=o.eq||G.eq,c=G.char,s={};
-  ['hp','mp','str','dex','int','luk','will','att','matt','def','boss','dmg','crit','critDmg','critMul','allStat','strP','dexP','intP','lukP','willP','hpP','mpP','attP','mattP','drop','meso','prot','block','dr','mres','protIgn','mastery','hpLv','xp','ign','bossDr','eva','dmg10','regen','leech'].forEach(k=>s[k]=0);
+  ['hp','mp','str','dex','int','luk','will','att','matt','def','boss','dmg','crit','critDmg','critMul','allStat','strP','dexP','intP','lukP','willP','hpP','mpP','attP','mattP','drop','meso','prot','block','dr','mres','protIgn','mastery','hpLv','xp','ign','bossDr','eva','dmg10','regen','leech','fd','nmd'].forEach(k=>s[k]=0);
   for(const k of PRIMARY)s[k]=c.base[k];
   const w=eq.weapon,cls=w?TYPES[w.type].cls:'melee';
   const ied=[],cond=[];
@@ -1494,6 +1533,7 @@ function computeStats(o={}){
   }
   if(!o.noTitle&&G.titles.active&&TITLE[G.titles.active])add(TITLE[G.titles.active].m);
   if(!o.noTree&&G.tree)add(treeStats());
+  if(!o.noExt)add(extStats(cls));
   const lvl=G.char?G.char.level:1;
   for(const [st,ratio,b] of cond){const v=(s[st]||0)*(1+((s[st+'P']||0)+s.allStat)/100);if(v>=ratio*lvl)add(b);}
   const K=k=>(s[k]||0)>0;
@@ -1525,7 +1565,7 @@ function computeStats(o={}){
   const wt=w?w.type:'';const wd=(['greatsword','greataxe','spear'].includes(wt)?s.w2h:['sword','axe','mace'].includes(wt)?s.w1h:['dagger','claw'].includes(wt)?(s.wThief||0)+(s.wDag||0):wt==='knuckle'?s.wFist:['bow','crossbow'].includes(wt)?s.wBow:['staff','wand'].includes(wt)?s.wMag:0)||0;
   D.dmg=s.dmg+(s[cls+'P']||0)+wd+(s.dmg10||0)*Math.floor(lvl/10);D.boss=s.boss;
   D.trig=s.trig||0;D.trigAtk=s.trigAtk||0;D.trigDef=s.trigDef||0;D.dot=s.dot||0;D.pet=s.pet||0;D.petHp=s.petHp||0;D.leech=s.leech||0;D.regen=s.regen||0;
-  D.takenMul=K('k_bers')?1.15:1;D.xp=s.xp;D.ign=Math.min(40,s.ign);D.bossDr=Math.min(40,s.bossDr);D.petDr=K('k_bond')?30:0;D.hitMul=K('k_agony')?.75:1;D.mom=K('k_mom')?.3:0;D.ks=Object.keys(s).filter(k=>k.startsWith('k_')&&s[k]>0);
+  D.takenMul=(K('k_bers')?1.15:1)*(artOn('starrock')?1.1:1);D.fd=s.fd;D.nmd=s.nmd;D.xp=s.xp;D.ign=Math.min(40,s.ign);D.bossDr=Math.min(40,s.bossDr);D.petDr=K('k_bond')?30:0;D.hitMul=K('k_agony')?.75:1;D.mom=K('k_mom')?.3:0;D.ks=Object.keys(s).filter(k=>k.startsWith('k_')&&s[k]>0);
   D.ied=(1-ied.reduce((a,x)=>a*(1-x/100),1))*100;
   D.protIgn=s.protIgn;
   D.def=Math.max(0,(s.def+D.str/10)*(1+(s.defP||0)/100));
@@ -1543,7 +1583,7 @@ function recalc(){EQV++;S=computeStats();CP=calcCP();if(CP>G.rec.maxCP)G.rec.max
 // expected damage of one ordinary hit against the current map's monsters; used for "damage increase"
 function powerScore(D){
   const mag=D.cls==='magic',avg=mag?(D.magMax+D.magMin)/2:(D.physMax+D.physMin)/2;
-  const cf=1+Math.min(D.crit,100)/100*D.critMul/100,df=1+(D.dmg+D.boss*0.3)/100;
+  const cf=1+Math.min(D.crit,100)/100*D.critMul/100,df=(1+(D.dmg+D.boss*0.3)/100)*(1+(D.fd||0)/100);
   const mp=mapProt(G.map.cur),ef=1-Math.max(0,mp*(1-D.ied/100)-D.protIgn)/100;
   return avg*cf*df*ef;
 }
@@ -1707,11 +1747,11 @@ function petGainXp(x){const p=activePet();if(!p||p.lvl>=100)return;p.xp+=x;while
 /* ---- map ---- */
 function travel(i){i=+i;if(i<0||i>G.map.unlocked||i===G.map.cur)return false;G.map.cur=i;B.m=null;B.timer=300;B.deathStreak=0;HOOK.log(`You travel to <b>${MAPS[i].n}</b>.`,'sys');HOOK.dirty('tab');HOOK.dirty('battle');HOOK.dirty('scene');return true;}
 function meter(){return G.map.meter[G.map.cur]||0;}
-function challengeBoss(){if(meter()>=BOSS_KILLS){B.wantBoss=true;B.bossCd=0;HOOK.dirty('battle');}}
+function challengeBoss(){if(bossReady()){B.wantBoss=true;B.bossCd=0;HOOK.dirty('battle');}}
 /* leave a boss fight without dying: back to grinding in the same region */
 const BOSS_RETRY=20;
 function retreatBoss(){const m=B.m;if(!m||m.kind!=='boss')return false;
-  if(!m.enc)B.bossCd=BOSS_RETRY;else if(m.enc==='rift')G.rec.riftAt=G.rec.kills;
+  if(!m.enc)B.bossCd=BOSS_RETRY;else if(m.enc==='rift')G.rec.riftAt=G.rec.kills;else if(m.enc==='trial')B.trial=null;else if(m.enc==='dun')B.dun=null;
   HOOK.log(`🏳️ You retreat from <b>${esc(m.name)}</b> and head back into <b>${esc(MAPS[G.map.cur].n)}</b> to train.${m.enc?'':` Auto-boss waits ${BOSS_RETRY} wins.`}`,'sys');
   B.m=null;B.pPsnT=0;B.amb=0;B.ambOn=false;HOOK.dirty('battle');HOOK.dirty('monster');return true;}
 
@@ -1734,7 +1774,9 @@ const rollPhys=()=>rnd(S.physMin,S.physMax);
 const rollMag=()=>rnd(S.magMin,S.magMax);
 function spawn(){
   let kind='normal',enc=null;const mi=G.map.cur;
-  if(meter()>=BOSS_KILLS&&((G.opts.autoBoss&&!(B.bossCd>0))||B.wantBoss))kind='boss';
+  if(B.trial){B.m=makeTrial();B.round=0;B.soulUsed=false;B.pPsnT=0;B.veil=0;B.aim=0;B.pwS={n:B.pwS?B.pwS.n:0,frT:0,frV:0,ph:0};B.p.hp=S.hpMax;const p=activePet();B.pet=p;B.petS=p?petStats(p):null;B.petHp=p?B.petS.hp:0;HOOK.log(`⚔️ <b>${esc(B.m.name)}</b> begins! Win to become a ${JOBS[B.trial.cls][B.trial.tier]}.`,'boss');HOOK.vfx('bossin');HOOK.dirty('battle');return;}
+  if(B.dun){B.m=makeDunMon();B.round=0;B.soulUsed=false;B.pPsnT=0;B.veil=0;B.aim=0;B.pwS={n:B.pwS?B.pwS.n:0,frT:0,frV:0,ph:0};B.p.hp=S.hpMax;const p=activePet();B.pet=p;B.petS=p?petStats(p):null;B.petHp=p?B.petS.hp:0;HOOK.log(`🏛️ <b>${esc(B.m.name)}</b> appears!`,'boss');HOOK.dirty('battle');return;}
+  if(bossReady()&&((G.opts.autoBoss&&!(B.bossCd>0))||B.wantBoss))kind='boss';
   else{const r=Math.random()*100;
     if(!B.amb){
       if(mi>=3&&G.rec.kills-(G.rec.riftAt||0)>=150&&r<.35)enc='rift';
@@ -1772,6 +1814,8 @@ function hitMonster(dmg,o){
   const ep=Math.max(0,m.prot*(1-S.ied/100)*(o.magic?.65:1)-m.corr-(o.protIgn||0)-S.protIgn);
   dmg*=(1-ep/100);
   dmg*=1+(S.dmg+(m.kind==='boss'?S.boss:0))/100;
+  dmg*=(1+(S.fd||0)/100)*(m.kind!=='boss'?1+(S.nmd||0)/100:1);
+  if(o.by!=='pet'){const cd=artOn('candle');if(cd&&B.round<=5)dmg*=1+(25+cd*2)/100;const ic=artOn('icysoul');if(ic&&o.crit&&B.p.mp>S.mpMax*.75)dmg*=1+(15+ic*1.5)/100;}
   if(o.by!=='pet')dmg*=S.hitMul;
   if(m.armT>0)dmg*=.4;
   dmg=Math.max(1,Math.round(dmg));
@@ -1975,15 +2019,17 @@ function win(){
   if(G.eq.weapon&&G.eq.weapon.soul!=null)G.soulCharge=Math.min(1000,G.soulCharge+(m.kind==='boss'?100:m.kind==='elite'?30:10));
   const mi=G.map.cur;
   const region=m.kind==='boss'&&!m.enc;
-  if(region){
+  if(m.enc==='trial'){const T=B.trial;B.trial=null;G.job=G.job||{};G.job[T.cls]=T.tier;recalc();HOOK.log(`🎖️ <b>Job Advancement!</b> You are now a <b>${JOBS[T.cls][T.tier]}</b>. ${Object.entries(JOB_BONUS[T.tier]).map(([k,v])=>statLine(k==='fd'?'dmg':k,v).replace('Damage:','Final Damage:')).join(', ')}.`,'title');HOOK.toast(`You are now a ${JOBS[T.cls][T.tier]}!`);HOOK.vfx('levelup');checkTitles();HOOK.dirty('all');}
+  else if(m.enc==='dun'){const {id,L}=B.dun;B.dun=null;const D=dunState();D.keys[id]=Math.max(0,(D.keys[id]||0)-1);if(L>(D.lvl[id]||0))D.lvl[id]=L;G.rec.dunClears=(G.rec.dunClears||0)+1;const g=giveDunReward(id,L);HOOK.log(`🏛️ Dungeon cleared (Lv ${L}): ${esc(dunRewardTxt(g.r))}${g.relic&&g.relic.n?` + ${g.relic.ic} ${g.relic.n}`:''}`,'loot');HOOK.toast(`Dungeon Lv ${L} cleared!`);HOOK.dirty('tab');}
+  else if(region){
     G.rec.bosses++;bountyEvent('boss');G.map.meter[mi]=0;G.map.bossWins[mi]=(G.map.bossWins[mi]||0)+1;
     HOOK.log(`👑 You defeated the Region Boss <b>${esc(m.name)}</b>!`,'boss');
     if(MAPS[mi].frontier&&chance(3))cosGrantMythic();
     const sh=irnd(1,3);addEtc('shard|'+mi,sh);HOOK.log(`Got ${sh}× <span class="useitem">${esc(useName('shard|'+mi))}</span>`,'loot');
     if(mi===G.map.unlocked&&mi<MAPS.length-1){G.map.unlocked=mi+1;HOOK.log(`🗺️ New location unlocked: <b>${MAPS[mi+1].n}</b>`,'title');HOOK.toast(`New location unlocked: ${MAPS[mi+1].n}`);}
-    if(G.opts.autoAdvance&&G.map.unlocked>mi&&B.clean>=25){G.map.cur=mi+1;B.clean=0;HOOK.log(`Auto-advance: moving on to <b>${MAPS[mi+1].n}</b>.`,'sys');shopRefresh();HOOK.dirty('tab');HOOK.dirty('scene');}
-  }else if(m.enc!=='rift')G.map.meter[mi]=Math.min(BOSS_KILLS,meter()+1);
-  if(!region&&B.bossCd>0&&--B.bossCd===0&&G.opts.autoBoss&&meter()>=BOSS_KILLS)HOOK.log(`💪 Training done: you'll challenge <b>${esc(MAPS[mi].boss.n)}</b> again next.`,'sys');
+    stState();G.map.stMax[mi]=STAGES-1;if(G.opts.autoAdvance&&G.map.unlocked>mi&&!(G.map.bossWins[mi+1]>0)){G.map.cur=mi+1;B.clean=0;G.map.meter[mi+1]=0;HOOK.log(`➡️ Auto-progress: on to <b>${MAPS[mi+1].n}</b>, stage ${stageName(mi+1)}.`,'sys');shopRefresh();HOOK.dirty('tab');HOOK.dirty('scene');}
+  }else if(!m.enc)stageKill();
+  if(!region&&!m.enc&&B.bossCd>0&&--B.bossCd===0&&G.opts.autoBoss&&bossReady())HOOK.log(`💪 Training done: you'll challenge <b>${esc(MAPS[mi].boss.n)}</b> again next.`,'sys');
   if(!G.opts.compactLog)HOOK.log(`Victory over ${esc(m.name)}: +${fmt(m.xp)} EXP, +${fmt(gold)} gold`,'won');
   const lf=1+S.luk/250+MAPS[mi].mod*.05,dm=(1+S.luk/300)*(1+S.drop/100);
   const ec=(m.kind==='boss'?100:m.kind==='elite'?30:6)*dm,nd=m.kind==='boss'?2:1;
@@ -2022,12 +2068,14 @@ function lootLog(it){const r=it.pot?it.pot.rank:0,g=gradeOf(it.t),q=it.q||0,Q=QU
 function lose(){
   const m=B.m;G.rec.deaths++;B.clean=0;const regionBoss=m.kind==='boss'&&!m.enc;
   if(regionBoss){B.bossCd=BOSS_RETRY;HOOK.log(`🏳️ You fall back into <b>${esc(MAPS[G.map.cur].n)}</b> to train. Auto-boss waits ${BOSS_RETRY} wins; press <b>Fight boss</b> to try sooner.`,'sys');}
+  else if(m.enc==='trial'){B.trial=null;G.trialAt=Date.now()+3*60*1000;HOOK.log('🎖️ The trial was too much this time. Train a little and try again in 3 minutes.','sys');}
+  else if(m.enc==='dun'){B.dun=null;HOOK.log('🏛️ Defeated in the dungeon. Your key was not used.','sys');}
   else B.deathStreak++;
   HOOK.log(`☠️ You were defeated by ${esc(m.name)}. No rewards.`,'enemy');HOOK.vfx('die');
   if(m.enc==='rift'){G.rec.riftAt=G.rec.kills;HOOK.log('🌀 The Rift Tyrant withdraws into the rift. It will return.','boss');}
   B.amb=0;B.ambOn=false;B.pPsnT=0;
   B.m=null;B.p.mp=S.mpMax*.5;
-  if(G.opts.autoRetreat&&B.deathStreak>=3&&G.map.cur>0){HOOK.log(`You retreat to safer ground after ${B.deathStreak} defeats.`,'sys');G.map.cur--;B.deathStreak=0;HOOK.dirty('tab');HOOK.dirty('scene');}
+  if(G.opts.autoRetreat&&B.deathStreak>=3){const st=curStage();if(st>0){G.map.st[G.map.cur]=st-1;G.map.meter[G.map.cur]=0;HOOK.log(`You step back to stage ${stageName()} after ${B.deathStreak} defeats.`,'sys');B.deathStreak=0;HOOK.dirty('scene');}else if(G.map.cur>0){HOOK.log(`You retreat to safer ground after ${B.deathStreak} defeats.`,'sys');G.map.cur--;B.deathStreak=0;HOOK.dirty('tab');HOOK.dirty('scene');}}
 }
 function step(){
   if(!B.m){spawn();return ROUND_MS;}
@@ -2050,8 +2098,10 @@ function simulate(ms){
 function canRebirth(){return G.char.age>=20;}
 function rebirth(name,race,age,resetTree){
   if(!canRebirth())return false;if(resetTree)G.tree={start:null,alloc:[]};age=clamp(+age||10,10,17);
+  const ess=rebirthEssence();legState().ess+=ess;G.rec.essTotal=(G.rec.essTotal||0)+ess;
   G.char={name:name||G.char.name,race,age,ageMs:0,startAge:age,level:1,xp:0,base:baseFor(race,age),look:G.char.look||{hair:0}};
-  G.rebirths++;HOOK.log(`✨ <b>Rebirth #${G.rebirths}</b> — reborn as a ${race}, age ${age}. Skills, AP, gear and pets kept.`,'title');
+  G.rebirths++;HOOK.log(`✨ <b>Rebirth #${G.rebirths}</b>: reborn as a ${race}, age ${age}. Skills, AP, gear and pets kept. <b>+${ess} Legacy Essence</b> to spend in the Legacy tree.`,'title');
+  const hs=legLv('headstart')*5;if(hs){initBattle();recalc();const sv=HOOK.vfx;HOOK.vfx=()=>{};while(G.char.level<1+hs)gainXp(xpNeed(G.char.level)-G.char.xp);HOOK.vfx=sv;}
   initBattle();recalc();B.p.mp=S.mpMax;checkTitles();HOOK.dirty('all');return true;
 }
 function serialize(){G.lastSave=Date.now();return JSON.stringify(G);}
@@ -2086,7 +2136,7 @@ function migrate(g){
     const a=g.opts.autoSell||[];g.opts.autoQ=a[2]?4:a[1]?3:a[0]?2:0;g.opts.keepPot=a[2]?3:a[1]?2:2;}g.rec.maxLvl=Math.max(g.rec.maxLvl||0,g.char.level);SKILLS.forEach(s=>{if(g.skills[s.id]==null)g.skills[s.id]=0;});SLOTS.forEach(s=>{if(g.eq[s]===undefined)g.eq[s]=null;});
   return g;
 }
-function loadFrom(str){const g=JSON.parse(str);if(!g||!g.char||!g.skills)throw new Error('Not a Battle without End save.');G=migrate(g);treeState();if(G._treeReset){delete G._treeReset;setTimeout(()=>{try{HOOK.log('🌳 The <b>passive tree was rebuilt</b> with new class sectors, a Warden defense sector and new keystones. All your points were refunded for free.','title');HOOK.toast('Passive tree rebuilt: points refunded');}catch(e){}},1100);}if(G._dustGold){const n=G._dustGold;delete G._dustGold;setTimeout(()=>{try{HOOK.log(`💰 Spell Dust is gone: your old dust was converted into <b>${fmt(n)} gold</b>. Selling gear now pays gold only.`,'loot');HOOK.toast(`Old spell dust converted to ${fmt(n)} gold`);}catch(e){}},900);}initBattle();recalc();B.p.mp=S.mpMax;if(!G.shop.items.length)shopRefresh(true);return true;}
+function loadFrom(str){const g=JSON.parse(str);if(!g||!g.char||!g.skills)throw new Error('Not a Battle without End save.');G=migrate(g);migrateDepth(G);treeState();if(G._depthNew){delete G._depthNew;setTimeout(()=>{try{HOOK.log('🌟 <b>New:</b> every region now has 10 stages with auto-progress, plus Job Advancement, Growth Dungeons, Artifacts, Hero Power, companion sub-slots and the Legacy tree (Growth and Rebirth tabs).','title');}catch(e){}},1300);}if(G._treeReset){delete G._treeReset;setTimeout(()=>{try{HOOK.log('🌳 The <b>passive tree was rebuilt</b> with new class sectors, a Warden defense sector and new keystones. All your points were refunded for free.','title');HOOK.toast('Passive tree rebuilt: points refunded');}catch(e){}},1100);}if(G._dustGold){const n=G._dustGold;delete G._dustGold;setTimeout(()=>{try{HOOK.log(`💰 Spell Dust is gone: your old dust was converted into <b>${fmt(n)} gold</b>. Selling gear now pays gold only.`,'loot');HOOK.toast(`Old spell dust converted to ${fmt(n)} gold`);}catch(e){}},900);}initBattle();recalc();B.p.mp=S.mpMax;if(!G.shop.items.length)shopRefresh(true);return true;}
 function encodeSave(){return btoa(unescape(encodeURIComponent(serialize())));}
 function decodeSave(s){s=s.trim();if(s.startsWith('{'))return s;return decodeURIComponent(escape(atob(s)));}
 /* ================= PASSIVE TREE (Path-of-Exile style) =================
@@ -2404,6 +2454,163 @@ TITLES.push(
   T_('trendsetter','The Trendsetter','Frontier','Own 40 cosmetics',{luk:20,will:20,meso:15},()=>Object.keys(cosState().own).length>=40)
 );
 TITLES.forEach(t=>TITLE[t.id]=t);
+/* ================= DEPTH SYSTEMS =================
+   Stages inside regions, Job Advancement, Growth Dungeons, Artifacts, Hero Power,
+   companion sub-slots and the Legacy (rebirth) tree. */
+
+/* ---------- stages: 10 per region, ramping toward the next region ---------- */
+const STAGES=10;
+function stageKills(){return Math.max(4,8-legLv('stagefast'));}
+function stState(){if(!G.map.st)G.map.st={};if(!G.map.stMax)G.map.stMax={};}
+function curStage(mi){stState();mi=mi==null?G.map.cur:mi;return Math.min(STAGES-1,G.map.st[mi]||0);}
+function stageMax(mi){stState();return (G.map.bossWins[mi]||0)>0?STAGES-1:Math.min(STAGES-1,G.map.stMax[mi]||0);}
+function regionR(mi){const M=MAPS[mi];return M.r||M.cp/117;}
+/* monsters get tougher through a region's stages, about halfway to the next region by stage 10 */
+function stageFactor(mi,s){const r0=regionR(mi),nx=mi<MAPS.length-1?regionR(mi+1):r0*1.25;return Math.pow(nx/r0,0.5*s/(STAGES-1));}
+function bossReady(){return curStage()===STAGES-1&&meter()>=stageKills();}
+function stageName(mi,s){mi=mi==null?G.map.cur:mi;s=s==null?curStage(mi):s;return `${mi+1}-${s+1}`;}
+function setStage(s){s=+s;const mi=G.map.cur;if(s<0||s>stageMax(mi))return false;G.map.st[mi]=s;G.map.meter[mi]=0;B.m=null;B.deathStreak=0;
+  HOOK.log(`🚩 Stage <b>${stageName(mi,s)}</b>${s===STAGES-1?' (Region Boss stage)':''}.`,'sys');HOOK.dirty('tab');HOOK.dirty('battle');return true;}
+/* called after a normal kill: advance a stage when its kill count is done */
+function stageKill(){const mi=G.map.cur,s=curStage(mi),k=stageKills();
+  G.map.meter[mi]=Math.min(k,(G.map.meter[mi]||0)+1);
+  if(G.map.meter[mi]>=k&&s<STAGES-1){stState();G.map.stMax[mi]=Math.max(G.map.stMax[mi]||0,s+1);
+    if(G.opts.autoStage){G.map.st[mi]=s+1;G.map.meter[mi]=0;if(!G.opts.compactLog)HOOK.log(`🚩 Stage <b>${stageName(mi,s+1)}</b>${s+1===STAGES-1?': the Region Boss waits at the end.':''}`,'sys');HOOK.dirty('scene');}}}
+
+/* ---------- Job Advancement ---------- */
+const JOB_LV=[0,30,60,100];
+const JOBS={melee:['Warrior','Fighter','Crusader','Hero'],ranged:['Archer','Hunter','Ranger','Bowmaster'],magic:['Mage','Wizard','Sorcerer','Arch Mage'],
+  thief:['Thief','Assassin','Hermit','Night Lord'],spirit:['Monk','Disciple','Ki Master','Grandmaster']};
+const JOB_PERK={melee:{block:6},ranged:{eva:4},magic:{mres:12},thief:{crit:6},spirit:{dr:5}};
+const JOB_BONUS=[null,{fd:10,hpP:8},{fd:12,hpP:10,ied:6},{fd:15,hpP:12,critMul:12}];
+function jobTier(cls){if(!G.job)G.job={};return G.job[cls||(S?S.cls:'melee')]||0;}
+function jobName(cls,t){cls=cls||(S?S.cls:'melee');t=t==null?jobTier(cls):t;return JOBS[cls][t];}
+function jobStats(cls){const t=jobTier(cls),o={};for(let i=1;i<=t;i++)for(const k in JOB_BONUS[i])o[k]=(o[k]||0)+JOB_BONUS[i][k];
+  if(t>=3)for(const k in JOB_PERK[cls])o[k]=(o[k]||0)+JOB_PERK[cls][k];return o;}
+function canTrial(){const cls=S?S.cls:'melee',t=jobTier(cls);return t<3&&G.char.level>=JOB_LV[t+1];}
+function trialCooldown(){return Math.max(0,(G.trialAt||0)-Date.now());}
+function startTrial(){if(!canTrial()||trialCooldown()>0||B.dun||B.trial)return false;B.trial={cls:S.cls,tier:jobTier(S.cls)+1};B.m=null;HOOK.dirty('battle');return true;}
+function makeTrial(){const T=B.trial,m=makeMonster(G.map.cur,'boss');m.enc='trial';m.emp=false;m.hidden=false;m.mech=['slam'];
+  m.name=`Trial of the ${JOBS[T.cls][T.tier]}`;m.hp=m.hpMax=Math.round(m.hpMax*0.75);m.atkMin*=.9;m.atkMax*=.9;m.xp*=2;m.gold*=2;return m;}
+
+/* ---------- Growth Dungeons: daily keys, levels, Quick Clear ---------- */
+const DUNGEONS=[
+  {id:'gold',n:'Golden Vault',ic:'💰',d:'A treasure guardian made of coins.',sp:'Brown Fox',rw:'Gold'},
+  {id:'stone',n:'Artifact Mine',ic:'🪨',d:'Dig through living rock for Artifact Stones and relics.',sp:'Stone Sprite',rw:'Artifact Stones'},
+  {id:'honor',n:'Hall of Heroes',ic:'🏅',d:'Spar with echoes of old heroes for Honor (Hero Power).',sp:'Skeleton Warrior',rw:'Honor'},
+  {id:'forge',n:'Forge Depths',ic:'⚒️',d:'A molten golem guards scrolls, cubes and flames.',sp:'Fire Sprite',rw:'Enhancement items'}
+];
+const DUN_MAX=60;
+function dayKey(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function dunState(){if(!G.dun)G.dun={day:'',keys:{},lvl:{}};const D=G.dun,k=dayKey();
+  if(D.day!==k){D.day=k;for(const x of DUNGEONS)D.keys[x.id]=dunKeysMax();}return D;}
+function dunKeysMax(){return 3+legLv('keys');}
+function dunLevel(id){return dunState().lvl[id]||0;}
+function dunMap(L){return Math.min(MAPS.length-1,Math.floor((L-1)/3));}
+function dunReward(id,L){const mi=dunMap(L),ip=IP[Math.min(mi,MAXT)];
+  if(id==='gold')return {gold:Math.round(600*Math.pow(ip,1.4)*(1+L*.12))};
+  if(id==='stone')return {stones:4+Math.round(L*1.5),art:Math.min(30,4+L*.6)};
+  if(id==='honor')return {honor:8+L*3};
+  return {use:[['cubeM',1+Math.floor(L/6)],['flameP',1+Math.floor(L/8)],[L>=15?'potE':'potR',1+Math.floor(L/12)],L>=20?['cubeB',1+Math.floor(L/15)]:null,L>=30?['hammer',1]:null].filter(Boolean)};}
+function dunRewardTxt(r){const a=[];if(r.gold)a.push(`${fmt(r.gold)} gold`);if(r.stones)a.push(`${r.stones} Artifact Stones${r.art?` (+${f0(r.art)}% relic)`:''}`);if(r.honor)a.push(`${r.honor} Honor`);
+  if(r.use)a.push(r.use.map(([k,n])=>`${n}× ${useName(k)}`).join(', '));return a.join(' · ');}
+function giveDunReward(id,L){const r=dunReward(id,L),lb=1+legLv('honor')*.1;if(r.stones)r.stones=Math.round(r.stones*lb);if(r.honor)r.honor=Math.round(r.honor*lb);if(r.gold)G.gold+=r.gold;if(r.stones)G.stones=(G.stones||0)+r.stones;if(r.honor)G.honor=(G.honor||0)+r.honor;
+  if(r.use)r.use.forEach(([k,n])=>addUse(k,n));let relic=null;if(r.art&&chance(r.art))relic=grantArtifact();return {r,relic};}
+function enterDungeon(id,L){const D=dunState();L=+L;if(!D.keys[id]||L>dunLevel(id)+1||L<1||B.trial||B.dun)return false;B.dun={id,L};B.m=null;HOOK.dirty('battle');return true;}
+function quickClear(id){const D=dunState(),L=dunLevel(id);if(!L||!D.keys[id])return null;D.keys[id]--;const g=giveDunReward(id,L);G.rec.dunClears=(G.rec.dunClears||0)+1;return g;}
+function makeDunMon(){const {id,L}=B.dun,Dg=DUNGEONS.find(x=>x.id===id),mi=dunMap(L);const m=makeMonster(mi,'elite');
+  const k=Math.pow(1.06,(L-1)%3);m.kind='boss';m.enc='dun';m.aff=null;m.mech=L>=10?['slam']:[];m.hp=m.hpMax=Math.round(m.hpMax*2.6*k);m.atkMin*=1.05*k;m.atkMax*=1.05*k;
+  m.name=`${Dg.n} Guardian · Lv ${L}`;m.sp=Dg.sp;m.art=null;m.xp=Math.round(m.xp*3);m.gold=Math.round(m.gold*2);return m;}
+
+/* ---------- Artifacts ---------- */
+const ARTS=[
+  {id:'starrock',n:'Star Rock',ic:'☄️',d:l=>`+${f0(20+l*1.6)}% Boss Damage, but you take 10% more damage.`,st:l=>({boss:20+l*1.6})},
+  {id:'candle',n:'Ancient Candle',ic:'🕯️',d:l=>`+${f0(25+l*2)}% Final Damage for the first 5 turns of every fight.`,st:()=>({})},
+  {id:'icysoul',n:'Icy Soul Rock',ic:'🧊',d:l=>`Critical hits deal +${f0(15+l*1.5)}% more damage while MP is above 75%.`,st:()=>({})},
+  {id:'bottle',n:'Bottle of Emotion',ic:'🍶',d:l=>`+${f1(6+l*.5)}% Ignore DEF.`,st:l=>({ied:6+l*.5})},
+  {id:'squashy',n:'Squashy Ring',ic:'💍',d:l=>`+${f0(5+l*.5)}% Max HP and ${f1(2+l*.12)}% less damage taken.`,st:l=>({hpP:5+l*.5,dr:2+l*.12})},
+  {id:'horn',n:"Hunter's Horn",ic:'📯',d:l=>`+${f0(12+l*1.2)}% damage to normal monsters.`,st:l=>({nmd:12+l*1.2})},
+  {id:'crown',n:"Conqueror's Crown",ic:'👑',d:l=>`+${f1(3+l*.3)}% Final Damage.`,st:l=>({fd:3+l*.3})},
+  {id:'lamp',n:'Genie Lamp',ic:'🪔',d:l=>`+${f0(10+l)}% gold and +${f0(4+l*.4)}% drop rate.`,st:l=>({meso:10+l,drop:4+l*.4})},
+  {id:'tome',n:"Sage's Tome",ic:'📖',d:l=>`+${f0(6+l*.6)}% EXP.`,st:l=>({xp:6+l*.6})},
+  {id:'heart',n:'Dragon Heart',ic:'❤️‍🔥',d:l=>`Heal ${f1(.6+l*.05)}% of Max HP every turn.`,st:l=>({regen:.6+l*.05})},
+  {id:'hourglass',n:'Sands of Haste',ic:'⏳',d:l=>`+${f0(6+l*.5)}% attack skill trigger chance.`,st:l=>({trigAtk:6+l*.5})},
+  {id:'mirror',n:'Silver Mirror',ic:'🪞',d:l=>`+${f0(4+l*.4)}% Critical Rate and +${f0(8+l*.8)}% Critical Damage.`,st:l=>({crit:4+l*.4,critMul:8+l*.8})}
+];
+const ART_MAX=50;
+function artState(){if(!G.art)G.art={own:{},eq:[]};return G.art;}
+function artSlots(){return 3+legLv('artslot');}
+function artLv(id){return artState().own[id]||0;}
+function artCost(l){return Math.round(6+l*4+Math.pow(l,1.6));}
+function grantArtifact(){const A=artState(),pool=ARTS.filter(a=>!A.own[a.id]);
+  if(!pool.length){G.stones=(G.stones||0)+30;return {dup:true};}const a=pick(pool);A.own[a.id]=1;if(A.eq.length<artSlots())A.eq.push(a.id);
+  HOOK.log(`🏺 New artifact: <b>${a.ic} ${a.n}</b>! ${a.d(1)}`,'title');HOOK.toast(`New artifact: ${a.n}`);return a;}
+function artOn(id){return artState().eq.includes(id)?artLv(id):0;}
+function artStats(){const A=artState(),o={};for(const id of A.eq){const a=ARTS.find(x=>x.id===id);if(!a)continue;const s=a.st(A.own[id]||1);for(const k in s)o[k]=(o[k]||0)+s[k];}return o;}
+
+/* ---------- Hero Power: six rollable lines on two pages ---------- */
+const HP_GRADES=[['Normal','#b9bec8',50],['Rare','#4aa8ff',28],['Epic','#b46cff',14],['Unique','#ffb020',6],['Legendary','#5fd068',1.8],['Mythic','#ff4a5a',.2]];
+const HP_LINES={attP:['Attack Power %',[2,4,6,9,12,15]],mattP:['Magic Attack %',[2,4,6,9,12,15]],allStat:['All Stats %',[1,2,3,5,7,9]],crit:['Critical Rate',[1,2,3,4,6,8]],
+  critMul:['Critical Damage',[2,4,6,9,12,16]],boss:['Boss Damage',[4,8,12,18,24,30]],nmd:['Normal Monster Damage',[4,8,12,18,24,30]],ied:['Ignore DEF',[3,5,8,11,14,18]],
+  dmg:['Damage',[2,4,6,9,12,15]],hpP:['Max HP',[3,5,8,11,14,18]],dr:['Less Damage Taken',[1,2,3,4,5,6]],eva:['Dodge',[.5,1,1.5,2,3,4]],fd:['Final Damage',[0,0,1,2,3,5]],
+  drop:['Drop Rate',[2,4,6,9,12,15]],meso:['Gold Gained',[2,4,6,9,12,15]]};
+function hpState(){if(!G.hpw)G.hpw={page:0,pages:[[],[]]};return G.hpw;}
+function hpSlots(){return Math.min(6,1+Math.floor(G.rec.maxLvl/25));}
+function hpRollLine(){let g=wpick(HP_GRADES.map(x=>x[2]));let k;do{k=pick(Object.keys(HP_LINES));}while(HP_LINES[k][1][g]<=0);return {k,g,v:HP_LINES[k][1][g],lock:false};}
+function hpCost(){const P=hpState().pages[hpState().page];return 10+P.filter(l=>l&&l.lock).length*12;}
+function hpReroll(){const H=hpState(),P=H.pages[H.page],c=hpCost();if((G.honor||0)<c)return false;G.honor-=c;
+  for(let i=0;i<hpSlots();i++){if(P[i]&&P[i].lock)continue;P[i]=hpRollLine();}recalc();return true;}
+function hpStats(){const H=hpState(),P=H.pages[H.page]||[],o={};for(let i=0;i<hpSlots();i++){const l=P[i];if(!l)continue;o[l.k]=(o[l.k]||0)+l.v;}return o;}
+
+/* ---------- companion sub-slots: extra pets give passive bonuses ---------- */
+const SUB_BONUS={beast:{crit:2,critMul:6},warrior:{attP:4,mattP:4},protector:{hpP:6,dr:1.5},archer:{boss:6,ied:3},mage:{nmd:6,mattP:3}};
+const SUB_LV=[1,60,120];
+function subSlots(){return SUB_LV.filter(l=>G.rec.maxLvl>=l).length+legLv('subpet');}
+function subPets(){if(!G.subPets)G.subPets=[];G.subPets=G.subPets.filter(id=>id!==G.activePet&&G.pets.some(p=>p.id===id)).slice(0,subSlots());return G.subPets;}
+function subBonus(p){const A=SPECIES[p.sp].arch,b=SUB_BONUS[A]||{},k=(0.4+p.lvl/100*0.6)*(p.q||1)*(p.boss?1.3:1),o={};for(const x in b)o[x]=Math.round(b[x]*k*10)/10;return o;}
+function toggleSub(id){id=+id;const L=subPets();if(L.includes(id))G.subPets=L.filter(x=>x!==id);else{if(id===G.activePet)return 'active';if(L.length>=subSlots())return 'full';G.subPets=[...L,id];}recalc();HOOK.dirty('tab');return 'ok';}
+function subStats(){const o={};for(const id of subPets()){const p=G.pets.find(x=>x.id===id);if(!p)continue;const b=subBonus(p);for(const k in b)o[k]=(o[k]||0)+b[k];}return o;}
+
+/* ---------- Legacy tree: rebirth currency buys permanent upgrades ---------- */
+const LEGACY=[
+  {id:'might',n:'Ancestral Might',ic:'⚔️',row:0,max:10,c:3,d:l=>`+${l*2}% Final Damage`,st:l=>({fd:l*2})},
+  {id:'fortune',n:"Fortune's Favor",ic:'💰',row:0,max:10,c:2,d:l=>`+${l*6}% gold`,st:l=>({meso:l*6})},
+  {id:'study',n:'Quick Study',ic:'📘',row:0,max:10,c:2,d:l=>`+${l*6}% EXP`,st:l=>({xp:l*6})},
+  {id:'hardy',n:'Hardy Bloodline',ic:'❤️',row:0,max:10,c:3,d:l=>`+${l*3}% Max HP`,st:l=>({hpP:l*3})},
+  {id:'headstart',n:'Head Start',ic:'🚀',row:1,need:15,max:10,c:5,d:l=>`Start each rebirth at level ${1+l*5}`},
+  {id:'keys',n:'Keymaster',ic:'🗝️',row:1,need:15,max:3,c:12,d:l=>`+${l} Growth Dungeon key${l===1?'':'s'} per day`},
+  {id:'stagefast',n:'Trailblazer',ic:'🚩',row:1,need:15,max:3,c:10,d:l=>`Stages need ${l} fewer kill${l===1?'':'s'}`},
+  {id:'artslot',n:'Collector',ic:'🏺',row:1,need:15,max:2,c:20,d:l=>`+${l} artifact slot${l===1?'':'s'}`},
+  {id:'treasure',n:'Treasure Sense',ic:'💎',row:2,need:50,max:10,c:6,d:l=>`+${l*4}% drop rate`,st:l=>({drop:l*4})},
+  {id:'slayer',n:'Bossbane',ic:'👹',row:2,need:50,max:10,c:6,d:l=>`+${l*5}% Boss Damage`,st:l=>({boss:l*5})},
+  {id:'subpet',n:'Pack Bond',ic:'🐾',row:2,need:50,max:2,c:25,d:l=>`+${l} companion sub-slot${l===1?'':'s'}`},
+  {id:'honor',n:'Hero Lineage',ic:'🏅',row:2,need:50,max:10,c:6,d:l=>`+${l*10}% Honor and Artifact Stones from dungeons`},
+  {id:'mythic',n:'Mythic Blood',ic:'🩸',row:3,need:140,max:5,c:30,d:l=>`+${l*5}% Final Damage and +${l*4}% Max HP`,st:l=>({fd:l*5,hpP:l*4})},
+  {id:'eternal',n:'Eternal Stride',ic:'♾️',row:3,need:140,max:5,c:30,d:l=>`+${l*2}% all stats and +${l*2}% damage`,st:l=>({allStat:l*2,dmg:l*2})}
+];
+const LEG_ROWS=['Roots','Trunk','Branches','Crown'];
+function legState(){if(!G.leg)G.leg={ess:0,spent:0,lv:{}};return G.leg;}
+function legLv(id){return G&&G.leg?G.leg.lv[id]||0:0;}
+function legCost(n){const l=legLv(n.id);return Math.round(n.c*Math.pow(1.35,l));}
+function legOpen(n){return (legState().spent||0)>=(n.need||0);}
+function legBuy(id){const L=legState(),n=LEGACY.find(x=>x.id===id);if(!n||!legOpen(n)||legLv(id)>=n.max)return false;const c=legCost(n);if(L.ess<c)return false;
+  L.ess-=c;L.spent+=c;L.lv[id]=legLv(id)+1;recalc();HOOK.dirty('tab');return true;}
+function legStats(){const o={};for(const n of LEGACY){const l=legLv(n.id);if(!l||!n.st)continue;const s=n.st(l);for(const k in s)o[k]=(o[k]||0)+s[k];}return o;}
+/* essence earned by a rebirth grows with how far this life went */
+function rebirthEssence(){const lv=G.char.level,reg=G.map.unlocked;return Math.max(1,Math.floor(Math.pow(lv/10,1.5)+reg*2+Math.pow(reg,1.35)+(G.rec.bosses||0)*0.05));}
+
+/* ---------- combined bonus for computeStats ---------- */
+function extStats(cls){const parts=[jobStats(cls),artStats(),hpStats(),subStats(),legStats()],o={};
+  for(const p of parts)for(const k in p){if(k==='ied'){(o.iedList=o.iedList||[]).push(p[k]);continue;}o[k]=(o[k]||0)+p[k];}return o;}
+
+/* ---------- save upgrade ---------- */
+function migrateDepth(g){
+  if(!g.depth1){g.depth1=1;g.map.st=g.map.st||{};g.map.stMax=g.map.stMax||{};
+    for(let i=0;i<=g.map.unlocked;i++)if((g.map.bossWins[i]||0)>0)g.map.stMax[i]=STAGES-1;
+    g.map.st[g.map.cur]=(g.map.bossWins[g.map.cur]||0)>0?STAGES-1:0;g.map.meter[g.map.cur]=0;
+    g.opts.autoStage=true;g.opts.autoAdvance=true;
+    g.leg=g.leg||{ess:(g.rebirths||0)*6,spent:0,lv:{}};g._depthNew=1;}
+  return g;}
 
 </script>
 <script>
@@ -3418,7 +3625,7 @@ return {heroAnim,heroBackSVG,HERO_ARCH,LOOK,normLook,icon,itemIcon,useIcon,miscI
 /* ================= UI ================= */
 const $=id=>document.getElementById(id);
 const UI={tab:'skills',skTree:'combat',invTab:'equip',sort:'new',d:{all:1},lastTab:0,lastHdr:0,loot:[],rb:{race:'Giant',age:10,name:''},cr:{race:'Giant',age:10,name:'',look:null},salon:null,enc:null,heroKey:'',monKey:'',sceneKey:'',tipEl:null,bulk:{on:false,sel:new Set()},inv:{cat:'all',q:0,up:false,nw:false}};
-const TABS=[['skills','Skills'],['tree','Passive Tree'],['equip','Equipment'],['inv','Inventory'],['shop','Shop'],['pets','Pets'],['titles','Titles'],['map','World Map'],['bounty','Bounties'],['rebirth','Rebirth'],['options','System']];
+const TABS=[['skills','Skills'],['tree','Passive Tree'],['equip','Equipment'],['inv','Inventory'],['shop','Shop'],['pets','Pets'],['titles','Titles'],['map','World Map'],['growth','Growth'],['bounty','Bounties'],['rebirth','Rebirth'],['options','System']];
 const AUTO_TABS=new Set(['skills','equip','inv','shop','pets','titles','map']);
 const fmtTime=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;return h?`${h}h ${m}m`:`${m}:${String(ss).padStart(2,'0')}`;};
 const pct=(a,b)=>b>0?clamp(a/b*100,0,100):0;
@@ -3464,7 +3671,7 @@ setInterval(()=>{if(!HA.act)return;
   else if(haLive()&&!HA.tm&&!HA.hold)haPlay(haBase());},350);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&HA.act)haPlay(haBase());});
 const FLASH_T={};const flash=(id,c)=>{if(id==='heroBox'&&HA_OF[c])haPlay(HA_OF[c]);const e=$(id);if(!e)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c);const k=id+c;clearTimeout(FLASH_T[k]);FLASH_T[k]=setTimeout(()=>e.classList.remove(c),c==='dead'||c==='lvl'?1350:c==='die'?700:c==='hurt'?460:c==='a-guard'?640:c==='a-smash'?580:520);};
-function fxEl(cls,html,host,style){const h=$(host||'vfx');if(!h)return null;const e=document.createElement('div');e.className='fx '+cls;if(html)e.innerHTML=html;if(style)Object.assign(e.style,style);h.appendChild(e);setTimeout(()=>e.remove(),1600);return e;}
+function fxEl(cls,html,host,style){const h=$(host||'vfx');if(!h||h.childElementCount>40)return null;const e=document.createElement('div');e.className='fx '+cls;if(html)e.innerHTML=html;if(style)Object.assign(e.style,style);h.appendChild(e);setTimeout(()=>e.remove(),1600);return e;}
 const BOLT='<svg viewBox="0 0 40 200"><path d="M22 0 L8 80 L20 80 L6 200 L34 70 L20 70 L32 0 Z" fill="#fff8a0" stroke="#ffd020" stroke-width="3"/></svg>';
 const CIRCLE='<svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="36"/><path d="M50 4 L90 72 L10 72 Z M50 96 L10 28 L90 28 Z"/></g></svg>';
 const SLASH='<svg viewBox="0 0 100 100"><path d="M10 80 Q50 -10 92 30 Q52 8 14 86 Z" fill="#fff" opacity=".95"/><path d="M18 84 Q56 10 90 38" fill="none" stroke="#9fe0ff" stroke-width="3" opacity=".8"/></svg>';
@@ -3497,7 +3704,7 @@ function prjShape(kind,L,sc){const k=sc;
    <path d="M${1*k} 0 L${-9*k} ${-4.6*k} L${-6.5*k} 0 L${-9*k} ${4.6*k} Z" fill="${L.head}" stroke="#4a4f5a" stroke-width="${.7*k}"/>
    <path d="M${-len+12*k} 0 L${-len+2*k} ${-6*k} L${-len-5*k} ${-6*k} L${-len+2*k} 0 L${-len-5*k} ${6*k} L${-len+2*k} ${6*k} Z" fill="${L.fl}" stroke="${L.flS}" stroke-width="${.7*k}"/>`;}
 /* one shot. o: {kind, look, from, to, dur, arc, delay, wob, onHit, stick, drip, spark, scale} */
-function fireShot(o){const host=$('vfx');if(!host||PRJ.live>24)return;
+function fireShot(o){const host=$('vfx');if(!host||PRJ.live>24||host.childElementCount>40)return;
   const W=host.clientWidth,H=host.clientHeight,L=PRJ_LOOK[o.look]||PRJ_LOOK.arrow,sc=o.scale||1;
   const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','prjsvg');sv.setAttribute('width',W);sv.setAttribute('height',H);sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
   const filt=L.glow?`filter:drop-shadow(0 0 ${4*sc}px ${L.glow}) drop-shadow(0 0 ${9*sc}px ${L.glow}88)`:'';
@@ -3605,7 +3812,7 @@ function renderHero(){const k=heroKey();if(k===UI.heroKey)return;UI.heroKey=k;if
 function updateStage(){
   setScene();renderHero();
   const M=MAPS[G.map.cur],m=B.m,mt=meter();
-  $('meterBar').style.width=pct(mt,BOSS_KILLS)+'%';$('meterTxt').textContent=mt>=BOSS_KILLS?`👑 ${M.boss.n} is ready!`:`Region Boss ${mt}/${BOSS_KILLS}`;
+  {const sk=stageKills(),st=curStage();$('meterBar').style.width=(B.dun||B.trial?100:pct(mt,sk))+'%';$('meterTxt').textContent=B.dun?`🏛️ Growth Dungeon`:B.trial?`🎖️ Job Advancement Trial`:st===STAGES-1?(mt>=sk?`Stage ${stageName()} · 👑 ${M.boss.n} is ready!`:`Stage ${stageName()} · Boss in ${sk-mt}`):`Stage ${stageName()} · ${mt}/${sk}`;}
   $('heroTag').innerHTML=`${esc(G.char.name)}`;
   const mb=$('monBox');
   if(m){
@@ -3629,10 +3836,10 @@ function updateLoot(){
 
 /* ---------- top & status bars ---------- */
 function renderTop(){
-  $('mapBanner').innerHTML=`<span class="reg">${G.map.cur+1}</span><b>${MAPS[G.map.cur].n}</b><small>avg CP ${fmt(MAPS[G.map.cur].cp)} · your CP ${fmt(CP)}</small>`;
+  $('mapBanner').innerHTML=`<span class="reg">${G.map.cur+1}</span><b>${MAPS[G.map.cur].n} <em class="stg">${stageName()}</em></b><small>avg CP ${fmt(MAPS[G.map.cur].cp)} · your CP ${fmt(CP)}</small>`;
   const o=G.opts,mt=meter();
   const inBoss=B.m&&B.m.kind==='boss',cd=B.bossCd>0,manual=!o.autoBoss||cd;
-  $('ctrls').innerHTML=(inBoss?`<button class="mbtn hot" data-a="retreat" title="Leave this fight and keep grinding here">🏳️ <span class="lbl">Retreat</span></button>`:`<button class="mbtn ${mt>=BOSS_KILLS&&manual?'hot':''}" data-a="boss" ${mt<BOSS_KILLS||!manual?'disabled':''} title="${cd?`Training: auto-boss resumes in ${B.bossCd} wins`:''}">👑 <span class="lbl">${manual?(cd?`Fight boss (${B.bossCd})`:'Fight boss'):'Auto boss'}</span></button>`)+`
+  $('ctrls').innerHTML=(inBoss?`<button class="mbtn hot" data-a="retreat" title="Leave this fight and keep grinding here">🏳️ <span class="lbl">Retreat</span></button>`:`<button class="mbtn ${bossReady()&&manual?'hot':''}" data-a="boss" ${!bossReady()||!manual?'disabled':''} title="${cd?`Training: auto-boss resumes in ${B.bossCd} wins`:''}">👑 <span class="lbl">${manual?(cd?`Fight boss (${B.bossCd})`:'Fight boss'):'Auto boss'}</span></button>`)+`
     <button class="mbtn ${o.paused?'hot':''}" data-a="pause">${o.paused?'▶<span class="lbl"> Resume</span>':'❚❚<span class="lbl"> Pause</span>'}</button>
     ${[1,2,4].map(s=>`<button class="mbtn sm ${o.speed===s?'on':''}" data-a="speed" data-v="${s}">${s}×</button>`).join('')}`;
 }
@@ -3648,7 +3855,7 @@ function renderStatus(){
 
 /* ---------- left: character window ---------- */
 function renderLeft(){
-  const cls=CLASS_NAME[S.cls]||'Adventurer',mag=S.cls==='magic';
+  const cls=jobName(S.cls)||CLASS_NAME[S.cls]||'Adventurer',mag=S.cls==='magic';
   const row=(k,v,cl='')=>`<div class="sr ${cl}"><span>${k}</span><b>${v}</b></div>`;
   const main=mag?'int':S.main;
   const p=activePet();
@@ -3740,7 +3947,7 @@ document.addEventListener('mousemove',e=>{const t=$('tip');if(!t.hidden&&e.targe
 
 /* ---------- tabs ---------- */
 function renderTabs(){renderMNav();const dot=G.ap>0&&SKILLS.some(s=>skillUnlocked(s)&&rankCost(s.id)!=null&&rankCost(s.id)<=G.ap);$('tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab ${UI.tab===k?'on':''}" data-a="tab" data-v="${k}">${n}${(k==='skills'&&dot)||(k==='rebirth'&&canRebirth())||(k==='tree'&&treeFree()>0)||(k==='bounty'&&bountyReady())?'<i class="dot"></i>':''}</button>`).join('');}
-function renderTab(){const b=$('tabBody'),st=b.scrollTop;const fn={skills:tabSkills,tree:tabTree,equip:tabEquip,inv:tabInv,shop:tabShop,pets:tabPets,titles:tabTitles,map:tabMap,bounty:tabBounty,rebirth:tabRebirth,options:tabOptions}[UI.tab];b.innerHTML=fn();b.scrollTop=st;renderTabs();if(UI.tab==='tree')treeApplyFind();}
+function renderTab(){const b=$('tabBody'),st=b.scrollTop;const fn={skills:tabSkills,tree:tabTree,equip:tabEquip,inv:tabInv,shop:tabShop,pets:tabPets,titles:tabTitles,map:tabMap,bounty:tabBounty,growth:tabGrowth,rebirth:tabRebirth,options:tabOptions}[UI.tab];b.innerHTML=fn();b.scrollTop=st;renderTabs();if(UI.tab==='tree')treeApplyFind();}
 function tabSkills(){
   const trees=[['combat','⚔️ Warrior'],['archery','🏹 Archer'],['shadow','🥷 Thief'],['spirit','☯️ Monk'],['magic','🔮 Mage'],['passive','Passive']];
   const myTree={melee:'combat',ranged:'archery',magic:'magic',thief:'shadow',spirit:'spirit'}[S?S.cls:'melee'];if(!UI.skTree||UI._skCls!==(S&&S.cls)){UI.skTree=myTree;UI._skCls=S&&S.cls;}
@@ -3782,15 +3989,17 @@ function qsSafe(it){const k=qsKeep();if(it.locked)return false;if(k.set&&it.set)
   if(k.up&&upScore(it)>0.5){const sl=TYPES[it.type].slot;let best=0;for(const b of G.bag)if(TYPES[b.type].slot===sl&&b!==it){const v=upScore(b);if(v>best)best=v;}if(upScore(it)>=best)return false;}return true;}
 function qsSum(pred){let n=0,g=0;for(const it of G.bag)if(qsSafe(it)&&pred(it)){n++;g+=itemValue(it);}return {n,g};}
 const QS_PRED={};
-function qsBtn(key,label,pred,cls){QS_PRED[key]=pred;const r=qsSum(pred),armed=UI.qsArm===key;
-  return `<button class="qsb ${cls||''} ${armed?'armed':''}" data-a="qsell" data-v="${key}" ${r.n?'':'disabled'}><b>${armed?`Tap again to sell ${r.n}`:label}</b><small>${r.n?`${r.n} item${r.n>1?'s':''} · ${fmt(r.g)} gold`:'nothing to sell'}</small></button>`;}
+const QS_LBL={};
+function qsBtn(key,label,pred,cls){QS_PRED[key]=pred;QS_LBL[key]=label.replace(/<[^>]+>/g,'');const r=qsSum(pred),armed=UI.qsArm===key;
+  return `<button class="qsb ${cls||''} ${armed?'armed':''}" data-a="qsell" data-v="${key}" ${r.n?'':'disabled'}><b>${armed?`✔ Selected`:label}</b><small>${r.n?`${r.n} item${r.n>1?'s':''} · ${fmt(r.g)} gold`:'nothing to sell'}</small></button>`;}
 function quickSellPanel(){const k=qsKeep(),tiers=[...new Set(G.bag.map(it=>it.t))].sort((a,b)=>a-b),qs=[...new Set(G.bag.map(it=>it.q||0))].sort((a,b)=>a-b),cur=G.map.cur;
   const cls=S?S.cls:'melee';
-  let h=`<div class="qspanel"><div class="qshead"><b>💰 Quick sell</b><span class="dim small">Each button shows what it sells. Tap twice to confirm.</span><span class="spacer"></span><button class="mbtn xs" data-a="qsopen">✕ Close</button></div>`;
+  let h=`<div class="qspanel"><div class="qshead"><b>💰 Quick sell</b><span class="dim small">Pick what to sell, then press ✔ Sell now.</span><span class="spacer"></span><button class="mbtn xs" data-a="qsopen">✕ Close</button></div><!--QSC-->`;
   h+=`<div class="qsgrp"><div class="qslbl">By quality: sell everything below</div><div class="qsrow">${QUAL.slice(1,8).filter((q,i)=>qs.some(x=>x<=i)).map((q,i0)=>{const i=QUAL.indexOf(q);return qsBtn('q'+i,`<span style="color:${q.c}">Below ${q.n}</span>`,it=>(it.q||0)<i);}).join('')}</div></div>`;
   h+=`<div class="qsgrp"><div class="qslbl">By tier: sell everything below</div><div class="qsrow">${tiers.slice(1).map(t=>qsBtn('t'+t,`Below T${t+1}${t===cur?' <i class="here">your region</i>':''}`,it=>it.t<t)).join('')||'<span class="dim small">All your gear is the same tier.</span>'}</div></div>`;
   h+=`<div class="qsgrp"><div class="qslbl">Only one tier</div><div class="qsrow">${tiers.map(t=>qsBtn('o'+t,`Tier ${t+1} only`,it=>it.t===t,'sm')).join('')}</div></div>`;
   h+=`<div class="qsgrp"><div class="qslbl">Smart picks</div><div class="qsrow">${qsBtn('worse','Weaker than what I wear',it=>upScore(it)<=0)}${qsBtn('offcls',`Not for a ${CLASS_NAME[cls]}`,it=>{const T=TYPES[it.type];return (T.slot==='weapon'||T.slot==='secondary')&&T.cls&&T.cls!==cls;})}${qsBtn('nopot','No potential',it=>!it.pot)}${qsBtn('all','Everything unprotected',it=>true,'warn')}</div></div>`;
+  if(UI.qsArm&&QS_PRED[UI.qsArm]){const r=qsSum(QS_PRED[UI.qsArm]);const bar=`<div class="qsconfirm">${r.n?`<span>Sell <b>${r.n} item${r.n>1?'s':''}</b> for <b>${fmt(r.g)} gold</b><small>${esc(QS_LBL[UI.qsArm]||'')}</small></span><button class="mbtn green" data-a="qsgo">✔ Sell now</button>`:'<span>Nothing left to sell for that choice.</span>'}<button class="mbtn" data-a="qscancel">Cancel</button></div>`;h=h.replace('<!--QSC-->',bar);}
   h+=`<div class="qsgrp keep"><div class="qslbl">Always protect</div><div class="qsrow">${[['set','Set items'],['pow','Items with powers ✦'],['myth','Mythic+ quality'],['pot','Unique+ potential'],['star','10★ or more'],['up','My best upgrade per slot']].map(([kk,l])=>`<label class="qsk"><input type="checkbox" data-a="qskeep" data-v="${kk}" ${k[kk]?'checked':''}><span>${l}</span></label>`).join('')}<span class="dim small">Locked items are never sold.</span></div></div></div>`;
   return h;}
 function bulkBar(){const its=bulkSelItems(),g=its.reduce((a,it)=>a+itemValue(it),0);
@@ -3876,10 +4085,11 @@ function tabShop(){
 }
 function tabPets(){
   let h=`<div class="tabhead"><div>Pets ${G.pets.length}/${G.petMax}</div></div><p class="hint">Capture pets from monsters (rare) and Region Bosses (12%). A pet's damage and HP are a share of yours, so pets stay useful as you grow. It levels from 60% of your EXP.</p>`;
+  {const sp=subPets(),ns=subSlots();h+=`<div class="subbox"><b>🐾 Companion sub-slots ${sp.length}/${ns}</b><span class="dim small"> Sub pets don't fight but give a passive bonus by type (beast: crit, warrior: attack, protector: HP and toughness, archer: boss damage and ignore DEF, mage: normal monster damage). Slots open at level ${SUB_LV.join(', ')}.</span><div class="subl">${sp.map(id=>{const p=G.pets.find(x=>x.id===id);return p?`<span class="pill">${esc(p.name)}: ${Object.entries(subBonus(p)).map(([k,v])=>statLine(k,v)).join(', ')}</span>`:'';}).join('')||'<span class="dim small">Press ＋ Sub on a pet below.</span>'}</div></div>`;}
   if(!G.pets.length)h+='<p class="dim">No pets yet. Luck raises the capture chance.</p>';
   for(const p of G.pets.slice().sort((a,b)=>(b.id===G.activePet)-(a.id===G.activePet)||b.lvl-a.lvl)){const s=petStats(p),on=G.activePet===p.id;
     h+=`<div class="petcard ${on?'on':''}"><div class="pa">${ART.petSVG(p.sp)}</div><div class="pm"><b>${esc(p.name)}</b> <span class="dim">Lv ${p.lvl}${p.boss?' · Royal':''} · ${MAPS[p.mi].n}</span>${bar('exp',p.xp,petNeed(p.lvl),p.lvl>=100?'MAX':null)}<div class="small">Damage ${f0(s.pct)}% of yours · HP ${fmt(s.hp)} · Prot ${f0(s.prot)}%</div><div>${p.skills.map(x=>`<span class="pill" title="${PET_SKILLS[x.id].d(x.t)}">${PET_SKILLS[x.id].n}${x.t===2?' II':''}</span>`).join('')}</div></div>
-     <div class="pb"><button class="mbtn xs ${on?'on':''}" data-a="setpet" data-v="${p.id}">${on?'Active':'Summon'}</button><button class="mbtn xs red" data-a="relpet" data-v="${p.id}">Release</button></div></div>`;}
+     <div class="pb"><button class="mbtn xs ${on?'on':''}" data-a="setpet" data-v="${p.id}">${on?'Active':'Summon'}</button>${on?'':`<button class="mbtn xs ${subPets().includes(p.id)?'green':''}" data-a="subpet" data-v="${p.id}" title="${Object.entries(subBonus(p)).map(([k,v])=>statLine(k,v)).join(', ')}">${subPets().includes(p.id)?'✓ Sub':'＋ Sub'}</button>`}<button class="mbtn xs red" data-a="relpet" data-v="${p.id}">Release</button></div></div>`;}
   return h;
 }
 function tabTitles(){
@@ -4017,11 +4227,14 @@ function tabBounty(){const B0=bountyState(),free=Date.now()>=(B0.reroll||0);
       <div class="brew">${img(ART.miscIcon('coin'),'px')}${fmt(r.gold)} <span class="useitem">${r.n}× ${esc(useName(r.use))}</span>${r.cos?' <span style="color:#c77dff">+ 🎀 cosmetic</span>':''}</div>
       <div class="btnrow">${ok?`<button class="mbtn green" data-a="bclaim" data-v="${i}">Claim reward</button>`:`<button class="mbtn xs" data-a="breroll" data-v="${i}" ${free||G.gold>=rerollCost()?'':'disabled'}>🔄 ${free?'Reroll (free)':'Reroll '+fmt(rerollCost())+'g'}</button>`}</div></div>`;});
   return h+`</div><p class="small dim">One free reroll every 30 minutes. Turn on Auto-claim in System to cash in bounties automatically.</p>`;}
+function stagePicker(){const mi=G.map.cur,cur=curStage(mi),mx=stageMax(mi);
+  return `<div class="stgbox"><div class="stgh"><b>${MAPS[mi].n}</b> <span class="dim small">Stage ${stageName()} · ${G.opts.autoStage?'auto-progress on':'auto-progress off'}</span></div><div class="stgrow">${Array.from({length:STAGES},(_,s)=>{const lock=s>mx,on=s===cur,boss=s===STAGES-1;
+    return `<button class="stgb ${on?'on':''} ${lock?'lock':''} ${boss?'boss':''}" data-a="stage" data-v="${s}" ${lock?'disabled':''}>${boss?'👑':s+1}</button>`;}).join('')}</div><div class="dim small">Each stage needs ${stageKills()} kills. Monsters get tougher stage by stage; the Region Boss waits on stage 10. Pick an earlier stage to farm safely.</div></div>`;}
 function tabMap(){
-  let h=`<div class="tabhead"><div>World Map</div><div class="dim small">Beat a Region Boss to open the next area</div></div>`;
+  let h=`<div class="tabhead"><div>World Map</div><div class="dim small">${STAGES} stages per region · beat the Region Boss to open the next</div></div>${stagePicker()}`;
   MAPS.forEach((M,i)=>{const lock=i>G.map.unlocked,cur=i===G.map.cur;
     if(M.frontier&&!MAPS[i-1].frontier)h+=`<div class="frontier">✦ THE ASTRAL FRONTIER ✦<small>Ascended and Divine gear drops here</small></div>`;if(!THUMB[M.theme])THUMB[M.theme]=ART.scene(M.theme);
-    h+=`<div class="maprow ${cur?'on':''} ${lock?'locked':''}"><div class="thumb">${THUMB[M.theme]}<span>${i+1}</span></div><div class="mm"><b>${M.n}</b> <span class="cp ${lock?'':CP>=M.cp?'easy':CP>=M.cp*.6?'mid':'hard'}">CP ${fmt(M.cp)}</span><div class="small dim">Lv ${LV[i]} · Boss: ${M.boss.n}${G.map.bossWins[i]?` ✔×${G.map.bossWins[i]}`:''}</div><div class="small dim">Pets: ${M.pets.join(', ')}</div></div>
+    h+=`<div class="maprow ${cur?'on':''} ${lock?'locked':''}"><div class="thumb">${THUMB[M.theme]}<span>${i+1}</span></div><div class="mm"><b>${M.n}</b> <span class="cp ${lock?'':CP>=M.cp?'easy':CP>=M.cp*.6?'mid':'hard'}">CP ${fmt(M.cp)}</span><div class="small dim">Lv ${LV[i]} · Boss: ${M.boss.n}${G.map.bossWins[i]?` ✔×${G.map.bossWins[i]}`:lock?'':` · stage ${stageMax(i)+1}/${STAGES}`}</div><div class="small dim">Pets: ${M.pets.join(', ')}</div></div>
       <div>${lock?'🔒':cur?'<span class="tag on">Here</span>':`<button class="mbtn xs blue" data-a="travel" data-v="${i}">Travel</button>`}</div></div>`;});
   return h;
 }
@@ -4033,15 +4246,50 @@ function tabRebirth(){
    <div class="box col"><div><b>Kept:</b> AP, skill ranks, all equipment and items, gold, pets, titles, unlocked areas.</div><div><b>Reset:</b> level, EXP, age and stats from levelling and aging. Pick a new race and starting age.</div></div>
    <label class="lbl">Name</label><input id="rbName" maxlength="16" value="${esc(UI.rb.name)}"><label class="lbl">Race</label>${raceCards(UI.rb.race,'rbrace')}<label class="lbl">Starting age</label>${ageSelect('rbAge',UI.rb.age)}
    <label class="opt inl" style="margin-top:8px"><input type="checkbox" id="rbTree"> Reset my passive tree for free (all points refunded)</label>
-   <div style="margin-top:12px"><button class="mbtn big ${ok?'orange':''}" data-a="rebirth" ${ok?'':'disabled'}>✨ Rebirth</button></div>`;
+   <div class="essbox">✨ Rebirth now to earn <b>${rebirthEssence()} Legacy Essence</b> (grows with your level, regions unlocked and bosses beaten).</div>
+   <div style="margin-top:12px"><button class="mbtn big ${ok?'orange':''}" data-a="rebirth" ${ok?'':'disabled'}>✨ Rebirth</button></div>${legacyTree()}`;
 }
+function legacyTree(){const L=legState();let h=`<div class="legacy"><div class="leghead"><b>🌳 Legacy Tree</b><span><b class="ess">${fmt(L.ess)}</b> Essence · ${fmt(L.spent)} spent</span></div><p class="dim small">Permanent upgrades that survive every rebirth. Spend Essence to open the next layer of the tree.</p>`;
+  for(let r=LEG_ROWS.length-1;r>=0;r--){const nodes=LEGACY.filter(n=>n.row===r),need=nodes[0].need||0,open=L.spent>=need;
+    h+=`<div class="legrow ${open?'':'locked'}"><div class="legrl">${LEG_ROWS[r]}${need?`<small>${open?'open':`opens at ${need} spent`}</small>`:''}</div><div class="legnodes">${nodes.map(n=>{const l=legLv(n.id),mx=l>=n.max,c=legCost(n),can=open&&!mx&&L.ess>=c;
+      return `<button class="legn ${l?'has':''} ${mx?'max':''}" data-a="legbuy" data-v="${n.id}" ${can?'':'disabled'}><span class="li">${n.ic}</span><b>${n.n}</b><small>${l?n.d(l):n.d(1)+' (next)'}</small><i>${mx?'MAX':`${l}/${n.max} · ${c} ✨`}</i></button>`;}).join('')}</div></div>`;}
+  return h+'</div>';}
+/* ---------- Growth tab: Job Advancement, Growth Dungeons, Artifacts, Hero Power ---------- */
+function tabGrowth(){const t=UI.gtab||'job';
+  let h=`<div class="tabhead"><div>Growth</div><div class="seg">${[['job','🎖️ Job'],['dun','🏛️ Dungeons'],['art','🏺 Artifacts'],['hp','⚜️ Hero Power']].map(([k,n])=>`<button class="mbtn sm ${t===k?'on':''}" data-a="gtab" data-v="${k}">${n}</button>`).join('')}</div></div>`;
+  if(t==='job'){const cls=S.cls,ti=jobTier(cls);
+    h+=`<div class="jobpath">${JOBS[cls].map((n,i)=>`<div class="jobstep ${i<=ti?'done':''} ${i===ti+1?'next':''}"><b>${n}</b><small>${i?`Lv ${JOB_LV[i]}`:'Start'}</small>${i?`<span>${Object.entries(JOB_BONUS[i]).map(([k,v])=>k==='fd'?`+${v}% Final Damage`:statLine(k,v)).join('<br>')}${i===3?'<br>'+Object.entries(JOB_PERK[cls]).map(([k,v])=>statLine(k,v)).join(', '):''}</span>`:''}</div>`).join('<div class="jobarrow">➜</div>')}</div>`;
+    if(ti>=3)h+=`<p class="ok">You have reached the highest job for this class: <b>${jobName(cls)}</b>.</p>`;
+    else{const need=JOB_LV[ti+1],cd=trialCooldown();h+=`<div class="box col"><div>Next: <b>${JOBS[cls][ti+1]}</b> at level ${need}. Win a Trial fight (a boss from your current region) to advance. Job tiers are kept per class, so every class can climb its own path.</div>
+      <div class="btnrow"><button class="mbtn orange" data-a="trial" ${canTrial()&&!cd&&!B.trial&&!B.dun?'':'disabled'}>🎖️ Start the Trial</button><span class="dim small">${G.char.level<need?`Reach level ${need} first (you are ${G.char.level}).`:cd?`Ready again in ${fmtTime(cd)}.`:B.trial?'Trial in progress!':''}</span></div></div>`;}
+    h+=`<p class="dim small">Final Damage multiplies all your damage after every other bonus.</p>`;}
+  else if(t==='dun'){const D=dunState();
+    h+=`<p class="hint">Each dungeon has <b>${dunKeysMax()} keys a day</b> (resets at midnight). A key is only used when you win. Clear a level once to unlock the next and to <b>Quick Clear</b> it instantly with a key.</p><div class="dungrid">`;
+    for(const Dg of DUNGEONS){const lv=dunLevel(Dg.id),nx=Math.min(DUN_MAX,lv+1),k=D.keys[Dg.id]||0,sel=Math.min(nx,Math.max(1,(UI.dunSel&&UI.dunSel[Dg.id])||nx));
+      h+=`<div class="dun"><div class="dunh"><span class="dic">${Dg.ic}</span><div><b>${Dg.n}</b><div class="dim small">${Dg.d}</div></div><span class="keys">🗝️ ${k}/${dunKeysMax()}</span></div>
+        <div class="small">Best: <b>${lv?'Lv '+lv:'none'}</b> · Reward: ${Dg.rw}</div>
+        <div class="dunsel"><button class="mbtn xs" data-a="dunsel" data-v="${Dg.id}|${sel-1}" ${sel<=1?'disabled':''}>◀</button><b>Lv ${sel}</b><button class="mbtn xs" data-a="dunsel" data-v="${Dg.id}|${sel+1}" ${sel>=nx?'disabled':''}>▶</button><span class="dim small">${esc(dunRewardTxt(dunReward(Dg.id,sel)))}</span></div>
+        <div class="btnrow"><button class="mbtn green" data-a="dunenter" data-v="${Dg.id}|${sel}" ${k&&!B.dun&&!B.trial?'':'disabled'}>⚔️ Enter Lv ${sel}</button><button class="mbtn blue" data-a="qclear" data-v="${Dg.id}" ${k&&lv?'':'disabled'}>⚡ Quick Clear Lv ${lv||'–'}</button></div></div>`;}
+    h+=`</div><p class="small dim">Honor: <b>${fmt(G.honor||0)}</b> · Artifact Stones: <b>${fmt(G.stones||0)}</b></p>`;}
+  else if(t==='art'){const A=artState(),ns=artSlots();
+    h+=`<p class="hint">Artifacts are relics with special effects. Find them in the <b>Artifact Mine</b> dungeon (and rarely from Region Bosses). Equip up to <b>${ns}</b> and level them with Artifact Stones (you have <b>${fmt(G.stones||0)}</b>).</p><div class="artgrid">`;
+    for(const a of ARTS.slice().sort((x,y)=>(A.eq.includes(y.id)-A.eq.includes(x.id))||((A.own[y.id]?1:0)-(A.own[x.id]?1:0)))){const l=A.own[a.id]||0,on=A.eq.includes(a.id),c=artCost(l);
+      h+=`<div class="art ${l?'':'unk'} ${on?'on':''}"><div class="aic">${l?a.ic:'❔'}</div><div class="am"><b>${l?a.n:'Undiscovered'}</b>${l?` <span class="dim small">Lv ${l}/${ART_MAX}</span>`:''}<div class="small">${l?a.d(l):'Find it in the Artifact Mine.'}</div></div>
+        ${l?`<div class="ab"><button class="mbtn xs ${on?'on':''}" data-a="artequip" data-v="${a.id}" ${!on&&A.eq.length>=ns?'disabled':''}>${on?'Equipped':'Equip'}</button><button class="mbtn xs orange" data-a="artup" data-v="${a.id}" ${l<ART_MAX&&(G.stones||0)>=c?'':'disabled'}>${l>=ART_MAX?'MAX':`Lv up · ${c} 🪨`}</button></div>`:''}</div>`;}
+    h+='</div>';}
+  else{const H=hpState(),P=H.pages[H.page],ns=hpSlots();
+    h+=`<p class="hint">Hero Power lines are rolled with <b>Honor</b> from the Hall of Heroes (you have <b>${fmt(G.honor||0)}</b>). Lock lines you like; each lock makes a reroll cost more. Two pages: one for farming, one for bosses. Lines open as you level (${ns}/6).</p>
+      <div class="btnrow">${[0,1].map(i=>`<button class="mbtn sm ${H.page===i?'on':''}" data-a="hppage" data-v="${i}">Page ${i?'B':'A'}</button>`).join('')}<span class="spacer"></span><button class="mbtn orange" data-a="hproll" ${(G.honor||0)>=hpCost()?'':'disabled'}>🎲 Reroll · ${hpCost()} Honor</button></div><div class="hplines">`;
+    for(let i=0;i<6;i++){const l=P[i],lock=i>=ns;h+=`<div class="hpl ${lock?'lock':''}">${lock?`<span class="dim">🔒 Opens at level ${i*25}</span>`:l?`<span class="hpg" style="background:${HP_GRADES[l.g][1]}">${HP_GRADES[l.g][0]}</span><b>${HP_LINES[l.k][0]}</b><span class="hpv">+${l.v}${['fd'].includes(l.k)?'%':''}${PCT.has(l.k)||['nmd','fd','attP','mattP','allStat','hpP','dmg'].includes(l.k)?'%':''}</span><label class="hplk"><input type="checkbox" data-a="hplock" data-v="${i}" ${l.lock?'checked':''}> lock</label>`:'<span class="dim">Empty: press Reroll</span>'}</div>`;}
+    h+='</div>';}
+  return h;}
 function tabOptions(){
   const o=G.opts,tg=(k,l,d)=>`<label class="opt"><input type="checkbox" data-a="opt" data-v="${k}" ${o[k]?'checked':''}><span><b>${l}</b><br><span class="dim small">${d}</span></span></label>`;
   return `<div class="tabhead"><div>System</div><div class="dim small">Autosave every 15 s · last ${new Date(G.lastSave).toLocaleTimeString()}</div></div>
    ${cloudSection()}<div class="wsub">This device</div><div class="btnrow"><button class="mbtn green" data-a="save">💾 Save</button><button class="mbtn" data-a="download">⬇ Download save</button><button class="mbtn orange" data-a="transfer">📲 Transfer save (PC ⇄ phone)</button><button class="mbtn" data-a="export">📋 Copy save code</button><button class="mbtn blue" data-a="help">❓ How to play</button></div>
    <div class="wsub">Version</div><div class="dim small">You're running <b>${BWE_BUILD_LABEL}</b>. The game checks for a newer version when it opens and every 10 minutes while online.</div><div class="btnrow"><button class="mbtn" data-a="chkupd">🔄 Check for updates</button><button class="mbtn orange" data-a="forceupd">🧹 Force refresh (keeps your save)</button></div>
    <label class="lbl">Import save (paste code or choose file)</label><textarea id="impText" rows="3" placeholder="Paste save code"></textarea><div class="btnrow"><button class="mbtn" data-a="import">Load code</button><input type="file" id="impFile" accept=".json,.txt"></div>
-   <div class="wsub">Gameplay</div>${tg('autoBoss','Auto-fight Region Boss','Challenge the boss as soon as the meter is full.')}${tg('autoRetreat','Auto-retreat','Step back one area after 3 defeats in a row.')}${tg('autoAdvance','Auto-advance','After a boss win with no defeats in 25 fights, move to the next area.')}${tg('offline','Offline progress','Simulate every battle while the game is closed, with no time limit.')}${tg('autoReveal','Auto-reveal potential','Drops arrive with potential already revealed (no reveal fee).')}${tg('autoBounty','Auto-claim bounties','Finished bounties pay out right away, even while offline.')}
+   <div class="wsub">Gameplay</div>${tg('autoBoss','Auto-fight Region Boss','Challenge the boss as soon as the meter is full.')}${tg('autoRetreat','Auto-retreat','Step back one area after 3 defeats in a row.')}${tg('autoStage','Auto-progress stages','Move to the next stage as soon as a stage is cleared.')}${tg('autoAdvance','Auto-progress regions','After beating a Region Boss for the first time, move straight into the next region. Older text: after a boss win, move to the next area.')}${tg('offline','Offline progress','Simulate every battle while the game is closed, with no time limit.')}${tg('autoReveal','Auto-reveal potential','Drops arrive with potential already revealed (no reveal fee).')}${tg('autoBounty','Auto-claim bounties','Finished bounties pay out right away, even while offline.')}
    <div class="wsub">Display</div>${tg('vfx','Battle effects','Skill effects, screen shake and flashes.')}${tg('compactLog','Compact log','Only encounters, rewards and loot.')}
    <div class="wsub">Auto-sell</div><div class="btnrow"><span class="small">Selling new drops below <b style="color:${QUAL[o.autoQ].c}">${o.autoQ?QUAL[o.autoQ].n:'(off)'}</b> quality.</span><button class="mbtn sm" data-a="autosellcfg">⚙ Change</button></div>
    <div class="wsub">Danger zone</div><button class="mbtn red" data-a="reset">Delete save and start over</button>
@@ -4233,6 +4481,17 @@ const ACT={
   bclaim:v=>{if(claimBounty(+v)){HOOK.toast('📋 Bounty claimed!');saveGame();}},breroll:v=>{if(!rerollBounty(+v))HOOK.toast('Not enough gold.');},
   invf:v=>{UI.inv.cat=v;},invup:()=>{UI.inv.up=!UI.inv.up;},invnew:()=>{UI.inv.nw=!UI.inv.nw;},
   cmpslot:v=>{const [id,sl]=v.split('|');UI.cmpSlot=sl;itemModal(+id);},
+  stage:v=>{setStage(v);},gtab:v=>{UI.gtab=v;},
+  trial:()=>{if(startTrial())HOOK.toast('The Trial begins!');},
+  dunsel:v=>{const [id,l]=v.split('|');UI.dunSel=UI.dunSel||{};UI.dunSel[id]=+l;},
+  dunenter:v=>{const [id,l]=v.split('|');if(enterDungeon(id,+l))HOOK.toast('Entering the dungeon…');},
+  qclear:v=>{const g=quickClear(v);if(g)HOOK.toast(`⚡ Quick Clear: ${dunRewardTxt(g.r)}${g.relic&&g.relic.n?' + '+g.relic.n:''}`);saveGame();},
+  artequip:v=>{const A=artState();if(A.eq.includes(v))A.eq=A.eq.filter(x=>x!==v);else if(A.eq.length<artSlots())A.eq.push(v);recalc();},
+  artup:v=>{const l=artLv(v),c=artCost(l);if(l&&l<ART_MAX&&(G.stones||0)>=c){G.stones-=c;artState().own[v]=l+1;recalc();}},
+  hppage:v=>{hpState().page=+v;recalc();},hproll:()=>{if(!hpReroll())HOOK.toast('Not enough Honor.');},
+  hplock:(v,el)=>{const l=hpState().pages[hpState().page][+v];if(l)l.lock=el.checked;},
+  subpet:v=>{const r=toggleSub(v);if(r==='full')HOOK.toast('All sub-slots are full.');},
+  legbuy:v=>{if(legBuy(v))HOOK.toast('Legacy upgraded!');},
   equipbest:()=>{const n=equipBest();HOOK.toast(n?`⚡ Equipped ${n} upgrade${n>1?'s':''}.`:'Nothing better to equip.');saveGame();},
   sellbelow:()=>{const th=G.opts.autoQ;if(!th){HOOK.toast('Pick an auto-sell quality first (⚙ Auto-sell).');return;}const hit=it=>!it.locked&&(it.q||0)<th&&!(G.opts.keepSet&&it.set)&&!(G.opts.keepPow&&it.pw&&it.pw.length)&&!(G.opts.keepPot<5&&it.pot&&it.pot.rank>=G.opts.keepPot)&&!(G.opts.keepUp&&upScore(it)>0.5);
     const n=G.bag.filter(hit).length;if(!n){HOOK.toast('Nothing to sell with your current rules.');return;}if(n>=10&&!confirm(`Sell ${n} items below ${QUAL[th].n} quality?`))return;const r=bulkWhere(hit,false);HOOK.toast(`💰 Sold ${r.n} items for ${fmt(r.g)} gold.`);saveGame();},
@@ -4240,8 +4499,9 @@ const ACT={
   seenall:()=>{G.bag.forEach(it=>it.nw=false);},
   qsopen:()=>{UI.qsOpen=!UI.qsOpen;UI.qsArm=null;if(UI.qsOpen)UI.bulk.on=false;},
   qskeep:(v,el)=>{qsKeep()[v]=el.checked?1:0;UI.qsArm=null;},
-  qsell:v=>{const pred=QS_PRED[v];if(!pred)return;if(UI.qsArm!==v){UI.qsArm=v;clearTimeout(UI.qsArmT);UI.qsArmT=setTimeout(()=>{if(UI.qsArm===v){UI.qsArm=null;if(UI.tab==='inv')renderTab();}},4000);return;}
-    UI.qsArm=null;const r=bulkWhere(it=>qsSafe(it)&&pred(it),false);HOOK.toast(r.n?`💰 Sold ${r.n} item${r.n>1?'s':''} for ${fmt(r.g)} gold`:'Nothing to sell.');saveGame();},
+  qsell:v=>{if(!QS_PRED[v])return;if(UI.qsArm===v){ACT.qsgo();return;}UI.qsArm=v;},
+  qsgo:()=>{const v=UI.qsArm,pred=QS_PRED[v];if(!pred)return;UI.qsArm=null;const r=bulkWhere(it=>qsSafe(it)&&pred(it),false);HOOK.toast(r.n?`💰 Sold ${r.n} item${r.n>1?'s':''} for ${fmt(r.g)} gold`:'Nothing to sell.');saveGame();},
+  qscancel:()=>{UI.qsArm=null;},
   bulkmode:()=>{if(!UI.bulk.on)UI.qsOpen=false;UI.bulk.on=!UI.bulk.on;UI.bulk.sel.clear();},
   bpick:v=>{const id=+v,f=G.bag.find(x=>x.id===id);if(!f||f.locked){HOOK.toast('Locked items stay safe. Unlock it first.');return;}UI.bulk.sel.has(id)?UI.bulk.sel.delete(id):UI.bulk.sel.add(id);},
   bsel:v=>bulkQuick(v),bdo:v=>bulkDo(v),
@@ -4337,7 +4597,7 @@ function render(now){
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-a]');if(!el){if(e.target.id==='modal'&&!UI.modalLock&&G&&!UI.catching)closeModal();return;}
   if(el.disabled)return;if(el.tagName==='INPUT'&&el.type==='checkbox')return;
-  const a=el.dataset.a;if(ACT[a]){ACT[a](el.dataset.v,el,e);UI.d.tabNow=1;UI.d.left=1;UI.d.hdr=1;if(G&&$('modal').hidden!==false&&['tab','sktree','invtab','sort','toggle','rank','settitle','setpet','travel','buy','buyuse','bulk','bulkmode','bpick','bsel','bdo','bclaim','breroll','invf','invup','invnew','equipbest','sellbelow','seenall','qsell','qsopen','qskeep','rbrace','refresh','bagup','petbagup','tnode','treerefundmode','treereset','eqsub','coswear','cosbuy','cosfilter','automode'].includes(a)){renderTab();UI.lastTab=performance.now();UI.d.tabNow=0;}}
+  const a=el.dataset.a;if(ACT[a]){ACT[a](el.dataset.v,el,e);UI.d.tabNow=1;UI.d.left=1;UI.d.hdr=1;if(G&&$('modal').hidden!==false&&['tab','sktree','invtab','sort','toggle','rank','settitle','setpet','travel','buy','buyuse','bulk','bulkmode','bpick','bsel','bdo','bclaim','breroll','invf','invup','invnew','equipbest','sellbelow','seenall','qsell','qsopen','qskeep','qsgo','qscancel','stage','gtab','trial','dunsel','dunenter','qclear','artequip','artup','hppage','hproll','subpet','legbuy','rbrace','refresh','bagup','petbagup','tnode','treerefundmode','treereset','eqsub','coswear','cosbuy','cosfilter','automode'].includes(a)){renderTab();UI.lastTab=performance.now();UI.d.tabNow=0;}}
 });
 document.addEventListener('change',e=>{const el=e.target;
   if(el.dataset&&el.dataset.c){const v=el.value;if(el.dataset.c==='invq')UI.inv.q=+v;else if(el.dataset.c==='invsort')UI.sort=v;else if(el.dataset.c==='keeppot')G.opts.keepPot=+v;UI.d.tabNow=1;return;}
@@ -4351,7 +4611,7 @@ window.addEventListener('beforeunload',saveGame);window.addEventListener('pagehi
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 /* ---------- updates: ask the server which build is current (bypassing every cache) ---------- */
-const BWE_BUILD='20261225-184532',BWE_BUILD_LABEL='build Dec 25, 18:45 PT';
+const BWE_BUILD='20261225-193249',BWE_BUILD_LABEL='build Dec 25, 19:32 PT';
 const ONLINE_COPY=/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'||location.hostname==='localhost';
 let UPD_SHOWN=false;
 async function checkUpdate(manual){
