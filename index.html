@@ -877,11 +877,25 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(1
   .tlogo .logo.big{font-size:32px}
   #chat .ct{display:flex!important}
 }
+.jobnow{display:flex;flex-direction:column;align-items:center;padding:8px;margin-bottom:8px;border-radius:8px;background:linear-gradient(var(--mwt1),var(--mwt3));color:#fff;border:1px solid var(--mwf);text-shadow:0 1px 0 #000}
+.jobnow .jn{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#ffe23a}.jobnow b{font-size:20px}.jobnow small{color:#d0dcf0}
+.jobgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:6px;margin-bottom:8px}
+.jobgrid .jobstep{background:#fff;border:1px solid var(--mwl);border-radius:6px;padding:6px;font-size:11px;display:flex;flex-direction:column;gap:1px}
+.jobgrid .jobstep em{font-style:normal;font-size:10px;color:#8a94a4;text-transform:uppercase;letter-spacing:.5px}.jobgrid .jobstep b{font-size:13px}.jobgrid .jobstep small{color:#5a6474}
+.jobgrid .jobstep span{color:#2a6a2a;line-height:1.3}.jobgrid .jobstep span i{color:#b8660e;font-style:normal}
+.jobgrid .jobstep.done{background:linear-gradient(#f2ffe4,#fff);border-color:#67ab27}.jobgrid .jobstep.next{border:2px solid var(--mwo2);box-shadow:0 0 8px #f28c0f66}
+.rk.awk{background:linear-gradient(90deg,#ff7a1a,#ffd040);color:#fff;border-radius:6px;padding:0 5px;text-shadow:0 1px 0 #8a4a00}.tag.job{background:#3a4458;color:#ffe23a}
+.msnow{display:flex;flex-direction:column;align-items:center;padding:10px;border-radius:8px;background:linear-gradient(#2a3242,#141a24);border:2px solid var(--mc);color:#fff;margin-bottom:8px;box-shadow:0 0 14px color-mix(in srgb,var(--mc) 50%,transparent)}
+.msnow span{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#aab4c4}.msnow b{font:italic 900 26px Georgia,serif;color:var(--mc);text-shadow:0 0 10px var(--mc)}.msnow small{color:#c6d0e0}
+.msband{margin:8px 0;border:1px solid var(--mwl);border-radius:8px;overflow:hidden;background:#fff}.msbh{display:flex;justify-content:space-between;align-items:baseline;padding:4px 8px;background:linear-gradient(#3a4458,#262d3b);border-bottom:2px solid var(--mc)}
+.msbh b{color:var(--mc);font:italic 900 15px Georgia,serif}.msbh small{color:#c6d0e0}
+.msrow{display:flex;flex-wrap:wrap;gap:4px;padding:6px}.ms{display:flex;flex-direction:column;align-items:center;min-width:58px;padding:3px 4px;border:1px solid #d6dae1;border-radius:5px;background:#f4f5f7;font-size:10px;color:#7a8494;line-height:1.2;text-align:center}
+.ms b{font-size:12px;color:#4a5466}.ms.got{background:linear-gradient(#fff7d6,#ffe9a0);border-color:#d8a020;color:#6a4a00}.ms.got b{color:#a85a00}.ms.big{border-width:2px;border-color:var(--mc)}.ms.big.got{box-shadow:0 0 6px #ffb020}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="stickerOL" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="d"/><feFlood flood-color="#3a2418"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
 <div id="app">
-  <header id="top"><div class="logo" title="build Dec 25, 23:47 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 25, 23:47 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
+  <header id="top"><div class="logo" title="build Dec 25, 23:59 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 25, 23:59 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
   <main id="main">
     <aside id="left" class="win"><div class="wt">CHARACTER</div><div id="charBody"></div></aside>
     <section id="center"><div id="stage"></div><div id="chat"><div class="ct">BATTLE LOG</div><div id="log"></div></div></section>
@@ -902,8 +916,10 @@ const YEAR_MS = 20 * 60 * 1000;
 const ROUND_MS = 650, BETWEEN_MS = 700, DEATH_MS = 2500;
 const BOSS_KILLS = 30;
 const OFFLINE_CAP = Infinity;  /* offline progress is unlimited (simulated in 2-hour chunks) */
-const RANKS = ['F','E','D','C','B','A','9','8','7','6','5','4','3','2','1'];
-const PROG = [0,.04,.08,.12,.17,.22,.32,.38,.44,.5,.62,.7,.78,.86,1];
+const RANKS = ['F','E','D','C','B','A','9','8','7','6','5','4','3','2','1','★1','★2','★3','★4','★5','★6','★7','★8','★9','★10'];
+/* ranks past 1 are Awakening ranks (★1-★10), opened by job advancement; they keep scaling past the rank-1 values */
+const PROG = [0,.04,.08,.12,.17,.22,.32,.38,.44,.5,.62,.7,.78,.86,1,1.06,1.12,1.18,1.24,1.3,1.36,1.42,1.48,1.54,1.6];
+const AWAKE_MAX = 10;
 const MAXR = 14;
 
 const rnd = (a,b)=>a+Math.random()*(b-a);
@@ -1004,6 +1020,37 @@ const SKILLS = [
   {id:'windstep',name:'Wind Step',tree:'archery',type:'defense',req:'ranged',cost:C_L,icon:'🍃',mp:r=>L(4,12,r),
     stats:r=>({dex:L(1,15,r)}),
     info:r=>`Leap clear of the attack (no damage) and fire back for ${f0(L(60,160,r))}% damage.`},
+  /* ---- job skills: open at higher job advancements ---- */
+  {id:'titanbreak',name:'Titan Breaker',tree:'combat',type:'attack',req:'melee',job:5,cost:C_XL,icon:'🌋',mp:r=>L(20,45,r),fx:'smash',
+    stats:r=>({str:L(0,60,r),hp:L(0,80,r)}),
+    info:r=>`Shatters the ground for ${f0(L(700,2100,r))}% damage, ignoring ${f0(L(20,50,r))}% of enemy DEF.`},
+  {id:'warlordmastery',name:'Warlord Mastery',tree:'combat',type:'passive',req:'melee',job:7,cost:C_L,icon:'👑',mp:()=>0,
+    stats:r=>({str:L(0,80,r),attP:L(0,12,r),boss:L(0,15,r)}),
+    info:r=>`Permanent: +${f0(L(0,80,r))} STR, +${f0(L(0,12,r))}% Attack Power, +${f0(L(0,15,r))}% Boss Damage.`},
+  {id:'starvolley',name:'Starfall Volley',tree:'archery',type:'attack',req:'ranged',job:5,cost:C_XL,icon:'🌠',mp:r=>L(18,42,r),fx:'arrow',
+    stats:r=>({dex:L(0,60,r),crit:L(0,6,r)}),
+    info:r=>`Looses ${r>=14?7:6} star-tipped arrows for ${f0(L(140,360,r))}% damage each. Each arrow can crit.`},
+  {id:'windmastery',name:'Sky Sovereign',tree:'archery',type:'passive',req:'ranged',job:7,cost:C_L,icon:'🦅',mp:()=>0,
+    stats:r=>({dex:L(0,80,r),critMul:L(0,20,r),ied:L(0,10,r)}),
+    info:r=>`Permanent: +${f0(L(0,80,r))} DEX, +${f0(L(0,20,r))}% Critical Damage, +${f0(L(0,10,r))}% Ignore DEF.`},
+  {id:'meteor',name:'Meteor',tree:'magic',type:'attack',req:'magic',job:5,cost:C_XL,icon:'☄️',mp:r=>L(30,70,r),fx:'fireball',
+    stats:r=>({int:L(0,60,r),mp:L(0,120,r)}),
+    info:r=>`Calls down a meteor for ${f0(L(800,2400,r))}% magic damage and sets the target ablaze.`},
+  {id:'archonmastery',name:'Archon Mastery',tree:'magic',type:'passive',req:'magic',job:7,cost:C_L,icon:'🔯',mp:()=>0,
+    stats:r=>({int:L(0,80,r),mattP:L(0,12,r),ied:L(0,12,r)}),
+    info:r=>`Permanent: +${f0(L(0,80,r))} INT, +${f0(L(0,12,r))}% Magic Attack, +${f0(L(0,12,r))}% Ignore DEF.`},
+  {id:'shadowbarrage',name:'Shadow Barrage',tree:'shadow',type:'attack',req:'thief',job:5,cost:C_XL,icon:'🌑',mp:r=>L(18,40,r),fx:'arrow',
+    stats:r=>({luk:L(0,60,r),eva:L(0,4,r)}),
+    info:r=>`A storm of ${r>=14?9:8} shadow blades for ${f0(L(70,170,r))}% damage each, adding a poison stack.`},
+  {id:'phantommastery',name:'Phantom Mastery',tree:'shadow',type:'passive',req:'thief',job:7,cost:C_L,icon:'🎭',mp:()=>0,
+    stats:r=>({luk:L(0,80,r),crit:L(0,8,r),critMul:L(0,18,r)}),
+    info:r=>`Permanent: +${f0(L(0,80,r))} LUK, +${f0(L(0,8,r))}% Critical Rate, +${f0(L(0,18,r))}% Critical Damage.`},
+  {id:'heavenpalm',name:'Heavenly Palm',tree:'spirit',type:'attack',req:'spirit',job:5,cost:C_XL,icon:'🖐️',mp:r=>L(18,42,r),fx:'smash',
+    stats:r=>({will:L(0,60,r),hp:L(0,100,r)}),
+    info:r=>`A palm of light for ${f0(L(750,2200,r))}% damage that heals you for ${f0(L(3,8,r))}% of Max HP.`},
+  {id:'sagemastery',name:'Sage Mastery',tree:'spirit',type:'passive',req:'spirit',job:7,cost:C_L,icon:'☸️',mp:()=>0,
+    stats:r=>({will:L(0,80,r),hpP:L(0,12,r),dr:L(0,6,r)}),
+    info:r=>`Permanent: +${f0(L(0,80,r))} WILL, +${f0(L(0,12,r))}% Max HP, ${f0(L(0,6,r))}% less damage taken.`},
   {id:'brandish',name:'Brandish',tree:'combat',type:'attack',req:'melee',cost:C_XL,icon:'⚔️',unlock:['smash'],mp:r=>L(12,30,r),fx:'smash',
     stats:r=>({str:L(0,40,r),hp:L(0,40,r)}),
     info:r=>`Two heavy swings for ${f0(L(130,300,r))}% damage each. Each swing can crit on its own.`},
@@ -1715,7 +1762,9 @@ function makeMonster(mi,kind){
   const emp=boss&&(G.map.bossWins[mi]||0)>=3;   /* beaten 3+ times: the boss returns Empowered */
   const km={hp:(boss?bossHpK(t):elite?2.2:1)*(emp?1.5:1),atk:(boss?(t<=8?BOSS_K.atkEarly:t===MAPS.length-1?1.25:t>21?BOSS_K.atkR:BOSS_K.atk):elite?1.35:1)*(emp?1.3:1),rew:(boss?18:elite?3:1)*(emp?1.6:1),cp:(boss?5:elite?2:1)*(emp?1.5:1)};
   const aff=elite?shuffle(Object.keys(ELITE_AFF)).slice(0,mi>=16?3:mi>=8?2:1):null;
-  const hp=Math.round(MON.hp*Math.pow(r,MON.hpExp)*v*A.hp*km.hp);
+  /* Acts III-IV: players arrive with levels past 200 and higher jobs, so normal monsters get extra HP */
+  const hk=kind!=='boss'&&mi>=22?1.3+0.7*(Math.min(mi,39)-22)/17:1;
+  const hp=Math.round(MON.hp*Math.pow(r,MON.hpExp)*v*A.hp*km.hp*hk);
   return {kind,sp:spn,arch:sp.arch,name:boss?(emp?'Empowered ':'')+(M.boss.hidden&&!(G.map.bossWins[mi]>0)?'???':M.boss.n):elite?`${aff.map(a=>ELITE_AFF[a].n).join(' ')} ${spn}`:spn,hidden:boss&&M.boss.hidden,
     aff,emp,art:boss?(M.boss.art||'boss_'+artSlug(M.boss.n)):null,tint:boss&&M.boss.tint?M.boss.tint:'',mech:boss?(BOSS_MECH[mi]||[]).slice():null,mi:0,barrier:0,armT:0,frzT:0,drainT:0,tele:0,ph:0,
     hp,hpMax:hp,
@@ -1902,7 +1951,8 @@ function computeStats(o={}){
   return D;
 }
 function sec2isShield(eq){return !!(eq.secondary&&eq.secondary.type==='shield');}
-function apSpent(){let t=0;for(const sk of SKILLS){const r=G.skills[sk.id]||0;for(let i=0;i<r;i++)t+=sk.cost[i];}return t;}
+function costAt(sk,i){return i<MAXR?sk.cost[i]:Math.round(sk.cost[MAXR-1]*(1.2+0.3*(i-MAXR)));}
+function apSpent(){let t=0;for(const sk of SKILLS){const r=G.skills[sk.id]||0;for(let i=0;i<r;i++)t+=costAt(sk,i);}return t;}
 function calcCP(){const s=computeStats({noGear:true,noTitle:true});return Math.round(s.hpMax+s.mpMax*.5+s.str+s.int*.2+s.dex*.1+s.will*.5+s.luk*.1+apSpent());}
 var EQV=0;
 function recalc(){EQV++;S=computeStats();CP=calcCP();if(CP>G.rec.maxCP)G.rec.maxCP=CP;if(B){B.p.hp=Math.min(B.p.hp,S.hpMax);B.p.mp=Math.min(B.p.mp,S.mpMax);}HOOK.dirty('stats');}
@@ -1922,12 +1972,15 @@ function dmgIncrease(it,slot){
 }
 
 /* ---- skills ---- */
-function skillUnlocked(sk){return !sk.unlock||sk.unlock.every(id=>(G.skills[id]||0)>=MAXR);}
+function skillUnlocked(sk){if(sk.job&&jobTier(S?S.cls:'melee')<sk.job)return false;return !sk.unlock||sk.unlock.every(id=>(G.skills[id]||0)>=MAXR);}
+/* Awakening ranks: 2 more per job advancement from the 4th job (up to ★10) */
+function awakeOpen(){return Math.min(AWAKE_MAX,2*Math.max(0,jobTier(S?S.cls:'melee')-3));}
+function skillCap(sk){return MAXR+awakeOpen();}
 function skillWeaponOk(sk){return !sk.req||sk.req===weaponCls();}
 function skillUsable(sk){return skillUnlocked(sk)&&skillWeaponOk(sk);}
 function activeOf(type){return SKILLS.filter(s=>s.type===type&&G.enabled[s.id]&&skillUsable(s));}
 function trigChance(sk){const r=G.skills[sk.id]||0,n=Math.max(1,activeOf(sk.type).length);let b=sk.type==='attack'?L(35,60,r):L(30,55,r);if(sk.tree==='magic'&&S)b+=Math.min(20,S.int/40);if(S)b*=Math.max(.1,1+(S.trig+(sk.type==='attack'?S.trigAtk:S.trigDef))/100);b*=({shadowveil:.5,windstep:.75})[sk.id]||1;return Math.min(95,b/Math.pow(n,1.2));}
-function rankCost(id){const r=G.skills[id];return r>=MAXR?null:SK[id].cost[r];}
+function rankCost(id){const r=G.skills[id]||0,sk=SK[id];if(r>=skillCap(sk))return null;return costAt(sk,r);}
 function rankUp(id){const sk=SK[id];if(!sk||!skillUnlocked(sk))return false;const c=rankCost(id);if(c==null||G.ap<c)return false;G.ap-=c;G.skills[id]++;HOOK.log(`<b>${sk.name}</b> reached rank <b>${RANKS[G.skills[id]]}</b>!`,'lv');recalc();checkTitles();HOOK.dirty('tab');return true;}
 function toggleSkill(id){const sk=SK[id];if(!sk||sk.type==='passive')return;G.enabled[id]=!G.enabled[id];HOOK.dirty('tab');HOOK.dirty('stats');}
 
@@ -2109,10 +2162,11 @@ function retreatBoss(){const m=B.m;if(!m||m.kind!=='boss')return false;
   B.m=null;B.pPsnT=0;B.amb=0;B.ambOn=false;HOOK.dirty('battle');HOOK.dirty('monster');return true;}
 
 /* ---- level & age ---- */
-function xpNeed(l){return Math.floor(10*Math.pow(l,2)+10);}
+const LV_CAP=999;
+function xpNeed(l){const b=10*Math.pow(l,2)+10;return Math.floor(l<=200?b:b*(1+(l-200)/80));}
 function gainXp(x){
-  const c=G.char;if(c.level>=200)return;c.xp+=x;let lv=false;
-  while(c.level<200&&c.xp>=xpNeed(c.level)){c.xp-=xpNeed(c.level);c.level++;lv=true;if(c.level>(G.rec.maxLvl||0)){G.rec.maxLvl=c.level;if(c.level>1)HOOK.log('🌟 +1 Passive Point (new highest level).','title');}G.ap+=1;const R=RACES[c.race];c.base.hp+=3*R.hp;c.base.mp+=1.5*R.mp;for(const k of ['str','dex','int','will','luk'])c.base[k]+=GRADE[R.g[k]];HOOK.log(`Level up! You are now level <b>${c.level}</b>. (+1 AP)`,'lv');}
+  const c=G.char;if(c.level>=LV_CAP)return;c.xp+=x;let lv=false;
+  while(c.level<LV_CAP&&c.xp>=xpNeed(c.level)){c.xp-=xpNeed(c.level);c.level++;lv=true;if(c.level>(G.rec.maxLvl||0)){G.rec.maxLvl=c.level;msReached(c.level);if(c.level>1)HOOK.log('🌟 +1 Passive Point (new highest level).','title');}G.ap+=1;const R=RACES[c.race];c.base.hp+=3*R.hp;c.base.mp+=1.5*R.mp;for(const k of ['str','dex','int','will','luk'])c.base[k]+=GRADE[R.g[k]];HOOK.log(`Level up! You are now level <b>${c.level}</b>. (+1 AP)`,'lv');}
   if(lv){if(c.level>=50&&c.age===10)G.rec.lv50at10=true;recalc();HOOK.vfx('levelup');}
 }
 function advanceAge(ms){
@@ -2230,6 +2284,11 @@ function playerAct(){
     case 'spiritblast':dmg=rollPhys()*L(230,500,r)/100;protIgn=L(20,50,r);after=()=>{const h=Math.round(S.hpMax*L(3,8,r)/100);p.hp=Math.min(S.hpMax,p.hp+h);HOOK.float('p','+'+fmt(h),'heal');};break;
     case 'smash':dmg=rollPhys()*L(240,720,r)/100;break;
     case 'brandish':[dmg,multiCrit]=multiHit(2,L(130,300,r));break;
+    case 'titanbreak':dmg=rollPhys()*L(700,2100,r)/100;protIgn=L(20,50,r);break;
+    case 'starvolley':[dmg,multiCrit]=multiHit(r>=14?7:6,L(140,360,r));break;
+    case 'meteor':dmg=rollMag()*L(800,2400,r)/100;magic=true;after=()=>{m.burn=Math.max(m.burn,S.magMax*L(.15,.5,r));m.burnT=3;};break;
+    case 'shadowbarrage':[dmg,multiCrit]=multiHit(r>=14?9:8,L(70,170,r));after=()=>{if(m.poisonStacks<8){m.poisonStacks++;m.poison+=S.physMax*L(.06,.18,r);}};break;
+    case 'heavenpalm':dmg=rollPhys()*L(750,2200,r)/100;after=()=>{const h=Math.round(S.hpMax*L(3,8,r)/100);p.hp=Math.min(S.hpMax,p.hp+h);HOOK.float('p','+'+fmt(h),'heal');};break;
     case 'arrowrain':[dmg,multiCrit]=multiHit(r>=12?5:r>=6?4:3,L(55,95,r));break;
     case 'venomblade':dmg=rollPhys()*L(140,300,r)/100;after=()=>{if(m.poisonStacks<6){m.poisonStacks++;m.poison+=S.physMax*L(.05,.16,r);}};break;
     case 'palmstrike':dmg=rollPhys()*L(170,400,r)/100;after=()=>{if(m.hp>0&&chance(L(10,25,r))){m.stun=1;HOOK.log(`${esc(m.name)} is stunned!`,'you');}};break;
@@ -2562,6 +2621,18 @@ const TREE_HYB=[['k_bers',"Berserker's Pact",'+35% Damage. You take 15% more dam
   ['k_trig','Trigger Happy','All skill trigger chances +50%. −15% Damage.'],
   ['k_bond','Ancestral Bond','Pet damage +120% and pets take 30% less damage. −15% Damage.'],
   ['k_riposte',"Duelist's Riposte",'Defense skills trigger 60% more often; attack skills 20% less.']];
+/* the Astral Ring: past the keystones, two clusters and an Apex per sector, joined into one outer ring */
+const TREE_AST=[
+ {cl:[['Iron Skin',{prot:1,hpP:2},'Unbreakable',{prot:3,hpP:8,bossDr:4}],['Warcry',{attP:2,meleeP:3},'Earthshaker',{attP:6,meleeP:10,boss:6}]],apex:['Avatar of War',{meleeP:12,hpP:10,fd:4}]},
+ {cl:[['Eagle Eye',{crit:1,rangedP:3},'Deadeye',{crit:4,rangedP:10,ied:6}],['Windrunner',{eva:.8,dex:8},'Storm of Arrows',{trigAtk:8,rangedP:8}]],apex:['Sky Piercer',{rangedP:12,critMul:12,fd:4}]},
+ {cl:[['Shadowstep',{eva:.8,luk:8},'Phantom',{eva:3,crit:4}],['Toxic Blades',{dot:6,thiefP:3},'Death Mark',{dot:20,thiefP:10,boss:6}]],apex:['Night Sovereign',{thiefP:12,critMul:14,fd:4}]},
+ {cl:[['Arcane Flow',{mpP:3,magicP:3},'Mana Torrent',{mpP:10,magicP:10,mattP:4}],['Elemental Lore',{mattP:2,crit:1},'Archmage',{mattP:6,critMul:10,ied:6}]],apex:['Astral Sage',{magicP:12,mattP:8,fd:4}]},
+ {cl:[['Inner Peace',{regen:.15,will:8},'Enlightened',{regen:.5,dr:3}],['Thousand Palms',{spiritP:3,trigAtk:2},'Dragon Fist',{spiritP:10,trigAtk:6,boss:6}]],apex:['Living Legend',{spiritP:12,dr:4,fd:4}]},
+ {cl:[['Stalwart',{hpP:2,block:.8},'Aegis Lord',{hpP:8,block:3,mres:5}],['Guardian Spirit',{petHp:6,pet:5},'Beast Bond',{pet:20,petHp:20}]],apex:['Eternal Bulwark',{hpP:14,dr:4,fd:3}]}];
+/* every node can take several points: each extra level repeats its bonus (notables and Apex nodes +50% per level) */
+const RANK_MAX={start:1,attr:10,minor:5,notable:3,key:1,apex:3};
+function nodeMax(n){return RANK_MAX[n.k]||1;}
+function rankMul(n,r){return n.k==='notable'||n.k==='apex'?1+0.5*(r-1):r;}
 const TREE_V=2;
 const STAT_LBL={hpP:['Max HP','%'],mpP:['Max MP','%'],hp:['Max HP',''],mp:['Max MP',''],str:['STR',''],dex:['DEX',''],int:['INT',''],luk:['LUK',''],will:['WILL',''],
   strP:['STR','%'],dexP:['DEX','%'],intP:['INT','%'],lukP:['LUK','%'],willP:['WILL','%'],defP:['Defense','%'],prot:['Damage taken reduction','%'],meleeP:['Melee damage','%'],
@@ -2571,7 +2642,7 @@ const STAT_LBL={hpP:['Max HP','%'],mpP:['Max MP','%'],hp:['Max HP',''],mp:['Max 
   meso:['Gold gained','%'],mattP:['Magic Attack','%'],attP:['Attack Power','%'],trig:['Skill trigger chance (all)','%'],trigAtk:['Attack skill trigger chance','%'],
   trigDef:['Defense skill trigger chance','%'],pet:['Pet damage','%'],petHp:['Pet HP','%'],regen:['Max HP regenerated per round','%'],
   hpLv:['Max HP per level',''],xp:['EXP gained','%'],ign:['Chance to ignore half of a hit','%'],bossDr:['Less damage taken from bosses','%'],block:['Block chance','%'],
-  dr:['Less damage taken','%'],mres:['Magic resistance','%'],wThief:['Damage with daggers and claws','%'],wFist:['Damage with knuckles','%'],
+  dr:['Less damage taken','%'],fd:['Final Damage','%'],nmd:['Normal monster damage','%'],mres:['Magic resistance','%'],wThief:['Damage with daggers and claws','%'],wFist:['Damage with knuckles','%'],
   thiefP:['Thief damage','%'],spiritP:['Monk damage','%'],att:['Attack Power',''],matt:['Magic Attack','']};
 function statTxt(k,v){if(k.startsWith('pw_')){const P=POWERS[k.slice(3)];return P?`Grants ${P.ic} ${P.n} ${'I'.repeat(v)}: ${P.d(pwVal(k.slice(3),v))}`:k;}const L=STAT_LBL[k];if(!L)return `${k} ${v}`;const n=Math.round(v*10)/10;return L[1]==='%'?(k==='leech'||k==='regen'?`${n}% ${L[0].replace(/^of /,'of ')}`:`+${n}% ${L[0]}`):`+${n} ${L[0]}`;}
 function nodeLines(n){if(n.k==='key')return [n.d];const out=Object.entries(n.m).map(([k,v])=>statTxt(k,v));
@@ -2611,15 +2682,27 @@ const TREE=(function build(){
     const H=TREE_HYB[s];const hk=node('key',s,P(840,th),H[1],{[H[0]]:1},{d:H[2],kid:H[0],hyb:1});link(o1,hk);link(o2,hk);}
   /* paths around each start: ring nodes reach the sector's spokes without passing through the start */
   for(let s=0;s<6;s++){link(ringB[s],spokeL[s]);link(ringA[s],spokeR[s]);link(spokeM[s],spokeL[s]);link(spokeM[s],spokeR[s]);}
+  /* Astral Ring (appended so existing node ids never change) */
+  const astOut=[];
+  for(let s=0;s<6;s++){const th=-90+60*s,A=TREE_AST[s],q2=E.find(([a,b])=>N[b].k==='key'&&N[b].s===s&&!N[b].hyb&&N[a].k==='attr');const root=q2?q2[0]:starts[s];
+    const outs=[];[-14,14].forEach((off,i)=>{const d=th+off;const a=attrNode(s,P(905,d),i);link(root,a);
+      const [mn,mm,nn,nm]=A.cl[i];const m1=node('minor',s,P(975,d),mn,mm),m2=node('minor',s,P(1020,d,-30),mn,mm),m3=node('minor',s,P(1020,d,30),mn,mm),m4=node('minor',s,P(1050,d,52*(i?1:-1)),mn,mm);
+      const nt=node('notable',s,P(1075,d),nn,nm,{ast:1});link(a,m1);link(m1,m2);link(m1,m3);link(m2,nt);link(m3,nt);link(i?m3:m2,m4);
+      const o=attrNode(s,P(1150,d),i);link(nt,o);outs.push(o);});
+    const ap=node('apex',s,P(1235,th),A.apex[0],A.apex[1],{ast:1});link(outs[0],ap);link(outs[1],ap);astOut[s]=outs;}
+  for(let s=0;s<6;s++){const t=(s+1)%6,th=-90+60*s+30;const r1=attrNode(s,P(1185,th-5),0),r2=attrNode(t,P(1185,th+5),0);link(astOut[s][1],r1);link(r1,r2);link(r2,astOut[t][0]);}
   const adj=N.map(()=>[]);E.forEach(([a,b])=>{adj[a].push(b);adj[b].push(a);});
   return {N,E,adj,starts};
 })();
 function treeState(){if(!G.tree)G.tree={start:null,alloc:[]};if(G.treeV!==TREE_V){if(G.tree.alloc&&G.tree.alloc.length)G._treeReset=1;G.tree={start:null,alloc:[]};G.treeV=TREE_V;}return G.tree;}
 function treePoints(){return Math.max(0,(G.rec.maxLvl||G.char.level)-1)+2*G.rebirths;}
-function treeSpent(){const t=treeState();return Math.max(0,t.alloc.length-(t.start!=null?1:0));}
+function treeRk(){const t=treeState();if(!t.rk)t.rk={};return t.rk;}
+function nodeRank(id){return treeSet().has(id)?1+(treeRk()[id]||0):0;}
+function treeSpent(){const t=treeState();let x=0;for(const k in (t.rk||{}))x+=t.rk[k];return Math.max(0,t.alloc.length-(t.start!=null?1:0))+x;}
 function treeFree(){return treePoints()-treeSpent();}
 function treeSet(){return new Set(treeState().alloc);}
-function treeStats(){const t=treeState(),o={};for(const id of t.alloc){const n=TREE.N[id];if(!n)continue;if(n.req)(o.condList=o.condList||[]).push([n.req[0],n.req[1],n.b]);for(const k in n.m){if(k==='ied'){(o.iedList=o.iedList||[]).push(n.m[k]);continue;}o[k]=(o[k]||0)+n.m[k];}}return o;}
+function treeStats(){const t=treeState(),o={},rk=t.rk||{};for(const id of t.alloc){const n=TREE.N[id];if(!n)continue;const f=n.k==='key'?1:rankMul(n,1+(rk[id]||0));if(n.req)(o.condList=o.condList||[]).push([n.req[0],n.req[1],n.b]);for(const k in n.m){if(k==='ied'){(o.iedList=o.iedList||[]).push(n.m[k]*f);continue;}o[k]=(o[k]||0)+(k.startsWith('k_')||k.startsWith('pw_')?n.m[k]:n.m[k]*f);}}return o;}
+function treeRankUp(id){id=+id;const n=TREE.N[id];if(!treeSet().has(id)||n.k==='start')return {ok:false,why:'own'};const rk=treeRk(),r=1+(rk[id]||0);if(r>=nodeMax(n))return {ok:false,why:'max'};if(treeFree()<1)return {ok:false,why:'points',need:1};rk[id]=(rk[id]||0)+1;recalc();HOOK.dirty('all');return {ok:true,r:r+1};}
 /* shortest path from the allocated set to target through unallocated nodes */
 function treePath(target){const t=treeState(),A=treeSet();if(A.has(target))return [];
   if(t.start==null)return TREE.N[target].k==='start'?[target]:null;
@@ -2633,10 +2716,10 @@ function treeAllocate(target){const t=treeState(),path=treePath(target);if(!path
 function treeRefundCost(){return Math.round(100*Math.pow(G.map.unlocked+1,1.6));}
 function treeCanRemove(id){const t=treeState();if(id===t.start)return t.alloc.length===1;const A=treeSet();if(!A.has(id))return false;A.delete(id);
   const seen=new Set([t.start]),q=[t.start];while(q.length){const u=q.shift();for(const v of TREE.adj[u])if(A.has(v)&&!seen.has(v)){seen.add(v);q.push(v);}}return seen.size===A.size;}
-function treeRefund(id,free){const t=treeState();if(!treeCanRemove(id))return {ok:false,why:'disconnect'};const c=free?0:treeRefundCost();if(G.gold<c)return {ok:false,why:'gold'};
+function treeRefund(id,free){const t=treeState();const rk=treeRk();if(rk[id]>0){const c=free?0:Math.round(treeRefundCost()*.25);if(G.gold<c)return {ok:false,why:'gold'};G.gold-=c;rk[id]--;if(!rk[id])delete rk[id];recalc();HOOK.dirty('all');return {ok:true,c,rank:true};}if(!treeCanRemove(id))return {ok:false,why:'disconnect'};const c=free?0:treeRefundCost();if(G.gold<c)return {ok:false,why:'gold'};
   G.gold-=c;t.alloc=t.alloc.filter(x=>x!==id);if(id===t.start)t.start=null;recalc();HOOK.dirty('all');return {ok:true,c};}
 function treeResetCost(){return Math.round(treeRefundCost()*treeSpent()*0.5);}
-function treeReset(free){const c=free?0:treeResetCost();if(G.gold<c)return false;G.gold-=c;G.tree={start:null,alloc:[]};recalc();HOOK.dirty('all');return true;}
+function treeReset(free){const c=free?0:treeResetCost();if(G.gold<c)return false;G.gold-=c;G.tree={start:null,alloc:[],rk:{}};recalc();HOOK.dirty('all');return true;}
 
 /* ================= COSMETICS =================
    Purely visual. Own slots; can be hidden. Bought in the Cosmetic Shop or found as rare drops. */
@@ -2841,16 +2924,22 @@ function stageKill(){const mi=G.map.cur,s=curStage(mi),k=stageKills();
     if(G.opts.autoStage){G.map.st[mi]=s+1;G.map.meter[mi]=0;if(!G.opts.compactLog)HOOK.log(`🚩 Stage <b>${stageName(mi,s+1)}</b>${s+1===STAGES-1?': the Region Boss waits at the end.':''}`,'sys');HOOK.dirty('scene');}}}
 
 /* ---------- Job Advancement ---------- */
-const JOB_LV=[0,30,60,100];
-const JOBS={melee:['Warrior','Fighter','Crusader','Hero'],ranged:['Archer','Hunter','Ranger','Bowmaster'],magic:['Mage','Wizard','Sorcerer','Arch Mage'],
-  thief:['Thief','Assassin','Hermit','Night Lord'],spirit:['Monk','Disciple','Ki Master','Grandmaster']};
+const JOB_LV=[0,30,60,100,150,200,260,330,420,520];
+const JOBS={melee:['Warrior','Fighter','Crusader','Hero','Warlord','Sword Saint','Titan','Godslayer','Eternal Champion','Origin Blade'],
+  ranged:['Archer','Hunter','Ranger','Bowmaster','Windwalker','Star Hunter','Sky Sovereign','Comet Sniper','Celestial Archon','Origin Arrow'],
+  magic:['Mage','Wizard','Sorcerer','Arch Mage','Elementalist','Astral Sage','Starweaver','Void Archon','Chronomancer','Origin Mind'],
+  thief:['Thief','Assassin','Hermit','Night Lord','Shadow Dancer','Phantom','Death Lord','Void Reaper','Eclipse Sovereign','Origin Shadow'],
+  spirit:['Monk','Disciple','Ki Master','Grandmaster','Iron Lotus','Dragon Sage','Heavenly Fist','Ascended Master','Celestial Saint','Origin Spirit']};
+const JOB_ORD=['Start','1st','2nd','3rd','4th','5th','6th','7th','8th','9th'];
 const JOB_PERK={melee:{block:6},ranged:{eva:4},magic:{mres:12},thief:{crit:6},spirit:{dr:5}};
-const JOB_BONUS=[null,{fd:10,hpP:8},{fd:12,hpP:10,ied:6},{fd:15,hpP:12,critMul:12}];
+const JOB_BONUS=[null,{fd:10,hpP:8},{fd:12,hpP:10,ied:6},{fd:15,hpP:12,critMul:12},{fd:8,hpP:6,boss:8},{fd:8,hpP:6,ied:6},{fd:10,hpP:8,critMul:10},{fd:10,hpP:8,boss:10},{fd:12,hpP:10,ied:8},{fd:15,hpP:12,critMul:15,dr:4}];
+const JOB_PERK_AT=[3,6,9];
+const JOB_UNLOCK={4:'Awakening ranks ★1-★2 for every skill',5:'New attack skill, Awakening ★3-★4',6:'Class perk again, Awakening ★5-★6',7:'New mastery skill, Awakening ★7-★8',8:'Awakening ★9-★10',9:'Class perk a third time'};
 function jobTier(cls){if(!G.job)G.job={};return G.job[cls||(S?S.cls:'melee')]||0;}
 function jobName(cls,t){cls=cls||(S?S.cls:'melee');t=t==null?jobTier(cls):t;return JOBS[cls][t];}
 function jobStats(cls){const t=jobTier(cls),o={};for(let i=1;i<=t;i++)for(const k in JOB_BONUS[i])o[k]=(o[k]||0)+JOB_BONUS[i][k];
-  if(t>=3)for(const k in JOB_PERK[cls])o[k]=(o[k]||0)+JOB_PERK[cls][k];return o;}
-function canTrial(){const cls=S?S.cls:'melee',t=jobTier(cls);return t<3&&G.char.level>=JOB_LV[t+1];}
+  for(const at of JOB_PERK_AT)if(t>=at)for(const k in JOB_PERK[cls])o[k]=(o[k]||0)+JOB_PERK[cls][k];return o;}
+function canTrial(){const cls=S?S.cls:'melee',t=jobTier(cls);return t<JOB_LV.length-1&&G.char.level>=JOB_LV[t+1];}
 function trialCooldown(){return Math.max(0,(G.trialAt||0)-Date.now());}
 function startTrial(){if(!canTrial()||trialCooldown()>0||B.dun||B.trial)return false;B.trial={cls:S.cls,tier:jobTier(S.cls)+1};B.m=null;HOOK.dirty('battle');return true;}
 function makeTrial(){const T=B.trial,m=makeMonster(G.map.cur,'boss');m.enc='trial';m.emp=false;m.hidden=false;m.mech=['slam'];
@@ -2963,7 +3052,16 @@ function legStats(){const o={};for(const n of LEGACY){const l=legLv(n.id);if(!l|
 function rebirthEssence(){const lv=G.char.level,reg=G.map.unlocked;return Math.max(1,Math.floor(Math.pow(lv/10,1.5)+reg*2+Math.pow(reg,1.35)+(G.rec.bosses||0)*0.05));}
 
 /* ---------- combined bonus for computeStats ---------- */
-function extStats(cls){const parts=[jobStats(cls),artStats(),hpStats(),subStats(),legStats(),typeof cosStats==='function'?cosStats():{}],o={};
+/* ---------- Level milestones: every 10 levels past 200, and a new rank every band ---------- */
+const MS_BANDS=[[200,'Awakened','#9ae8ff'],[250,'Ascendant','#7affc8'],[300,'Mythic','#ff6a8a'],[350,'Celestial','#9fe4ff'],[400,'Eternal','#ffffff'],[450,'Primordial','#ff6ad8'],[500,'Transcendent','#ffb040'],[600,'Godlike','#ffd23a'],[700,'Cosmic','#b07aff'],[800,'Infinite','#7affff'],[900,'Omega','#ff4a4a'],[999,'Origin','#ffe680']];
+const MS_CYCLE=[{allStat:2},{boss:3},{ied:2},{hpP:4},{critMul:4},{fd:1}];
+function msBand(l){let b=null;for(const x of MS_BANDS)if(l>=x[0])b=x;return b;}
+function msReward(l){const band=MS_BANDS.find(x=>x[0]===l);if(band)return {fd:3,allStat:5,hpP:5};return MS_CYCLE[(l/10)%MS_CYCLE.length];}
+function msList(){const o=[];for(let l=210;l<=990;l+=10)o.push(l);for(const b of MS_BANDS)if(!o.includes(b[0])&&b[0]>200)o.push(b[0]);return o.sort((a,b)=>a-b);}
+function msStats(){const mx=G.rec.maxLvl||1,o={};if(mx<210)return o;for(const l of msList()){if(l>mx)break;const r=msReward(l);for(const k in r)o[k]=(o[k]||0)+r[k];}return o;}
+function msReached(l){if(l<210)return;const band=MS_BANDS.find(x=>x[0]===l);if(band){HOOK.log(`🏆 <b>Rank up: ${band[1]}</b> (level ${l})! +3% Final Damage, +5% all stats, +5% Max HP.`,'boss');HOOK.toast(`🏆 New rank: ${band[1]}`);HOOK.vfx('levelup');}
+  else if(l%10===0){const r=msReward(l);HOOK.log(`🏆 Level ${l} milestone: ${Object.entries(r).map(([k,v])=>k==='fd'?`+${v}% Final Damage`:statLine(k,v)).join(', ')}.`,'title');}}
+function extStats(cls){const parts=[msStats(),jobStats(cls),artStats(),hpStats(),subStats(),legStats(),typeof cosStats==='function'?cosStats():{}],o={};
   for(const p of parts)for(const k in p){if(k==='ied'){(o.iedList=o.iedList||[]).push(p[k]);continue;}o[k]=(o[k]||0)+p[k];}return o;}
 
 /* ---------- save upgrade ---------- */
@@ -4544,15 +4642,15 @@ function renderTab(){const b=$('tabBody'),st=b.scrollTop;if(UI.tab==='mmenu'&&!i
 function tabSkills(){
   const trees=[['combat','⚔️ Warrior'],['archery','🏹 Archer'],['shadow','🥷 Thief'],['spirit','☯️ Monk'],['magic','🔮 Mage'],['passive','Passive']];
   const myTree={melee:'combat',ranged:'archery',magic:'magic',thief:'shadow',spirit:'spirit'}[S?S.cls:'melee'];if(!UI.skTree||UI._skCls!==(S&&S.cls)){UI.skTree=myTree;UI._skCls=S&&S.cls;}
-  let h=`<div class="tabhead"><div><b class="ap">${G.ap}</b> AP · ${fmt(apSpent())} / ${fmt(TOTAL_AP)} spent</div><div class="seg">${trees.map(([k,n])=>`<button class="mbtn sm ${UI.skTree===k?'on':''}" data-a="sktree" data-v="${k}">${n}</button>`).join('')}</div></div>
+  let h=`<div class="tabhead"><div><b class="ap">${G.ap}</b> AP · ${fmt(apSpent())} / ${fmt(SKILLS.reduce((a,sk)=>{let t=0;for(let i=0;i<skillCap(sk);i++)t+=costAt(sk,i);return a+t;},0))} spent</div><div class="seg">${trees.map(([k,n])=>`<button class="mbtn sm ${UI.skTree===k?'on':''}" data-a="sktree" data-v="${k}">${n}</button>`).join('')}</div></div>
    ${classBanner()}<p class="hint">Click an attack or defense skill to switch it on (orange glow). Skills of the same kind <b>share</b> their trigger chance, so run one attack skill and one defensive skill. Every rank adds permanent stats.</p>`;
   for(const sk of SKILLS.filter(s=>s.tree===UI.skTree)){
     const r=G.skills[sk.id],unl=skillUnlocked(sk),wok=skillWeaponOk(sk),on=!!G.enabled[sk.id]&&sk.type!=='passive',cost=rankCost(sk.id);
     const stats=Object.entries(sk.stats(r)).filter(([k,v])=>Math.round(v)!==0).map(([k,v])=>`${STAT_NAMES[k]||k} +${f0(v)}`).join(', ');
-    let warn='';if(!unl)warn=`<div class="warn">🔒 Requires rank 1 ${sk.unlock.map(id=>SK[id].name).join(', ')}</div>`;else if(!wok&&sk.type!=='passive')warn=`<div class="warn">Needs a ${({melee:'Warrior weapon (sword, axe, mace, spear…)',ranged:'bow or crossbow',thief:'dagger or claw',spirit:'knuckle',magic:'wand or staff'})[sk.req]}.</div>`;
+    const cap=skillCap(sk);let warn='';if(!unl)warn=sk.job&&jobTier(S.cls)<sk.job?`<div class="warn">🔒 Opens at the ${JOB_ORD[sk.job]} job: <b>${JOBS[S.cls][sk.job]}</b> (level ${JOB_LV[sk.job]}, Growth → Job)</div>`:`<div class="warn">🔒 Requires rank 1 ${sk.unlock.map(id=>SK[id].name).join(', ')}</div>`;else if(!wok&&sk.type!=='passive')warn=`<div class="warn">Needs a ${({melee:'Warrior weapon (sword, axe, mace, spear…)',ranged:'bow or crossbow',thief:'dagger or claw',spirit:'knuckle',magic:'wand or staff'})[sk.req]}.</div>`;
     h+=`<div class="sk ${on?'on':''} ${unl?'':'locked'} ${sk.type==='passive'?'passive':''}" ${sk.type!=='passive'&&unl?`data-a="toggle" data-v="${sk.id}"`:''}>
-      <div class="ic">${sk.icon}</div><div class="mid"><div class="t">${sk.name} <span class="rk">${RANKS[r]}</span> <span class="tag">${sk.type}</span>${sk.req?`<span class="tag req">${sk.req}</span>`:''}${sk.mp&&sk.mp(r)>0?`<span class="tag mp">${f0(sk.mp(r))} MP</span>`:''}</div>
-      <div class="d">${sk.info(r,S)}</div>${r<MAXR?`<div class="d nx">Next ${RANKS[r+1]}: ${sk.info(r+1,S)}</div>`:'<div class="d nx">Mastered.</div>'}${stats?`<div class="d st">Permanent: ${stats}</div>`:''}${warn}</div>
+      <div class="ic">${sk.icon}</div><div class="mid"><div class="t">${sk.name} <span class="rk ${r>MAXR?'awk':''}">${RANKS[r]}</span>${sk.job?`<span class="tag job">${JOB_ORD[sk.job]} job</span>`:''} <span class="tag">${sk.type}</span>${sk.req?`<span class="tag req">${sk.req}</span>`:''}${sk.mp&&sk.mp(r)>0?`<span class="tag mp">${f0(sk.mp(r))} MP</span>`:''}</div>
+      <div class="d">${sk.info(r,S)}</div>${r<cap?`<div class="d nx">Next ${RANKS[r+1]}${r+1>MAXR?' (Awakening)':''}: ${sk.info(r+1,S)}</div>`:r<MAXR+AWAKE_MAX?`<div class="d nx">${r>=MAXR?'Awakened to '+RANKS[r]+'. ':'Mastered. '}More Awakening ranks open at the next job advancement.</div>`:'<div class="d nx">Fully awakened.</div>'}${stats?`<div class="d st">Permanent: ${stats}</div>`:''}${warn}</div>
       <div class="rt">${sk.type!=='passive'&&unl?`<div class="tc">${on&&wok?f0(trigChance(sk))+'%':'off'}</div>`:''}${cost!=null?`<button class="mbtn ${unl&&G.ap>=cost?'orange':''}" data-a="rank" data-v="${sk.id}" ${unl&&G.ap>=cost?'':'disabled'}>Rank up<br><small>${cost} AP</small></button>`:'<span class="max">MAX</span>'}</div></div>`;
   }
   return h;
@@ -4813,17 +4911,17 @@ async function importText(str){let json;try{json=await unpackSave(str);}catch(e)
 const ATTR_COL={str:'#e0503a',dex:'#4ac060',int:'#4a8ae8',luk:'#b070e0',will:'#e8d070',hp:'#5ad0c8'};
 if(!UI.tv)UI.tv={x:-980,y:-980,w:1960,h:1960};
 function tipNode(id){const n=TREE.N[id];if(!n)return '';const A=treeSet(),own=A.has(id),path=own?[]:treePath(id),S0=TREE_SECT[n.s];
-  const kind={start:'Starting point',attr:'Attribute',minor:'Passive',notable:'Notable',key:'Keystone'}[n.k];
+  const kind={start:'Starting point',attr:'Attribute',minor:'Passive',notable:'Notable',key:'Keystone',apex:'Apex'}[n.k]+(n.ast?' · Astral Ring':''),mx=nodeMax(n),rk=nodeRank(id);
   let foot='';if(n.k==='start'&&treeState().start==null)foot='<div class="tf ok">Click to begin your tree here (free)</div>';
-  else if(own)foot=`<div class="tf">Allocated · ${treeCanRemove(id)?`right-click to refund (${fmt(treeRefundCost())} gold)`:'cannot refund: other nodes depend on it'}</div>`;
+  else if(own)foot=(mx>1?`<div class="tf ${rk<mx&&treeFree()>0?'ok':''}">Level ${rk}/${mx}${rk<mx?` · click to level up (1 point, ${treeFree()} free)`:' · maxed'}</div>`:'')+`<div class="tf">${rk>1?`Right-click lowers the level (${fmt(Math.round(treeRefundCost()*.25))} gold)`:treeCanRemove(id)?`Right-click to refund (${fmt(treeRefundCost())} gold)`:'Cannot refund: other nodes depend on it'}</div>`;
   else if(path==null)foot='<div class="tf warn">Not reachable yet</div>';else foot=`<div class="tf ${path.length<=treeFree()?'ok':'warn'}">Click to allocate · ${path.length} point${path.length>1?'s':''} (${treeFree()} free)</div>`;
-  return `<div class="mtip ttip"><div class="tname" style="color:${n.k==='key'?'#ffcc33':n.k==='notable'?'#ffe9a0':'#fff'}">${esc(n.n)}</div><div class="trank" style="color:${S0.col}">${kind} · ${S0.name}</div><div class="tsep"></div>${nodeLines(n).map(l=>`<div class="tl">${esc(l)}</div>`).join('')}${foot}</div>`;}
+  return `<div class="mtip ttip"><div class="tname" style="color:${n.k==='key'?'#ffcc33':n.k==='notable'?'#ffe9a0':'#fff'}">${esc(n.n)}</div><div class="trank" style="color:${S0.col}">${kind} · ${S0.name}</div><div class="tsep"></div>${nodeLines(n).map(l=>`<div class="tl">${esc(l)}</div>`).join('')}${mx>1?`<div class="tl dim">Up to ${mx} levels: each extra level adds ${n.k==='notable'||n.k==='apex'?'half of this again':'this again'}.${own&&rk>1?` Now ×${f1(rankMul(n,rk))}.`:''}</div>`:''}${foot}</div>`;}
 function treeSVG(){const A=treeSet(),started=treeState().start!=null,R=new Set();
   if(started)for(const a of A)for(const v of TREE.adj[a])if(!A.has(v)&&TREE.N[v].k!=='start')R.add(v);
   let h=`<svg id="treeSvg" viewBox="${UI.tv.x} ${UI.tv.y} ${UI.tv.w} ${UI.tv.h}" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="tglow"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient></defs>`;
-  TREE_SECT.forEach((S0,s)=>{const a1=(-120+60*s)*Math.PI/180,a2=(-60+60*s)*Math.PI/180;h+=`<path d="M0 0 L${Math.cos(a1)*900} ${Math.sin(a1)*900} A900 900 0 0 1 ${Math.cos(a2)*900} ${Math.sin(a2)*900} Z" fill="${S0.col}" opacity=".06"/>`;
+  TREE_SECT.forEach((S0,s)=>{const a1=(-120+60*s)*Math.PI/180,a2=(-60+60*s)*Math.PI/180;h+=`<path d="M0 0 L${Math.cos(a1)*1320} ${Math.sin(a1)*1320} A1320 1320 0 0 1 ${Math.cos(a2)*1320} ${Math.sin(a2)*1320} Z" fill="${S0.col}" opacity=".06"/>`;
     const lp=[Math.cos((-90+60*s)*Math.PI/180)*900,Math.sin((-90+60*s)*Math.PI/180)*900];h+=`<text x="${lp[0]}" y="${lp[1]}" text-anchor="middle" font-size="34" font-weight="900" fill="${S0.col}" opacity=".35">${S0.name.toUpperCase()}</text>`;});
-  h+=`<circle r="150" fill="none" stroke="#ffffff14" stroke-width="2"/>`;
+  h+=`<circle r="150" fill="none" stroke="#ffffff14" stroke-width="2"/><circle r="880" fill="none" stroke="#9ab0ff22" stroke-width="3" stroke-dasharray="10 14"/><text x="0" y="-1290" text-anchor="middle" font-size="30" font-weight="900" fill="#b8c8ff" opacity=".5">✦ ASTRAL RING ✦</text>`;
   for(const [a,b] of TREE.E){const na=TREE.N[a],nb=TREE.N[b],on=A.has(a)&&A.has(b),half=A.has(a)||A.has(b);
     h+=`<line id="te-${Math.min(a,b)}-${Math.max(a,b)}" x1="${na.x}" y1="${na.y}" x2="${nb.x}" y2="${nb.y}" stroke="${on?'#ffd66b':half&&started?'#a89a70':'#4a4a62'}" stroke-width="${on?6:4}" stroke-linecap="round"/>`;}
   for(const n of TREE.N){const on=A.has(n.id),can=R.has(n.id)||(!started&&n.k==='start'),S0=TREE_SECT[n.s];let g='';
@@ -4832,7 +4930,9 @@ function treeSVG(){const A=treeSet(),started=treeState().start!=null,R=new Set()
     else if(n.k==='attr')g=`<circle r="9" fill="${on?ATTR_COL[n.a]:'#2a2a40'}" stroke="${on?'#ffd66b':ATTR_COL[n.a]}" stroke-width="3"/>`;
     else if(n.k==='minor')g=`<circle r="11" fill="${on?'#d8c48a':'#30304a'}" stroke="${st}" stroke-width="3"/>`;
     else if(n.k==='notable')g=(on?`<circle r="30" fill="url(#tglow)"/>`:'')+`<circle r="18" fill="${on?S0.col:'#2a2a40'}" stroke="${on?'#ffd66b':can?'#e8d8a0':'#9a8a60'}" stroke-width="4"/><circle r="8" fill="${on?'#fff6d0':S0.col}" opacity=".85"/><text y="34" text-anchor="middle" font-size="12" fill="#e8dcc0" opacity=".85">${esc(n.n)}</text>`;
+    else if(n.k==='apex'){const pts=Array.from({length:10},(_,i)=>{const r=i%2?14:32,a=(-90+i*36)*Math.PI/180;return (Math.cos(a)*r).toFixed(1)+','+(Math.sin(a)*r).toFixed(1);}).join(' ');g=(on?`<circle r="54" fill="url(#tglow)"/>`:'')+`<polygon points="${pts}" fill="${on?'#fff2b0':'#24243a'}" stroke="${on?'#ffd66b':S0.col}" stroke-width="5" stroke-linejoin="round"/><circle r="8" fill="${S0.col}"/><text y="52" text-anchor="middle" font-size="16" font-weight="900" fill="#ffe9a0">${esc(n.n)}</text>`;}
     else g=(on?`<circle r="44" fill="url(#tglow)"/>`:'')+`<path d="M0 -28 L24 -14 L24 14 L0 28 L-24 14 L-24 -14 Z" fill="${on?'#3a2a10':'#1e1e30'}" stroke="${on?'#ffd66b':S0.col}" stroke-width="5"/><path d="M0 -15 L13 -7 L13 7 L0 15 L-13 7 L-13 -7 Z" fill="${on?'#ffcc33':S0.col}"/><text y="46" text-anchor="middle" font-size="15" font-weight="800" fill="#ffd66b">${esc(n.n)}</text>`;
+    const mx=nodeMax(n);if(on&&mx>1){const r=nodeRank(n.id),rr=n.k==='attr'?13:n.k==='minor'?15:22;g+=`<g transform="translate(${rr} ${-rr})"><circle r="10" fill="${r>=mx?'#ffcc33':'#1a2240'}" stroke="#ffd66b" stroke-width="2"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="900" fill="${r>=mx?'#3a2400':'#fff'}">${r}</text></g>`;}
     h+=`<g class="tn" id="tn-${n.id}" transform="translate(${n.x} ${n.y})" data-a="tnode" data-v="${n.id}" data-tip="tn:${n.id}">${g}</g>`;}
   return h+'</svg>';}
 function treeSummary(){const o=treeStats(),ks=TREE.N.filter(n=>n.k==='key'&&treeSet().has(n.id));const lines=[];
@@ -4842,11 +4942,11 @@ function tabTree(){const t=treeState(),free=treeFree();
   if(!UI.tvInit&&t.start!=null){const n=TREE.N[t.start];UI.tv={x:n.x*1.6-600,y:n.y*1.6-600,w:1200,h:1200};UI.tvInit=1;}
   return `<div class="treebar"><span class="pts">${free}</span><span class="small">free points · ${treeSpent()}/${treePoints()} spent</span><input id="treeFind" placeholder="Search nodes (e.g. crit, dodge, trigger)" value="${esc(UI.treeFind||'')}"><button class="mbtn xs ${UI.treeRefund?'on':''}" data-a="treerefundmode">↺ Refund mode</button><button class="mbtn xs red" data-a="treereset" ${t.alloc.length?'':'disabled'}>Reset ${fmt(treeResetCost())} gold</button></div>
    <p class="hint">${t.start==null?'<b>Pick a starting point</b> (any of the six coloured hubs). ':''}Earn <b>1 point</b> each time you reach a new highest level, plus <b>2 per Rebirth</b>. ${UI.touch?'Tap a node to see it and allocate the path to it. Drag to pan, pinch to zoom. Use Refund mode to refund.':'Click a node to allocate the shortest path to it. Right-click (or Refund mode) refunds a node. Drag to pan, scroll to zoom.'}</p>
-   <div class="treewrap ${UI.treeFull?'full':''}" id="treeWrap"><div class="tctl"><button data-a="tzoom" data-v="1.25">−</button><button data-a="tzoom" data-v="0.8">+</button><button data-a="tzoom" data-v="0">⌖</button><button data-a="tfull">⛶</button></div>${treeSVG()}<div class="tleg">● attribute ● passive ◉ notable ⬢ keystone</div></div>
+   <div class="treewrap ${UI.treeFull?'full':''}" id="treeWrap"><div class="tctl"><button data-a="tzoom" data-v="1.25">−</button><button data-a="tzoom" data-v="0.8">+</button><button data-a="tzoom" data-v="0">⌖</button><button data-a="tfull">⛶</button></div>${treeSVG()}<div class="tleg">● attribute ● passive ◉ notable ⬢ keystone ★ apex · click an owned node to level it up</div></div>
    <div class="wsub">Your passive bonuses</div>${treeSummary()}`;}
 function treeApplyFind(){const q=(UI.treeFind||'').trim().toLowerCase();document.querySelectorAll('.tn').forEach(g=>{const n=TREE.N[+g.dataset.v];const hit=q&&(n.n.toLowerCase().includes(q)||nodeLines(n).join(' ').toLowerCase().includes(q));g.style.filter=hit?'drop-shadow(0 0 10px #7af0ff) brightness(1.4)':'';});}
 function treeSetVB(){const sv=$('treeSvg');if(sv)sv.setAttribute('viewBox',`${UI.tv.x} ${UI.tv.y} ${UI.tv.w} ${UI.tv.h}`);}
-function treeZoom(f,cx,cy){const v=UI.tv;if(cx==null){cx=v.x+v.w/2;cy=v.y+v.h/2;}const nw=clamp(v.w*f,500,2600);const k=nw/v.w;v.x=cx-(cx-v.x)*k;v.y=cy-(cy-v.y)*k;v.w=nw;v.h=nw;treeSetVB();}
+function treeZoom(f,cx,cy){const v=UI.tv;if(cx==null){cx=v.x+v.w/2;cy=v.y+v.h/2;}const nw=clamp(v.w*f,500,3300);const k=nw/v.w;v.x=cx-(cx-v.x)*k;v.y=cy-(cy-v.y)*k;v.w=nw;v.h=nw;treeSetVB();}
 let TDRAG=null;const TPTR=new Map();let TPINCH=null;
 function treeClientToTree(cx,cy){const sv=$('treeSvg'),r=sv.getBoundingClientRect(),m=Math.min(r.width,r.height),sc=UI.tv.w/m;return [UI.tv.x+(cx-r.left-(r.width-m)/2)*sc,UI.tv.y+(cy-r.top-(r.height-m)/2)*sc,sc];}
 document.addEventListener('pointerdown',e=>{const w=e.target.closest('#treeWrap');if(!w||e.target.closest('.tctl')||(e.pointerType==='mouse'&&e.button!==0))return;
@@ -4954,14 +5054,21 @@ function spdPanel(){const P=spState(),busy=spBusy();let h='';
   return h;}
 function ascList(src){const own=cosState().own;return ASC_COS.filter(c=>c.src===src).map(c=>`<span class="ascchip ${own[c.id]?'own':''}" data-tip="cos:${c.id}">${own[c.id]?'✦':'?'} ${esc(c.n)}${c.mL?` <em>+${c.mL}</em>`:''}</span>`).join('');}
 function tabGrowth(){const t=UI.gtab||'job';
-  let h=isMobile()&&UI.mpanel==='more'&&UI.mtile==='spd'?'':`<div class="tabhead"><div>Growth</div><div class="seg">${[['job','🎖️ Job'],['dun','🏛️ Dungeons'],['spd','💠 Elite & Mythic'],['art','🏺 Artifacts'],['hp','⚜️ Hero Power']].map(([k,n])=>`<button class="mbtn sm ${t===k?'on':''}" data-a="gtab" data-v="${k}">${n}</button>`).join('')}</div></div>`;
-  if(t==='job'){const cls=S.cls,ti=jobTier(cls);
-    h+=`<div class="jobpath">${JOBS[cls].map((n,i)=>`<div class="jobstep ${i<=ti?'done':''} ${i===ti+1?'next':''}"><b>${n}</b><small>${i?`Lv ${JOB_LV[i]}`:'Start'}</small>${i?`<span>${Object.entries(JOB_BONUS[i]).map(([k,v])=>k==='fd'?`+${v}% Final Damage`:statLine(k,v)).join('<br>')}${i===3?'<br>'+Object.entries(JOB_PERK[cls]).map(([k,v])=>statLine(k,v)).join(', '):''}</span>`:''}</div>`).join('<div class="jobarrow">➜</div>')}</div>`;
-    if(ti>=3)h+=`<p class="ok">You have reached the highest job for this class: <b>${jobName(cls)}</b>.</p>`;
-    else{const need=JOB_LV[ti+1],cd=trialCooldown();h+=`<div class="box col"><div>Next: <b>${JOBS[cls][ti+1]}</b> at level ${need}. Win a Trial fight (a boss from your current region) to advance. Job tiers are kept per class, so every class can climb its own path.</div>
-      <div class="btnrow"><button class="mbtn orange" data-a="trial" ${canTrial()&&!cd&&!B.trial&&!B.dun?'':'disabled'}>🎖️ Start the Trial</button><span class="dim small">${G.char.level<need?`Reach level ${need} first (you are ${G.char.level}).`:cd?`Ready again in ${fmtTime(cd)}.`:B.trial?'Trial in progress!':''}</span></div></div>`;}
+  let h=isMobile()&&UI.mpanel==='more'&&UI.mtile==='spd'?'':`<div class="tabhead"><div>Growth</div><div class="seg">${[['job','🎖️ Job'],['ms','🏆 Milestones'],['dun','🏛️ Dungeons'],['spd','💠 Elite & Mythic'],['art','🏺 Artifacts'],['hp','⚜️ Hero Power']].map(([k,n])=>`<button class="mbtn sm ${t===k?'on':''}" data-a="gtab" data-v="${k}">${n}</button>`).join('')}</div></div>`;
+  if(t==='job'){const cls=S.cls,ti=jobTier(cls),last=JOB_LV.length-1;
+    h+=`<div class="jobnow"><span class="jn">${JOB_ORD[ti]==='Start'?'Beginner':JOB_ORD[ti]+' job'}</span><b>${jobName(cls)}</b><small>Awakening ranks open: ${awakeOpen()}/${AWAKE_MAX}</small></div>`;
+    h+=`<div class="jobgrid">${JOBS[cls].map((n,i)=>`<div class="jobstep ${i<=ti?'done':''} ${i===ti+1?'next':''}"><em>${JOB_ORD[i]}</em><b>${n}</b><small>${i?`Lv ${JOB_LV[i]}`:'Start'}</small>${i?`<span>${Object.entries(JOB_BONUS[i]).map(([k,v])=>k==='fd'?`+${v}% Final Damage`:statLine(k,v)).join('<br>')}${JOB_PERK_AT.includes(i)?'<br>'+Object.entries(JOB_PERK[cls]).map(([k,v])=>statLine(k,v)).join(', '):''}${JOB_UNLOCK[i]?`<br><i>✦ ${JOB_UNLOCK[i]}</i>`:''}</span>`:''}</div>`).join('')}</div>`;
+    if(ti>=last)h+=`<p class="ok">You have reached the final job for this class: <b>${jobName(cls)}</b>.</p>`;
+    else{const need=JOB_LV[ti+1],cd=trialCooldown();h+=`<div class="box col"><div>Next: <b>${JOBS[cls][ti+1]}</b> (${JOB_ORD[ti+1]} job) at level ${need}. Win a Trial fight (a boss from your current region) to advance. Job tiers are kept per class.</div>
+      <div class="btnrow"><button class="mbtn orange" data-a="trial" ${canTrial()&&!cd&&!B.trial&&!B.dun&&!B.sp?'':'disabled'}>🎖️ Start the Trial</button><span class="dim small">${G.char.level<need?`Reach level ${need} first (you are ${G.char.level}).`:cd?`Ready again in ${fmtTime(cd)}.`:B.trial?'Trial in progress!':''}</span></div></div>`;}
     h+=`<p class="dim small">Final Damage multiplies all your damage after every other bonus.</p>`;}
   else if(t==='spd')h+=spdPanel();
+  else if(t==='ms'){const mx=G.rec.maxLvl||1,b=msBand(mx),tot=msStats(),L=msList();const nx=L.find(l=>l>mx);
+    h+=`<div class="msnow" style="--mc:${b?b[2]:'#9aa0aa'}"><span>Rank</span><b>${b?b[1]:'Unranked'}</b><small>Highest level ${mx} / ${LV_CAP}${nx?` · next milestone at ${nx}`:''}</small></div>
+      <p class="hint">Past level 200 every 10 levels gives a permanent bonus, and every new <b>rank</b> gives a big one. They count your highest level ever, so they stay through Rebirth. The level cap is now <b>${LV_CAP}</b>.</p>
+      <div class="wsub">Your milestone bonuses</div><div class="pills">${Object.entries(tot).map(([k,v])=>`<span class="pill on">${k==='fd'?`+${v}% Final Damage`:statLine(k,v)}</span>`).join('')||'<span class="dim small">Reach level 210 for your first milestone.</span>'}</div>`;
+    for(let bi=0;bi<MS_BANDS.length;bi++){const [bl,bn,bc]=MS_BANDS[bi],end=(MS_BANDS[bi+1]||[1000])[0];const ls=L.filter(l=>l>=bl&&l<end&&l>200);if(!ls.length)continue;
+      h+=`<div class="msband" style="--mc:${bc}"><div class="msbh"><b>${bn}</b><small>Lv ${bl}${end<1000?'–'+(end-1):''}</small></div><div class="msrow">${ls.map(l=>{const r=msReward(l),got=mx>=l,big=MS_BANDS.some(x=>x[0]===l);return `<span class="ms ${got?'got':''} ${big?'big':''}" title="${Object.entries(r).map(([k,v])=>k==='fd'?`+${v}% Final Damage`:statLine(k,v)).join(', ')}"><b>${l}</b><small>${Object.entries(r).map(([k,v])=>k==='fd'?`FD +${v}%`:(STAT_NAMES[k]||k).replace('Ignored Enemy DEF','IED').replace('Critical Damage','Crit Dmg').replace('Crit Mult','Crit Dmg')+` +${v}%`).join('<br>')}</small></span>`;}).join('')}</div></div>`;}}
   else if(t==='dun'){const D=dunState();
     h+=`<p class="hint">Each dungeon has <b>${dunKeysMax()} keys a day</b> (resets at midnight). A key is only used when you win. Clear a level once to unlock the next and to <b>Quick Clear</b> it instantly with a key.</p><div class="dungrid">`;
     for(const Dg of DUNGEONS){const lv=dunLevel(Dg.id),nx=Math.min(DUN_MAX,lv+1),k=D.keys[Dg.id]||0,sel=Math.min(nx,Math.max(1,(UI.dunSel&&UI.dunSel[Dg.id])||nx));
@@ -5251,10 +5358,12 @@ const ACT={
   xferload:()=>{importText($('xferIn').value);},
   tnodeAlloc:v=>{const r=treeAllocate(+v);if(!r.ok)HOOK.toast(r.why==='points'?`Need ${r.need} points (you have ${treeFree()}).`:'That node is not reachable yet.');else saveGame();closeModal();},
   tnode:v=>{if(UI.treeDragged)return;if(UI.treeRefund){ACT.trefund(v);return;}
-    if(UI.touch){const id=+v,own=treeSet().has(id),path=own?[]:treePath(id);openModal(`<button class="x" data-a="close">✕</button>${tipNode(id)}<div class="btnrow" style="margin-top:8px">${own?`<button class="mbtn red" data-a="trefundc" data-v="${id}" ${treeCanRemove(id)?'':'disabled'}>Refund (${fmt(treeRefundCost())} gold)</button>`:`<button class="mbtn orange" data-a="tnodeAlloc" data-v="${id}" ${path&&path.length<=Math.max(treeFree(),treeState().start==null?1:0)?'':'disabled'}>${treeState().start==null?'Start here':`Allocate (${path?path.length:'-'} pt)`}</button>`}<button class="mbtn" data-a="close">Close</button></div>`);return;}const r=treeAllocate(+v);
+    if(UI.touch){const id=+v,own=treeSet().has(id),path=own?[]:treePath(id);openModal(`<button class="x" data-a="close">✕</button>${tipNode(id)}<div class="btnrow" style="margin-top:8px">${own?`${nodeMax(TREE.N[id])>1?`<button class="mbtn orange" data-a="trankup" data-v="${id}" ${nodeRank(id)<nodeMax(TREE.N[id])&&treeFree()>0?'':'disabled'}>Level up (${nodeRank(id)}/${nodeMax(TREE.N[id])})</button>`:''}<button class="mbtn red" data-a="trefundc" data-v="${id}" ${nodeRank(id)>1||treeCanRemove(id)?'':'disabled'}>${nodeRank(id)>1?`Lower level (${fmt(Math.round(treeRefundCost()*.25))} gold)`:`Refund (${fmt(treeRefundCost())} gold)`}</button>`:`<button class="mbtn orange" data-a="tnodeAlloc" data-v="${id}" ${path&&path.length<=Math.max(treeFree(),treeState().start==null?1:0)?'':'disabled'}>${treeState().start==null?'Start here':`Allocate (${path?path.length:'-'} pt)`}</button>`}<button class="mbtn" data-a="close">Close</button></div>`);return;}if(treeSet().has(+v)){const q=treeRankUp(+v);if(q.ok){HOOK.log(`🌳 <b>${esc(TREE.N[+v].n)}</b> is now level ${q.r}.`,'sys');saveGame();}else HOOK.toast(q.why==='max'?'That node is already at its highest level.':q.why==='points'?'No free points.':'');return;}
+    const r=treeAllocate(+v);
     if(!r.ok)HOOK.toast(r.why==='points'?`Need ${r.need} points (you have ${treeFree()}).`:'That node is not reachable yet.');else if(r.n)HOOK.log(`🌳 Allocated ${r.n} passive${r.n>1?'s':''} toward <b>${esc(TREE.N[+v].n)}</b>.`,'sys');else HOOK.log(`🌳 Your passive tree begins at <b>${esc(TREE.N[+v].n)}</b>.`,'sys');saveGame();},
   trefundc:v=>{closeModal();ACT.trefund(v);},
-  trefund:v=>{const r=treeRefund(+v);if(!r.ok)HOOK.toast(r.why==='gold'?`Refund costs ${fmt(treeRefundCost())} gold.`:'Other nodes depend on this one; refund those first.');else{HOOK.toast(`Refunded ${TREE.N[+v].n}${r.c?` (−${fmt(r.c)} gold)`:''}`);saveGame();}},
+  trankup:v=>{const q=treeRankUp(+v);if(q.ok){HOOK.log(`🌳 <b>${esc(TREE.N[+v].n)}</b> is now level ${q.r}.`,'sys');saveGame();ACT.tnode(v);}else HOOK.toast(q.why==='max'?'Already at its highest level.':'No free points.');},
+  trefund:v=>{const r=treeRefund(+v);if(!r.ok)HOOK.toast(r.why==='gold'?`Refund costs ${fmt(treeRefundCost())} gold.`:'Other nodes depend on this one; refund those first.');else{HOOK.toast(`${r.rank?'Lowered':'Refunded'} ${TREE.N[+v].n}${r.c?` (−${fmt(r.c)} gold)`:''}`);saveGame();}},
   treerefundmode:()=>{UI.treeRefund=!UI.treeRefund;},
   treereset:()=>{const c=treeResetCost();if(!confirm(`Reset the whole passive tree for ${fmt(c)} gold? (Free when you Rebirth.)`))return;if(treeReset())HOOK.toast('Passive tree reset.');else HOOK.toast('Not enough gold.');},
   tzoom:v=>{if(+v===0){UI.tv={x:-980,y:-980,w:1960,h:1960};treeSetVB();}else treeZoom(+v);},
@@ -5323,7 +5432,7 @@ window.addEventListener('beforeunload',saveGame);window.addEventListener('pagehi
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 /* ---------- updates: ask the server which build is current (bypassing every cache) ---------- */
-const BWE_BUILD='20261225-234743',BWE_BUILD_LABEL='build Dec 25, 23:47 PT';
+const BWE_BUILD='20261225-235916',BWE_BUILD_LABEL='build Dec 25, 23:59 PT';
 const ONLINE_COPY=/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'||location.hostname==='localhost';
 let UPD_SHOWN=false;
 async function checkUpdate(manual){
