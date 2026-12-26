@@ -1114,7 +1114,7 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(1
  <circle cx="60" cy="58" r="10" fill="url(#slgJ)"/></g><circle cx="56" cy="54" r="3" fill="#fff" opacity=".85"/>
  <path class="lgshine" d="M60 30 L82 42 L80 70 L60 88 L40 70 L38 42Z" fill="#fff" opacity="0"/></svg><div class="lgword"><b>BATTLE</b><i>without</i><b class="end">END</b></div></div><div class="spb"><i></i></div><small>LOADING</small></div></div>
 <div id="app">
-  <header id="top"><div class="logo" title="build Dec 26, 12:27 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 26, 12:27 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
+  <header id="top"><div class="logo" title="build Dec 26, 13:38 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 26, 13:38 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
   <main id="main">
     <aside id="left" class="win"><div class="wt">CHARACTER</div><div id="charBody"></div></aside>
     <section id="center"><div id="stage"></div><div id="chat"><div class="ct">BATTLE LOG</div><div id="log"></div></div></section>
@@ -4525,7 +4525,7 @@ function monStats(){const D=diceState(),o={};for(const id in D.mon){const M=MON_
 const _kStats2=kStats;kStats=function(){const o=_kStats2(),m=monStats();for(const k in m)o[k]=(o[k]||0)+m[k];return o;};
 /* dice are rare: region bosses 5%, elites 0.6%, any monster 0.03%; also tower, gates and the daily track */
 function diceGive(n,why){const D=diceState();D.n+=n;HOOK.log(`🎲 <b>+${n} Fate ${n>1?'Dice':'Die'}</b>${why?` (${why})`:''}! Roll them in the Monument Garden.`,'boss');HOOK.toast(`🎲 Fate Die found!`);}
-const _win2=win;win=function(){const m=B.m;_win2();if(!m)return;let p=0;if(m.kind==='boss'&&!m.enc)p=5;else if(m.enc==='sp')p=1.5;else if(m.kind==='elite')p=.6;else p=.03;if(diceGodOn())p*=1.25;if(chance(p))diceGive(1,m.kind==='boss'?'boss drop':'lucky drop');};
+const _win2=win;win=function(){const m=B.m;_win2();if(!m)return;let p=0;if(m.kind==='boss'&&!m.enc)p=5;else if(m.enc==='sp')p=1.5;else if(m.kind==='elite')p=.6;else p=.03;if(diceGodOn())p*=1.25;p*=1+.1*legLv('dicebless');if(chance(p))diceGive(1,m.kind==='boss'?'boss drop':'lucky drop');};
 function diceGodOn(){return monStars('dicegod')>0;}
 const _spComplete3=spComplete;spComplete=function(P){const tw=P&&P.type==='tower'&&P.L>KS().tower.best,gt=P&&P.type==='gate'&&P.L>gateState().best;_spComplete3(P);
   if(tw&&P.L%25===0)diceGive(1,`tower floor ${P.L}`);if(gt&&P.L%5===0)diceGive(1,`Power Gate ${P.L}`);};
@@ -4631,6 +4631,42 @@ petAutoWhy=function(p){const o=G.opts;if(p.lock)return '';petVary(p);
 const PET_WHY_TXT={quality:'low quality',dmg:'low damage',hp:'low HP',few:'few abilities',want:'missing wanted abilities',nature:'unwanted nature',passive:'missing wanted passives',nopass:'no passives',old:'from an old region',level:'low level',dupe:'better ones of the same kind'};
 /* Shield Wall soaks damage before your HP */
 const _monsterStrike=monsterStrike;monsterStrike=function(mult){const h0=B.p.hp,r=_monsterStrike(mult);if(B.pShield>0&&B.p.hp<h0){const a=Math.min(h0-B.p.hp,B.pShield);B.p.hp+=a;B.pShield-=a;HOOK.float('p','🛡 '+fmt(a),'dim');}return r;};
+
+/* =====================================================================
+   Legacy Tree expansion: higher caps, four new layers, 18 new nodes
+   ===================================================================== */
+{const MX={might:30,fortune:30,study:30,hardy:30,headstart:40,treasure:30,slayer:30,honor:30,mythic:20,eternal:20,keys:5,stagefast:3,artslot:3,subpet:3};for(const n of LEGACY)if(MX[n.id])n.max=MX[n.id];}
+LEG_ROWS.push('Canopy','Heartwood','Starbloom','World Seed');
+LEGACY.push(
+  {id:'ironwill',n:'Iron Will',ic:'🪨',row:0,max:20,c:3,d:l=>`−${(l*.5).toFixed(1)}% damage taken`,st:l=>({dr:l*.5})},
+  {id:'keeneye',n:'Keen Eye',ic:'🎯',row:0,max:20,c:3,d:l=>`+${l}% critical rate, +${l*2}% critical damage`,st:l=>({crit:l,critMul:l*2})},
+  {id:'portal',n:'Rift Sense',ic:'🌀',row:1,need:15,max:10,c:6,d:l=>`+${l*15}% chance for special dungeon portals`},
+  {id:'trainer',n:"Trainer's Legacy",ic:'💪',row:1,need:15,max:10,c:8,d:l=>`Gold Training costs −${l*3}%`},
+  {id:'dicebless',n:'Dice Blessing',ic:'🎲',row:4,need:400,max:5,c:60,d:l=>`+${l*10}% Fate Dice drop chance`},
+  {id:'petwhisper',n:'Pet Whisperer',ic:'🐾',row:4,need:400,max:20,c:25,d:l=>`Pets deal +${l*5}% damage and have +${l*5}% HP`},
+  {id:'climber',n:'Tower Climber',ic:'🗼',row:4,need:400,max:10,c:40,d:l=>`Infinite Tower bonuses +${l*5}%`},
+  {id:'ancient',n:'Ancient Blood',ic:'🩸',row:4,need:400,max:20,c:35,d:l=>`+${l*3}% Final Damage, +${l*3}% Boss Damage`,st:l=>({fd:l*3,boss:l*3})},
+  {id:'codexsch',n:'Codex Scholar',ic:'📖',row:5,need:1000,max:10,c:80,d:l=>`Codex bonuses +${l*10}%`},
+  {id:'starseek',n:'Star Seeker',ic:'⭐',row:5,need:1000,max:10,c:80,d:l=>`Region star bonuses +${l*10}%`},
+  {id:'sealbear',n:'Seal Bearer',ic:'🔱',row:5,need:1000,max:10,c:90,d:l=>`Power Gate seal bonuses +${l*5}%`},
+  {id:'heartwood',n:'Heartwood Core',ic:'🌲',row:5,need:1000,max:20,c:70,d:l=>`+${l*4}% Max HP, +${l*3} all stats`,st:l=>({hpP:l*4,allStat:l*3})},
+  {id:'gildfate',n:'Gilded Fate',ic:'✨',row:6,need:2500,max:5,c:200,d:l=>`Each roll without a monument fills the Fate meter +${l*2}% more`},
+  {id:'overflow',n:'Overflowing Essence',ic:'💧',row:6,need:2500,max:10,c:180,d:l=>`+${l*10}% Legacy Essence from rebirth`},
+  {id:'awaksoul',n:'Awakened Soul',ic:'🌟',row:6,need:2500,max:5,c:300,d:l=>`+${l} Awakening rank${l>1?'s':''} for every skill`},
+  {id:'kings',n:'Legacy of Kings',ic:'👑',row:6,need:2500,max:10,c:220,d:l=>`+${l*5} passive tree points`},
+  {id:'worldtree',n:'The World Tree',ic:'🌳',row:7,need:6000,max:10,c:600,d:l=>`+${l*5}% Final Damage, +${l*5}% Max HP, +${l*10} all stats`,st:l=>({fd:l*5,hpP:l*5,allStat:l*10})},
+  {id:'infroot',n:'Infinity Root',ic:'♾️',row:7,need:6000,max:1,c:2000,d:()=>`+0.5% damage for every rebirth you have done (${(G?G.rebirths:0)*.5}% now)`,st:()=>({dmg:(G?G.rebirths:0)*.5})});
+/* softer cost curve past level 10 so the higher caps stay reachable */
+legCost=function(n){const l=legLv(n.id);return Math.round(n.c*Math.pow(1.35,Math.min(l,10))*Math.pow(1.12,Math.max(0,l-10)));};
+/* hook the new nodes into their systems */
+{const _tc=trainCost;trainCost=function(T,l){return Math.ceil(_tc(T,l)*(1-.03*legLv('trainer')));};}
+{const _ps=petStats;petStats=function(p){const o=_ps(p),k=1+.05*legLv('petwhisper');if(k>1){o.atkMin*=k;o.atkMax*=k;o.pct*=k;o.hp=Math.round(o.hp*k);}return o;};}
+{const mul=(f,id,per)=>function(){const o=f(),k=1+per*legLv(id);if(k>1)for(const x in o)o[x]=Math.round(o[x]*k*10)/10;return o;};
+  towerStats=mul(towerStats,'climber',.05);codexStats=mul(codexStats,'codexsch',.1);regionStarStats=mul(regionStarStats,'starseek',.1);gateStats=mul(gateStats,'sealbear',.05);}
+{const _re=rebirthEssence;rebirthEssence=function(){return Math.round(_re()*(1+.1*legLv('overflow')));};}
+{const _ao=awakeOpen;awakeOpen=function(){return Math.min(AWAKE_MAX,_ao()+legLv('awaksoul'));};}
+{const _tb=treeBonusPts;treeBonusPts=function(){return _tb()+5*legLv('kings');};}
+{const _df=diceFinish;diceFinish=function(){const D=diceState(),p0=D.pity,r=_df();if(r&&!r.mon&&D.pity>p0&&legLv('gildfate'))D.pity=Math.min(100,D.pity+2*legLv('gildfate'));return r;};}
 
 </script>
 <script>
@@ -6953,7 +6989,7 @@ window.addEventListener('beforeunload',saveGame);window.addEventListener('pagehi
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 /* ---------- updates: ask the server which build is current (bypassing every cache) ---------- */
-const BWE_BUILD='20261226-122726',BWE_BUILD_LABEL='build Dec 26, 12:27 PT';
+const BWE_BUILD='20261226-133810',BWE_BUILD_LABEL='build Dec 26, 13:38 PT';
 const ONLINE_COPY=/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'||location.hostname==='localhost';
 let UPD_SHOWN=false;
 async function checkUpdate(manual){
