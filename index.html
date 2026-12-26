@@ -891,11 +891,12 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(1
 .msbh b{color:var(--mc);font:italic 900 15px Georgia,serif}.msbh small{color:#c6d0e0}
 .msrow{display:flex;flex-wrap:wrap;gap:4px;padding:6px}.ms{display:flex;flex-direction:column;align-items:center;min-width:58px;padding:3px 4px;border:1px solid #d6dae1;border-radius:5px;background:#f4f5f7;font-size:10px;color:#7a8494;line-height:1.2;text-align:center}
 .ms b{font-size:12px;color:#4a5466}.ms.got{background:linear-gradient(#fff7d6,#ffe9a0);border-color:#d8a020;color:#6a4a00}.ms.got b{color:#a85a00}.ms.big{border-width:2px;border-color:var(--mc)}.ms.big.got{box-shadow:0 0 6px #ffb020}
+.pbase{display:inline-block;margin-left:4px;padding:0 6px;border-radius:6px;background:#eef3fa;border:1px solid #b9c8dc;color:#2a4a70;font-weight:700;font-size:10.5px;cursor:help}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="stickerOL" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="d"/><feFlood flood-color="#3a2418"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
 <div id="app">
-  <header id="top"><div class="logo" title="build Dec 25, 23:59 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 25, 23:59 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
+  <header id="top"><div class="logo" title="build Dec 26, 00:37 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 26, 00:37 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
   <main id="main">
     <aside id="left" class="win"><div class="wt">CHARACTER</div><div id="charBody"></div></aside>
     <section id="center"><div id="stage"></div><div id="chat"><div class="ct">BATTLE LOG</div><div id="log"></div></div></section>
@@ -1870,7 +1871,7 @@ let G=null,S=null,B=null,CP=0;
 function freshRec(){return {kills:0,bosses:0,deaths:0,totalDmg:0,maxHit:0,maxTaken:0,critStreak:0,maxCritStreak:0,failStreak:0,maxFail:0,maxStar:0,maxPot:0,maxAge:0,lv50at10:false,maxCP:0,drops:0,captures:0};}
 function ageGrowth(b,R,age){const f=age<20?1:.5;b.hp+=3*R.hp*f;b.mp+=1.5*R.mp*f;for(const k of ['str','dex','int','will','luk'])b[k]+=GRADE[R.g[k]]*1.6*f;}
 function baseFor(race,age){const R=RACES[race];const b={hp:40*R.hp,mp:20*R.mp,str:10,dex:10,int:10,will:10,luk:10};for(const k in R.start)b[k]+=R.start[k];for(let a=10;a<age;a++)ageGrowth(b,R,a);return b;}
-function defaultOpts(){return {speed:1,autoBoss:true,autoRetreat:true,autoAdvance:true,autoStage:true,autoSell:[true,false,false,false],autoDust:false,autoQ:2,autoT:3,keepG:99,petAR:false,petMinSk:0,petMinQ:0,petWant:[],petWantAll:false,petKeepRoyal:true,petKeepII:true,autoEquip:false,keepPow:true,keepSet:true,keepPot:5,asv:3,keepUp:true,autoReveal:true,autoBounty:false,offline:true,compactLog:false,paused:false,vfx:true};}
+function defaultOpts(){return {speed:1,autoBoss:true,autoRetreat:true,autoAdvance:true,autoStage:true,autoSell:[true,false,false,false],autoDust:false,autoQ:2,autoT:3,keepG:99,petAR:false,petMinSk:0,petMinQ:0,petWant:[],petWantAll:false,petKeepRoyal:true,petKeepII:true,autoEquip:false,keepPow:true,keepSet:true,keepPot:5,asv:3,autoWeak:-1,autoEqPct:2,petMinDmg:0,petMinHp:0,keepUp:true,autoReveal:true,autoBounty:false,offline:true,compactLog:false,paused:false,vfx:true};}
 /* starting weapon and attack skill per class */
 const STARTER={melee:['sword','Wooden Saber','smash'],ranged:['bow','Wooden Bow','mirage'],magic:['wand','Apprentice Wand','firebolt'],thief:['dagger','Rusty Dagger','luckyseven'],spirit:['knuckle','Cloth Wraps','flurry']};
 function newGame(name,race,age,cls){
@@ -2005,6 +2006,7 @@ function autoSellWhy(it,inBag){const o=G.opts;if(it.locked)return '';
   if(o.keepPow&&bonusPowers(it))return '';
   if(o.keepPot<5&&((it.pot&&it.pot.rank>=o.keepPot)||(it.apot&&it.apot.rank>=o.keepPot)))return '';
   if((it.q||0)<o.autoQ&&!(gradeOf(it.t)>=o.keepG))return 'q';
+  if(o.autoWeak>=0&&S&&upgradeScore(it)<=-o.autoWeak)return 'weak';
   return '';}
 function autoSellHit(it){return !!autoSellWhy(it,false);}
 function autoSellBag(){return G.bag.filter(it=>autoSellWhy(it,true));}
@@ -2018,7 +2020,7 @@ function addToBag(it,src){
     if(!G.opts.compactLog&&(it.q||0)>=2)HOOK.log(`Auto-sold <span style="color:${qCol(it)}">${esc(it.name)}</span> for ${fmt(v)} gold`,'dim');return false;}
   if(G.bag.length>=G.bagMax){G.gold+=itemValue(it);HOOK.log(`Bag full — sold ${esc(it.name)} for ${fmt(itemValue(it))} gold`,'dim');return false;}
   if(src==='drop'||src==='chest')it.nw=true;G.bag.push(it);HOOK.dirty('bag');
-  if(G.opts.autoEquip&&(src==='drop'||src==='chest')&&!it.locked&&upgradeScore(it)>=2){const T=TYPES[it.type];if(T.slot!=='secondary'||secondaryOk(it,G.eq.weapon)){if(equip(it.id)){it.nw=false;HOOK.log(`⚡ Auto-equipped <span style="color:${qCol(it)}">${esc(it.name)}</span>`,'loot');}}}
+  if(G.opts.autoEquip&&(src==='drop'||src==='chest')&&!it.locked&&upgradeScore(it)>=(G.opts.autoEqPct||2)){const T=TYPES[it.type];if(T.slot!=='secondary'||secondaryOk(it,G.eq.weapon)){if(equip(it.id)){it.nw=false;HOOK.log(`⚡ Auto-equipped <span style="color:${qCol(it)}">${esc(it.name)}</span>`,'loot');}}}
   return true;
 }
 function equip(id,slot){
@@ -2134,11 +2136,14 @@ function setPet(id){id=+id;G.activePet=G.activePet===id?null:id;if(B){const p=ac
 const PET_QR=[['D',0,'#9aa0aa'],['C',95,'#3ab05a'],['B',99,'#3a8ae0'],['A',103,'#a05ae0'],['S',107,'#ff8a1a']];
 function petBaseQ(p){return Math.round((p.q||1)/(p.boss?1.35:1)*100);}
 function petQRank(p){const b=petBaseQ(p);let r=PET_QR[0];for(const x of PET_QR)if(b>=x[1])r=x;return r;}
+/* level-1 share of your damage / HP: what a pet brings before levelling (region, type, quality, Aggressive) */
+function petBase(p){const A=ARCH[SPECIES[p.sp].arch],k=(1+MAPS[p.mi].mod*0.06)*(p.q||1),ag=petHas(p,'aggressive');return {dmg:Math.round((0.124)*A.atk*k*(1+(ag===2?.3:ag?.2:0))*1000)/10,hp:Math.round(0.356*A.hp*k*1000)/10,prot:Math.round(Math.min(50,(2+MAPS[p.mi].mod*4)*A.prot))};}
 function petValue(p){const sk=p.skills.reduce((a,x)=>a+x.t,0);return Math.max(10,Math.round(40*Math.pow(IP[Math.min(p.mi,MAXT)],1.4)*(1+p.lvl/20)*(p.q||1)*(p.boss?3:1)*(1+sk*0.6)));}
 function releasePet(id){id=+id;const p=G.pets.find(x=>x.id===id);if(!p)return 0;const v=petValue(p);G.pets=G.pets.filter(x=>x.id!==id);if(G.activePet===id)G.activePet=null;if(G.subPets)G.subPets=G.subPets.filter(x=>x!==id);G.gold+=v;G.rec.petGold=(G.rec.petGold||0)+v;recalc();HOOK.dirty('tab');return v;}
 /* auto-release: keep rules first, then release if too few abilities or missing the wanted ones */
 function petAutoWhy(p){const o=G.opts;if(p.lock)return '';if(o.petKeepRoyal&&p.boss)return '';if(o.petKeepII&&p.skills.some(x=>x.t===2))return '';
   if(o.petMinQ&&petBaseQ(p)<o.petMinQ)return 'quality';
+  if(o.petMinDmg||o.petMinHp){const b=petBase(p);if(o.petMinDmg&&b.dmg<o.petMinDmg)return 'dmg';if(o.petMinHp&&b.hp<o.petMinHp)return 'hp';}
   if(o.petMinSk&&p.skills.length<o.petMinSk)return 'few';
   if(o.petWant&&o.petWant.length){const has=o.petWant.filter(w=>p.skills.some(x=>x.id===w)).length;if(o.petWantAll?has<o.petWant.length:has===0)return 'want';}
   return '';}
@@ -4752,13 +4757,13 @@ function equipBest(){let n=0;const bySlot={};for(const it of G.bag){const sc=upS
   for(const sl in bySlot){const it=bySlot[sl].it;if(sl==='ring'){const a=G.eq.ring1,b=G.eq.ring2;const tgt=!a?'ring1':!b?'ring2':(powerScoreOf(a)<=powerScoreOf(b)?'ring1':'ring2');if(equip(it.id,tgt))n++;}else if(equip(it.id))n++;}
   return n;}
 function powerScoreOf(it){return itemValue(it);}
-function autoSellSummary(){const o=G.opts,p=[];if(o.autoT)p.push(`${o.autoT}+ tiers below your gear`);if(o.autoQ)p.push(`below <b style="color:${QUAL[o.autoQ].c}">${QUAL[o.autoQ].n}</b>${o.keepG<GRADES.length?` (except ${GRADES[o.keepG][0]}+)`:''}`);return p.length?'Selling drops '+p.join(' or '):'Auto-sell is off.';}
+function autoSellSummary(){const o=G.opts,p=[];if(o.autoT)p.push(`${o.autoT}+ tiers below your gear`);if(o.autoQ)p.push(`below <b style="color:${QUAL[o.autoQ].c}">${QUAL[o.autoQ].n}</b>${o.keepG<GRADES.length?` (except ${GRADES[o.keepG][0]}+)`:''}`);if(o.autoWeak>=0)p.push(o.autoWeak?`${o.autoWeak}%+ weaker than worn`:'not better than worn');return (p.length?'Selling drops '+p.join(' or '):'Auto-sell is off.')+(o.autoEquip?` · Auto-equip at +${o.autoEqPct||2}%`:'');}
 function gearTierText(){const ts=SLOTS.map(sl=>G.eq[sl]).filter(Boolean).map(e=>e.t);if(!ts.length)return 'no gear yet';const lo=Math.min(...ts)+1,hi=Math.max(...ts)+1;return lo===hi?`T${hi}`:`T${lo}–T${hi}`;}
 function autoSellModal(){const o=G.opts,odd=i=>{const v=qOdds('normal').slice(0,i).reduce((a,b)=>a+b,0)*100;return v>=99?v.toFixed(v>=99.9?2:1):v>=1?Math.round(v):v.toFixed(1);};
   const bag=autoSellBag(),bagG=bag.reduce((a,it)=>a+itemValue(it),0),nT=bag.filter(it=>autoSellWhy(it,true)==='tier').length;
   const chip=(a,v,on,html,c)=>`<button class="aschip ${on?'on':''}" data-a="${a}" data-v="${v}" ${c?`style="--qc:${c}"`:''}>${html}</button>`;
   openModal(`<button class="x" data-a="close">✕</button><h3>⚙ Auto-sell</h3>
-   <p class="small">New drops are checked the moment they land. An item is sold if it breaks <b>either</b> rule below, unless something in <b>Always keep</b> protects it. Items already in your bag are only sold when you press <b>Sell them now</b> at the bottom. Locked items are never sold.</p>
+   <p class="small">New drops are checked the moment they land. An item is sold if it breaks <b>any</b> rule below, unless something in <b>Always keep</b> protects it. Items already in your bag are only sold when you press <b>Sell them now</b> at the bottom. Locked items are never sold.</p>
    <div class="asbox"><div class="ash"><b>1 · Outdated tier</b><span class="small dim">You wear ${gearTierText()}</span></div>
      <div class="small">Sell drops that are this many tiers below the item you wear in the same slot. Any quality, and even with good potential or powers (only set items, upgrades and locked items are spared).</div>
      <div class="asrow">${[[0,'Off'],[1,'1 below'],[2,'2 below'],[3,'3 below'],[5,'5 below'],[8,'8 below']].map(([v,l])=>chip('setautot',v,o.autoT===v,`<b>${l}</b>`)).join('')}</div></div>
@@ -4767,10 +4772,13 @@ function autoSellModal(){const o=G.opts,odd=i=>{const v=qOdds('normal').slice(0,
      <div class="asrow q">${QUAL.slice(0,QMAX).map((q,i)=>chip('setautoq',i,o.autoQ===i,`<b>${i?'&lt; '+q.n:'Off'}</b><small>${i?`~${odd(i)}% of drops`:'keep all'}</small>`,q.c)).join('')}</div>
      <div class="small" style="margin-top:6px">…but keep <b>every</b> quality from this grade up (top grades are strong even at Common):</div>
      <div class="asrow">${chip('setkeepg',99,o.keepG>=GRADES.length,'<b>Off</b>')}${GRADES.slice(3).map(([n,t],k)=>chip('setkeepg',k+3,o.keepG===k+3,`<b>${n}</b><small>T${t+1}+</small>`)).join('')}</div></div>
+   <div class="asbox"><div class="ash"><b>3 · Weaker than what I wear</b></div><div class="small">Sell drops that would lower your power if you wore them (same check as the ▲ upgrade arrows).</div>
+     <div class="asrow">${[[-1,'Off'],[0,'Not better'],[5,'5%+ weaker'],[15,'15%+ weaker']].map(([v,l])=>chip('setautoweak',v,o.autoWeak===v,`<b>${l}</b>`)).join('')}</div></div>
    <div class="asbox"><div class="ash"><b>Always keep</b></div>
      ${[['keepUp','The best upgrade for each slot'],['keepPow','Items with bonus powers ✦ (more than their tier normally rolls)'],['keepSet','Set items']].map(([k,l])=>`<label class="opt"><input type="checkbox" data-a="opt" data-v="${k}" ${o[k]?'checked':''}><span>${l}</span></label>`).join('')}
      <label class="opt">Potential of <select data-c="keeppot">${[['5','(off)'],['1','Rare'],['2','Epic'],['3','Unique'],['4','Legendary']].map(([v,l])=>`<option value="${v}" ${String(o.keepPot)===v?'selected':''}>${l}</option>`).join('')}</select> or better</label><div class="small dim">Luck raises potential ranks: past tier 25 most drops have Legendary potential, so this rule would keep almost everything there. Off by default.</div></div>
-   <div class="asbox"><div class="ash"><b>Auto-equip</b></div><label class="opt"><input type="checkbox" data-a="opt" data-v="autoEquip" ${o.autoEquip?'checked':''}><span>Wear new drops that raise my damage by 2% or more</span></label></div>
+   <div class="asbox"><div class="ash"><b>Auto-equip</b></div><label class="opt"><input type="checkbox" data-a="opt" data-v="autoEquip" ${o.autoEquip?'checked':''}><span>Wear new drops that raise my power by at least:</span></label>
+     <div class="asrow">${[0.5,1,2,5,10,20].map(v=>chip('setautoeq',v,(o.autoEqPct||2)===v,`<b>+${v}%</b>`)).join('')}</div></div>
    <div class="asnow"><span>${bag.length?`Your bag has <b>${bag.length}</b> item${bag.length>1?'s':''} these rules would sell${nT?` (${nT} outdated)`:''}: <b>${fmt(bagG)} gold</b>.`:'Nothing in your bag breaks these rules.'}</span>
      ${bag.length?(UI.asArm?`<button class="mbtn green" data-a="asbaggo">✔ Sell ${bag.length} now</button><button class="mbtn sm" data-a="asbagno">Cancel</button>`:`<button class="mbtn orange" data-a="asbag">💰 Sell them now</button>`):''}</div>
    <p class="small dim">Auto-sold so far: ${fmt(G.rec.autoSold||0)} items for ${fmt(G.rec.autoGold||0)} gold.</p>
@@ -4790,6 +4798,7 @@ function tabShop(){
   return h;
 }
 const PET_PAGE=20;
+function petBaseTxt(p){const b=petBase(p);return `<span class="pbase" title="Level-1 share of your damage and HP (before levelling). Set by region, type, quality and Aggressive.">Base 🗡 ${b.dmg}% · ❤ ${b.hp}%</span>`;}
 function petQBadge(p){const r=petQRank(p);return `<span class="pq" style="--pc:${r[2]}" title="Base quality ${petBaseQ(p)}% (rolls 90–110%). Raises damage, HP, sub bonus and release gold.">${r[0]} <small>${petBaseQ(p)}%</small></span>`;}
 function petSkPills(p){return p.skills.map(x=>`<span class="pill ${x.t===2?'p2':''} ${(G.opts.petWant||[]).includes(x.id)?'want':''}" title="${PET_SKILLS[x.id].d(x.t)}">${PET_SKILLS[x.id].n}${x.t===2?' II':''}</span>`).join('');}
 function tabPets(){const sp=subPets(),ns=subSlots(),P=UI.pet||(UI.pet={sort:'lvl',f:'',pg:0});
@@ -4800,13 +4809,13 @@ function tabPets(){const sp=subPets(),ns=subSlots(),P=UI.pet||(UI.pet={sort:'lvl
   if(rl.length)h+=`<div class="petrules"><span><b>${rl.length}</b> pet${rl.length>1?'s':''} break your release rules (${fmt(rg)} gold). Active, sub and 🔒 locked pets are skipped.</span>${UI.petArm?`<button class="mbtn green sm" data-a="petrulego">✔ Release ${rl.length}</button><button class="mbtn sm" data-a="petruleno">Cancel</button>`:`<button class="mbtn orange sm" data-a="petrule">Release them</button>`}</div>`;
   if(!G.pets.length)return h+'<p class="dim">No pets yet. Luck raises the capture chance; Blooming stages double it.</p>';
   let L=G.pets.slice();if(P.f)L=L.filter(q=>P.f[0]==='q'&&P.f.length<5?petBaseQ(q)>=+P.f.slice(1):P.f==='royal'?q.boss:P.f==='ii'?q.skills.some(x=>x.t===2):q.skills.some(x=>x.id===P.f));
-  const srt={q:(a,b)=>petBaseQ(b)-petBaseQ(a)||b.lvl-a.lvl,lvl:(a,b)=>b.lvl-a.lvl,sk:(a,b)=>b.skills.reduce((s,x)=>s+x.t,0)-a.skills.reduce((s,x)=>s+x.t,0)||b.lvl-a.lvl,val:(a,b)=>petValue(b)-petValue(a),new:(a,b)=>b.id-a.id,reg:(a,b)=>b.mi-a.mi||b.lvl-a.lvl}[P.sort]||((a,b)=>b.lvl-a.lvl);
+  const srt={bd:(a,b)=>petBase(b).dmg-petBase(a).dmg,bh:(a,b)=>petBase(b).hp-petBase(a).hp,q:(a,b)=>petBaseQ(b)-petBaseQ(a)||b.lvl-a.lvl,lvl:(a,b)=>b.lvl-a.lvl,sk:(a,b)=>b.skills.reduce((s,x)=>s+x.t,0)-a.skills.reduce((s,x)=>s+x.t,0)||b.lvl-a.lvl,val:(a,b)=>petValue(b)-petValue(a),new:(a,b)=>b.id-a.id,reg:(a,b)=>b.mi-a.mi||b.lvl-a.lvl}[P.sort]||((a,b)=>b.lvl-a.lvl);
   L.sort((a,b)=>(b.id===G.activePet)-(a.id===G.activePet)||(sp.includes(b.id))-(sp.includes(a.id))||srt(a,b));
   const pages=Math.max(1,Math.ceil(L.length/PET_PAGE));P.pg=Math.min(P.pg,pages-1);
-  h+=`<div class="petbar"><label class="sel">Sort <select data-c="petsort">${[['lvl','Level'],['q','Quality'],['sk','Abilities'],['val','Gold value'],['reg','Region'],['new','Newest']].map(([k,l])=>`<option value="${k}" ${P.sort===k?'selected':''}>${l}</option>`).join('')}</select></label>
+  h+=`<div class="petbar"><label class="sel">Sort <select data-c="petsort">${[['lvl','Level'],['q','Quality'],['bd','Base damage'],['bh','Base HP'],['sk','Abilities'],['val','Gold value'],['reg','Region'],['new','Newest']].map(([k,l])=>`<option value="${k}" ${P.sort===k?'selected':''}>${l}</option>`).join('')}</select></label>
     <label class="sel">Show <select data-c="petf"><option value="">All (${G.pets.length})</option><option value="royal" ${P.f==='royal'?'selected':''}>Royal</option><option value="ii" ${P.f==='ii'?'selected':''}>Has a rank II ability</option>${PET_QR.slice(1).map(x=>`<option value="q${x[1]}" ${P.f==='q'+x[1]?'selected':''}>Quality ${x[0]} or better</option>`).join('')}${PET_SK_IDS.map(k=>`<option value="${k}" ${P.f===k?'selected':''}>${PET_SKILLS[k].n}</option>`).join('')}</select></label></div>`;
   for(const q of L.slice(P.pg*PET_PAGE,(P.pg+1)*PET_PAGE)){const st=petStats(q),on=G.activePet===q.id,sb=sp.includes(q.id);
-    h+=`<div class="petcard ${on?'on':''} ${sb?'sub':''}"><div class="pa">${ART.petSVG(q.sp)}</div><div class="pm">${petQBadge(q)}<b>${esc(q.name)}</b> <span class="dim">Lv ${q.lvl}${q.boss?' · Royal':''} · ${MAPS[q.mi].n}</span>${bar('exp',q.xp,petNeed(q.lvl),q.lvl>=100?'MAX':null)}<div class="small">Damage ${f0(st.pct)}% of yours · HP ${fmt(st.hp)} · Prot ${f0(st.prot)}%</div><div>${petSkPills(q)}</div></div>
+    h+=`<div class="petcard ${on?'on':''} ${sb?'sub':''}"><div class="pa">${ART.petSVG(q.sp)}</div><div class="pm">${petQBadge(q)}<b>${esc(q.name)}</b> <span class="dim">Lv ${q.lvl}${q.boss?' · Royal':''} · ${MAPS[q.mi].n}</span>${bar('exp',q.xp,petNeed(q.lvl),q.lvl>=100?'MAX':null)}<div class="small">Damage ${f0(st.pct)}% of yours · HP ${fmt(st.hp)} · Prot ${f0(st.prot)}% ${petBaseTxt(q)}</div><div>${petSkPills(q)}</div></div>
      <div class="pb"><button class="mbtn xs ${on?'on':''}" data-a="setpet" data-v="${q.id}">${on?'Active':'Summon'}</button>${on?'':`<button class="mbtn xs ${sb?'green':''}" data-a="subpet" data-v="${q.id}" title="${Object.entries(subBonus(q)).map(([k,v])=>statLine(k,v)).join(', ')}">${sb?'✓ Sub':'＋ Sub'}</button>`}<button class="mbtn xs ${q.lock?'on':''}" data-a="petlock" data-v="${q.id}" title="Locked pets are never released by rules">${q.lock?'🔒':'🔓'}</button>${on||q.lock?'':(UI.petRel===q.id?`<button class="mbtn xs green" data-a="relpetgo" data-v="${q.id}">✔ +${fmt(petValue(q))}</button>`:`<button class="mbtn xs red" data-a="relpet" data-v="${q.id}">Release</button>`)}</div></div>`;}
   if(pages>1)h+=`<div class="pager"><button class="mbtn sm" data-a="petpg" data-v="${P.pg-1}" ${P.pg>0?'':'disabled'}>‹ Prev</button><span>Page ${P.pg+1} / ${pages}</span><button class="mbtn sm" data-a="petpg" data-v="${P.pg+1}" ${P.pg<pages-1?'':'disabled'}>Next ›</button></div>`;
   return h;
@@ -4817,9 +4826,12 @@ function petARModal(){const o=G.opts,W=o.petWant||(o.petWant=[]);const chip=(a,v
    <label class="opt big"><input type="checkbox" data-a="opt" data-v="petAR" ${o.petAR?'checked':''}><span><b>Auto-release new captures</b> that break these rules, for gold. They never take a bag slot.</span></label>
    <div class="asbox"><div class="ash"><b>1 · Low base quality</b><span class="small dim">rolls 90–110%</span></div><div class="small">Release pets whose base quality is below this rank.</div>
      <div class="asrow wrap">${chip('petminq',0,!o.petMinQ,'Off')}${PET_QR.slice(1).map(x=>`<button class="aschip ${o.petMinQ===x[1]?'on':''}" data-a="petminq" data-v="${x[1]}" style="--qc:${x[2]}"><b>Below ${x[0]}</b><small>&lt; ${x[1]}%</small></button>`).join('')}</div></div>
-   <div class="asbox"><div class="ash"><b>2 · Too few abilities</b></div><div class="small">Release pets with fewer abilities than this.</div>
+   <div class="asbox"><div class="ash"><b>2 · Low base damage / HP</b><span class="small dim">level-1 share of yours</span></div><div class="small">Release pets whose base damage or base HP is below these. Typical new pets: damage 11–30%, HP 33–96% (higher in later regions).</div>
+     <div class="small" style="margin-top:4px"><b>🗡 Damage below</b></div><div class="asrow wrap">${[0,12,15,18,22,26].map(v=>chip('petmindmg',v,(o.petMinDmg||0)===v,v?`&lt; ${v}%`:'Off')).join('')}</div>
+     <div class="small" style="margin-top:4px"><b>❤ HP below</b></div><div class="asrow wrap">${[0,40,50,60,75].map(v=>chip('petminhp',v,(o.petMinHp||0)===v,v?`&lt; ${v}%`:'Off')).join('')}</div></div>
+   <div class="asbox"><div class="ash"><b>3 · Too few abilities</b></div><div class="small">Release pets with fewer abilities than this.</div>
      <div class="asrow">${[[0,'Off'],[2,'Fewer than 2'],[3,'Fewer than 3']].map(([v,l])=>chip('petminsk',v,o.petMinSk===v,l)).join('')}</div></div>
-   <div class="asbox"><div class="ash"><b>3 · Abilities I want</b><span class="small dim">${W.length?W.length+' picked':'none picked = off'}</span></div>
+   <div class="asbox"><div class="ash"><b>4 · Abilities I want</b><span class="small dim">${W.length?W.length+' picked':'none picked = off'}</span></div>
      <div class="small">Release pets that have ${o.petWantAll?'<b>not all</b>':'<b>none</b>'} of the abilities you pick.</div>
      <div class="asrow wrap">${PET_SK_IDS.map(k=>chip('petwant',k,W.includes(k),PET_SKILLS[k].n)).join('')}</div>
      <div class="asrow wrap">${chip('petwantall',0,!o.petWantAll,'Keep if it has any of them')}${chip('petwantall',1,!!o.petWantAll,'Keep only if it has all of them')}</div></div>
@@ -5305,7 +5317,7 @@ const ACT={
   legbuy:v=>{if(legBuy(v))HOOK.toast('Legacy upgraded!');},
   equipbest:()=>{const n=equipBest();HOOK.toast(n?`⚡ Equipped ${n} upgrade${n>1?'s':''}.`:'Nothing better to equip.');saveGame();},
   sellbelow:()=>{UI.asArm=true;autoSellModal();},
-  autosellcfg:()=>{UI.asArm=false;autoSellModal();},setautoq:v=>{G.opts.autoQ=+v;UI.asArm=false;autoSellModal();},setautot:v=>{G.opts.autoT=+v;UI.asArm=false;autoSellModal();},setkeepg:v=>{G.opts.keepG=+v;UI.asArm=false;autoSellModal();},
+  autosellcfg:()=>{UI.asArm=false;autoSellModal();},setautoq:v=>{G.opts.autoQ=+v;UI.asArm=false;autoSellModal();},setautot:v=>{G.opts.autoT=+v;UI.asArm=false;autoSellModal();},setkeepg:v=>{G.opts.keepG=+v;UI.asArm=false;autoSellModal();},setautoweak:v=>{G.opts.autoWeak=+v;UI.asArm=false;autoSellModal();},setautoeq:v=>{G.opts.autoEqPct=+v;autoSellModal();},
   asbag:()=>{UI.asArm=true;autoSellModal();},asbagno:()=>{UI.asArm=false;autoSellModal();},asbaggo:()=>{UI.asArm=false;const ids=new Set(autoSellBag().map(it=>it.id));const r=bulkWhere(it=>ids.has(it.id),false);HOOK.toast(r.n?`💰 Sold ${r.n} item${r.n>1?'s':''} for ${fmt(r.g)} gold`:'Nothing to sell.');saveGame();autoSellModal();},
   seenall:()=>{G.bag.forEach(it=>it.nw=false);},
   qsopen:()=>{UI.qsOpen=!UI.qsOpen;UI.qsArm=null;if(UI.qsOpen)UI.bulk.on=false;},
@@ -5339,7 +5351,7 @@ const ACT={
   setpet:v=>setPet(v),relpet:v=>{UI.petRel=+v;},relpetgo:v=>{const p=G.pets.find(x=>x.id===+v);UI.petRel=null;if(p){const g=releasePet(v);HOOK.toast(`🐾 Released ${p.name} for ${fmt(g)} gold`);saveGame();}},
   petlock:v=>{const p=G.pets.find(x=>x.id===+v);if(p)p.lock=!p.lock;},petpg:v=>{UI.pet.pg=Math.max(0,+v);$('tabBody').scrollTop=0;},
   petrule:()=>{UI.petArm=true;},petruleno:()=>{UI.petArm=false;},petrulego:()=>{UI.petArm=false;const r=releaseByRules();HOOK.toast(`🐾 Released ${r.n} pet${r.n===1?'':'s'} for ${fmt(r.g)} gold`);saveGame();},
-  petarcfg:()=>petARModal(),petminsk:v=>{G.opts.petMinSk=+v;petARModal();},petminq:v=>{G.opts.petMinQ=+v;petARModal();},petwantall:v=>{G.opts.petWantAll=!!+v;petARModal();},
+  petarcfg:()=>petARModal(),petminsk:v=>{G.opts.petMinSk=+v;petARModal();},petminq:v=>{G.opts.petMinQ=+v;petARModal();},petmindmg:v=>{G.opts.petMinDmg=+v;petARModal();},petminhp:v=>{G.opts.petMinHp=+v;petARModal();},petwantall:v=>{G.opts.petWantAll=!!+v;petARModal();},
   petwant:v=>{const W=G.opts.petWant||(G.opts.petWant=[]);const i=W.indexOf(v);if(i>=0)W.splice(i,1);else W.push(v);petARModal();},
   settitle:v=>setTitle(v),travel:v=>{travel(v);shopRefresh(true);haPlay('walk',{loops:2});},boss:()=>{challengeBoss();HOOK.toast('The Region Boss will appear next!');},retreat:()=>{if(retreatBoss())HOOK.toast('Retreated: back to training in this region.');},
   pause:()=>{G.opts.paused=!G.opts.paused;},speed:v=>{G.opts.speed=+v;},
@@ -5432,7 +5444,7 @@ window.addEventListener('beforeunload',saveGame);window.addEventListener('pagehi
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 /* ---------- updates: ask the server which build is current (bypassing every cache) ---------- */
-const BWE_BUILD='20261225-235916',BWE_BUILD_LABEL='build Dec 25, 23:59 PT';
+const BWE_BUILD='20261226-003721',BWE_BUILD_LABEL='build Dec 26, 00:37 PT';
 const ONLINE_COPY=/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'||location.hostname==='localhost';
 let UPD_SHOWN=false;
 async function checkUpdate(manual){
