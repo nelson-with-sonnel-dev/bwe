@@ -1344,7 +1344,7 @@ body.lowfx .cell.qg1:after,body.lowfx .cell.qg2:after{display:none}
  <circle cx="60" cy="58" r="10" fill="url(#slgJ)"/></g><circle cx="56" cy="54" r="3" fill="#fff" opacity=".85"/>
  <path class="lgshine" d="M60 30 L82 42 L80 70 L60 88 L40 70 L38 42Z" fill="#fff" opacity="0"/></svg><div class="lgword"><b>BATTLE</b><i>without</i><b class="end">END</b></div></div><div class="spb"><i></i></div><small>LOADING</small></div></div>
 <div id="app">
-  <header id="top"><div class="logo" title="build Dec 27, 13:46 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 27, 13:46 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
+  <header id="top"><div class="logo" title="build Dec 27, 13:49 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 27, 13:49 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
   <main id="main">
     <aside id="left" class="win"><div class="wt">CHARACTER</div><div id="charBody"></div></aside>
     <section id="center"><div id="stage"></div><div id="chat"><div class="ct">BATTLE LOG</div><div id="log"></div></div></section>
@@ -6055,8 +6055,8 @@ const BOW_FORMS={
 /* item tiers run 0..159 (one per region); each band unlocks new forms */
 const BOW_TIERS=[[0,['short','long','recurve']],[12,['horn','bone','compound']],[35,['leaf','blade','thorn']],[70,['crystal','dragon','phoenix','rune']],[110,['moon','dragon','phoenix']]];
 function bowForm(it){if(it.form&&BOW_FORMS[it.form])return it.form;const t=it.t||0,open=BOW_TIERS.filter(([m])=>t>=m).map(x=>x[1]),v=Math.abs(it.v||0);
-  /* a bow mostly takes a form from its own band or the one below, so better bows look better; one in five can be any unlocked form */
-  const pool=v%5===0?[].concat(...open):[].concat(...open.slice(-2));return pool[Math.floor(v/5)%pool.length];}
+  /* a bow mostly takes a form from its own band or the one below, so better bows look better; below tier 70, one in five can be any unlocked form */
+  const pool=v%5===0&&t<70?[].concat(...open):[].concat(...open.slice(-2));return pool[Math.floor(v/5)%pool.length];}
 function bowSVG(it,o={}){const p=palOf(it),fk=bowForm(it),F=BOW_FORMS[fk],dr=Math.max(0,Math.min(1,o.draw||0));
   const col=F.col==='wood'?'#a86a38':F.col==='b'?p.b:F.col==='a'?p.a:F.col==='g'?p.g:F.col,hl=shade(col,.32),dk=shade(col,-.32),L=F.L-dr*3,g=5;
   const tx=F.tx-dr*5,cb=(a,b,c,d,t)=>{const u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d;};
@@ -8076,7 +8076,7 @@ window.addEventListener('beforeunload',saveGame);window.addEventListener('pagehi
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 /* ---------- updates: ask the server which build is current (bypassing every cache) ---------- */
-const BWE_BUILD='20261227-134654',BWE_BUILD_LABEL='build Dec 27, 13:46 PT';
+const BWE_BUILD='20261227-134904',BWE_BUILD_LABEL='build Dec 27, 13:49 PT';
 const ONLINE_COPY=/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'||location.hostname==='localhost';
 let UPD_SHOWN=false;
 async function checkUpdate(manual){
