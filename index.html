@@ -1312,6 +1312,10 @@ body:not(.lowfx) #vfx,body:not(.lowfx) .vfxh{filter:drop-shadow(0 0 6px rgba(255
 .bloomfx{position:absolute;z-index:8;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,var(--bc) 0,color-mix(in srgb,var(--bc) 55%,transparent) 22%,color-mix(in srgb,var(--bc) 18%,transparent) 55%,transparent 100%);mix-blend-mode:screen;animation:bloomfx .5s ease-out forwards}
 @keyframes bloomfx{0%{opacity:0;transform:scale(.55)}18%{opacity:.7}100%{opacity:0;transform:scale(1.25)}}
 body.lowfx #vclouds,body.lowfx .gshd,body.lowfx .bloomfx{display:none}
+
+/* ===== Visual pass 2: weather canvas ===== */
+#vpart{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+body.vlit #particles{display:none}body.lowfx #vpart{display:none}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="stickerOL" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="d"/><feFlood flood-color="#3a2418"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
@@ -1330,7 +1334,7 @@ body.lowfx #vclouds,body.lowfx .gshd,body.lowfx .bloomfx{display:none}
  <circle cx="60" cy="58" r="10" fill="url(#slgJ)"/></g><circle cx="56" cy="54" r="3" fill="#fff" opacity=".85"/>
  <path class="lgshine" d="M60 30 L82 42 L80 70 L60 88 L40 70 L38 42Z" fill="#fff" opacity="0"/></svg><div class="lgword"><b>BATTLE</b><i>without</i><b class="end">END</b></div></div><div class="spb"><i></i></div><small>LOADING</small></div></div>
 <div id="app">
-  <header id="top"><div class="logo" title="build Dec 27, 12:52 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 27, 12:52 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
+  <header id="top"><div class="logo" title="build Dec 27, 13:03 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 27, 13:03 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
   <main id="main">
     <aside id="left" class="win"><div class="wt">CHARACTER</div><div id="charBody"></div></aside>
     <section id="center"><div id="stage"></div><div id="chat"><div class="ct">BATTLE LOG</div><div id="log"></div></div></section>
@@ -5984,7 +5988,9 @@ function gearIcon(it){
   return GI_CACHE[key]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
 
-function itemIcon(it){try{return gearIcon(it);}catch(e){console.error(e);return icon(it.type in PX?it.type:'hat',palOf(it));}}
+function iconVariants(t){let n=0;while(IMGU['icon_'+t+'_'+(n+1)])n++;return n;}
+function paintedIcon(it){const t=/^ring\d$/.test(it.type)?'ring':it.type,n=iconVariants(t);if(!n)return '';return `<svg class="gicon pic" viewBox="0 0 64 64"><image href="${IMGU['icon_'+t+'_'+(1+((it.v||0)%n))]}" x="3" y="3" width="58" height="58"/></svg>`;}
+function itemIcon(it){try{const pi=paintedIcon(it);if(pi)return pi;return gearIcon(it);}catch(e){console.error(e);return icon(it.type in PX?it.type:'hat',palOf(it));}}
 function useIcon(key){
   if(key.startsWith('sc|'))return icon('scroll',P6(TINT[key.split('|')[1]]));
   if(key.startsWith('soul|'))return icon('soul',P6(TINT.soul));
@@ -7980,7 +7986,7 @@ window.addEventListener('beforeunload',saveGame);window.addEventListener('pagehi
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 /* ---------- updates: ask the server which build is current (bypassing every cache) ---------- */
-const BWE_BUILD='20261227-125227',BWE_BUILD_LABEL='build Dec 27, 12:52 PT';
+const BWE_BUILD='20261227-130302',BWE_BUILD_LABEL='build Dec 27, 13:03 PT';
 const ONLINE_COPY=/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'||location.hostname==='localhost';
 let UPD_SHOWN=false;
 async function checkUpdate(manual){
@@ -9205,7 +9211,8 @@ NEWS.unshift(['Board update 3','Damage numbers stack in tidy lanes (no more over
 /* ===== Visual pass 1: grounding and light ===== */
 /* contact shadows, scene light with rim light (2D "global illumination"), bloom, drifting volumetric-style clouds */
 var VIS={key:'',ck:'',tex:{},bt:0};
-function visOn(){return !!(G&&G.opts&&!G.opts.lowfx&&G.opts.vfx!==false);}
+function visOn(){return !!(G&&G.opts&&!G.opts.lowfx);}
+function visFx(){return visOn()&&G.opts.vfx!==false;}
 function visRGB(h){h=(h||'#ffffff').replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return [n>>16&255,n>>8&255,n&255];}
 function visHex(c){return '#'+c.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');}
 function visMix(a,b,t){const A=visRGB(a),Bc=visRGB(b);return visHex(A.map((v,i)=>v+(Bc[i]-v)*t));}
@@ -9268,14 +9275,77 @@ function visUpdate(){const st=$('stage');if(!st)return;const on=visOn();document
   if(key===VIS.key)return;VIS.key=key;const S=visScene();VIS.S=S;visLight(S);try{visClouds(S);}catch(e){}}
 {const f=updateStage;updateStage=function(){const r=f.apply(this,arguments);try{visUpdate();}catch(e){}return r;};}
 /* bloom: big hits spill light onto the scene */
-function visBloom(sz,col){if(!visOn()||document.hidden)return;const now=performance.now();if(now-VIS.bt<140)return;VIS.bt=now;const st=$('stage'),mb=$('monBox');if(!st||!mb)return;
+function visBloom(sz,col){if(!visFx()||document.hidden)return;const now=performance.now();if(now-VIS.bt<140)return;VIS.bt=now;const st=$('stage'),mb=$('monBox');if(!st||!mb)return;
   const x=mb.offsetLeft+mb.offsetWidth*.45,y=mb.offsetTop+mb.offsetHeight*.5,e=document.createElement('div');e.className='bloomfx';
   e.style.cssText=`left:${x}px;top:${y}px;width:${sz}px;height:${sz}px;margin:${-sz/2}px 0 0 ${-sz/2}px;--bc:${col||visMix((VIS.S&&VIS.S.rim)||'#fff6d8','#fff4d0',.5)}`;st.appendChild(e);setTimeout(()=>e.remove(),520);}
 const VIS_BIG={fireball:[340,'#ffb060'],thunder:[400,'#fff6a0'],smash:[300,'#ffd090'],bolt:[260,'#fff6a0'],fire:[240,'#ffb060'],ice:[240,'#bff0ff'],magic:[240,'#d8b8ff']};
 {const f=HOOK.vfx;HOOK.vfx=function(k,d){const r=f.apply(this,arguments);const b=VIS_BIG[k];if(b)setTimeout(()=>visBloom(b[0],b[1]),k==='bolt'||k==='thunder'?220:360);return r;};}
 {const f=floatNow;floatNow=function(who,text,cls){const r=f.apply(this,arguments);if(who==='m'&&cls&&/crit/.test(cls))visBloom(200);return r;};}
 try{visStage();}catch(e){}
-NEWS.unshift(['Visual pass 1','Fighters now stand on the ground: soft contact shadows under the hero, monsters and pets. Every region lights its fighters in its own colours with a rim of moon, sun or crystal light, big hits spill a glow of light onto the scene, and slow clouds and ground mist drift through each region. All of it switches off with Reduce effects.']);
+NEWS.unshift(['Visual pass 1','Fighters now stand on the ground: soft contact shadows under the hero, monsters and pets. Every region lights its fighters in its own colours with a rim of moon, sun or crystal light, big hits spill a glow of light onto the scene, and slow clouds and ground mist drift through each region. Shadows, light and clouds switch off with Reduce effects; the hit glow follows Battle effects.']);
+/* ===== Visual pass 2: one canvas for weather and combat sparks ===== */
+/* replaces the old DOM particle dots: every region gets layered weather (far/mid/near), storms flash, rain splashes,
+   hits throw sparks, kills burst. Weather follows Reduce effects; sparks also follow Battle effects. */
+var VP={cv:null,ctx:null,w:0,h:0,dpr:1,ps:[],fx:[],kind:'',cols:[],raf:0,last:0,storm:false,flash:0,nextBolt:0,bolt:null,spr:{},mon:'',gy:0};
+const VP_NONE={coast:'spray',canyon:'dust'};
+function vpSprite(col,soft){const k=col+(soft?'s':'');if(VP.spr[k])return VP.spr[k];const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);
+  g.addColorStop(0,soft?col:'#ffffff');g.addColorStop(soft?.25:.18,col);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,32,32);return VP.spr[k]=c;}
+function vpEnsure(){const st=$('stage');if(!st)return false;if(!VP.cv||!st.contains(VP.cv)){const c=document.createElement('canvas');c.id='vpart';const pc=$('particles');if(pc)pc.after(c);else st.appendChild(c);VP.cv=c;VP.ctx=c.getContext('2d');VP.w=0;}
+  const w=st.clientWidth,h=st.clientHeight,d=Math.min(1.5,window.devicePixelRatio||1);if(w!==VP.w||h!==VP.h||d!==VP.dpr){VP.w=w;VP.h=h;VP.dpr=d;VP.cv.width=Math.round(w*d);VP.cv.height=Math.round(h*d);VP.ctx.setTransform(d,0,0,d,0,0);VP.ps=[];}
+  const hb=$('heroBox');VP.gy=hb?hb.offsetTop+hb.offsetHeight:h*.86;return true;}
+/* weather kind from what the scene already chose for its dots */
+function vpKind(){const pc=$('particles');let k=pc?(pc.className.match(/p-(\w+)/)||[])[1]:'';const th=(UI.sceneKey||'').split('|')[0];if(!k||k==='none')k=VP_NONE[th]||'mote';
+  const st=$('stage');if(st&&st.classList.contains('deep')&&k==='none')k='voidp';return k;}
+function vpStormy(){const th=(UI.sceneKey||'').split('|')[0];return (ART.REGION_FX&&ART.REGION_FX[th]==='storm')||/\|storm\|/.test('|'+(UI.sceneKey||'').split('|').slice(1).join('|')+'|')||(curAlterId&&curAlterId()==='storm');}
+const VP_DEF={rain:{n:110,cols:['#c8d8f0']},snow:{n:90},ash:{n:60},ember:{n:55},petal:{n:34},redpetal:{n:34},leaf:{n:30},firefly:{n:28},wisp:{n:26},mote:{n:40},gold:{n:40},sparkle:{n:40},voidp:{n:44},bubble:{n:30},fog:{n:10},spray:{n:40,cols:['#ffffff','#d8f4ff']},dust:{n:45,cols:['#e8c89a','#fff0d0','#c89a6a']}};
+function vpNew(k,init){const W=VP.w,H=VP.h,z=Math.random(),cols=VP.cols.length?VP.cols:['#ffffff'],p={k,z,x:Math.random()*W,y:init?Math.random()*H:-10,c:cols[(Math.random()*cols.length)|0],a:0,r:Math.random()*6.28,t:Math.random()*100};
+  const s=.4+z*.9;p.s=s;
+  switch(k){case 'rain':p.vx=-1.2-z*1.6;p.vy=9+z*9;p.len=7+z*14;break;
+    case 'snow':p.vx=-.25;p.vy=.35+z*.9;p.sz=.8+z*2.6;break;
+    case 'ash':case 'ember':p.y=init?Math.random()*H:H+10;p.vx=(Math.random()-.5)*.4;p.vy=-(.35+z*.9);p.sz=.8+z*2;break;
+    case 'petal':case 'redpetal':case 'leaf':p.vx=.5+z*.9;p.vy=.4+z*.7;p.sz=2.5+z*3.5;p.vr=(Math.random()-.5)*.08;break;
+    case 'bubble':p.y=init?Math.random()*H:H+10;p.vx=0;p.vy=-(.3+z*.6);p.sz=2+z*4;break;
+    case 'spray':case 'dust':p.x=init?Math.random()*W:-10;p.y=H*(.45+Math.random()*.5);p.vx=.5+z*1.4;p.vy=(Math.random()-.5)*.2;p.sz=.8+z*1.8;break;
+    case 'fog':p.x=Math.random()*W;p.y=H*(.55+Math.random()*.35);p.vx=.12+z*.2;p.vy=0;p.sz=60+z*90;break;
+    default:p.vx=(Math.random()-.5)*.35;p.vy=(Math.random()-.5)*.25-.05;p.sz=1+z*2.4;}
+  return p;}
+function vpSetKind(k){VP.kind=k;const def=VP_DEF[k]||VP_DEF.mote;VP.cols=def.cols||(ART.PARTICLE&&ART.PARTICLE[k])||['#ffffff'];if(!VP.cols.length)VP.cols=['#ffffff'];
+  const area=Math.max(.5,Math.min(1.6,VP.w*VP.h/(800*390)));VP.ps=[];const n=Math.round(def.n*area*(innerWidth<700?.7:1));for(let i=0;i<n;i++)VP.ps.push(vpNew(k,true));VP.storm=vpStormy();VP.nextBolt=performance.now()+3000+Math.random()*5000;}
+function vpDrawWeather(c,dt,now){const W=VP.w,H=VP.h,wind=Math.sin(now/4200)*.35;
+  for(const p of VP.ps){p.t+=dt;
+    if(p.k==='rain'){p.x+=(p.vx+wind)*dt;p.y+=p.vy*dt;if(p.y>VP.gy+p.z*14){if(p.z>.55&&Math.random()<.5)VP.fx.push({k:'splash',x:p.x,y:VP.gy-4+p.z*12,t:0,c:p.c});Object.assign(p,vpNew('rain'));p.x=Math.random()*(W+80);}
+      c.globalAlpha=.18+p.z*.4;c.strokeStyle=p.c;c.lineWidth=.6+p.z*1.1;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x+(p.vx+wind)*p.len/p.vy*2,p.y-p.len);c.stroke();continue;}
+    if(p.k==='fog'){p.x+=p.vx*dt;if(p.x-p.sz>W)p.x=-p.sz;c.globalAlpha=.06+p.z*.05;c.drawImage(vpSprite('#ffffff',1),p.x-p.sz,p.y-p.sz*.4,p.sz*2,p.sz*.8);continue;}
+    const sway=Math.sin(p.t*.03+p.r)*(p.k==='snow'?.5:p.k.endsWith('etal')||p.k==='leaf'?.9:.25);p.x+=(p.vx+wind*(p.k==='snow'||p.k.endsWith('etal')||p.k==='leaf'?1:.3)+sway*.4)*dt;p.y+=p.vy*dt;
+    if(p.y>H+12||p.y<-14||p.x>W+14||p.x<-14){Object.assign(p,vpNew(p.k));if(p.vx>0&&(p.k==='spray'||p.k==='dust'))p.x=-8;else if(Math.random()<.35){p.x=p.vx+wind>0?-8:W+8;p.y=Math.random()*H;}continue;}
+    switch(p.k){
+      case 'snow':c.globalAlpha=.55+p.z*.45;if(p.z>.75){c.drawImage(vpSprite(p.c,1),p.x-p.sz*2,p.y-p.sz*2,p.sz*4,p.sz*4);}else{c.fillStyle=p.c;c.beginPath();c.arc(p.x,p.y,p.sz*.7,0,6.283);c.fill();}break;
+      case 'petal':case 'redpetal':case 'leaf':p.r+=p.vr*dt;c.globalAlpha=.65+p.z*.35;c.fillStyle=p.c;c.save();c.translate(p.x,p.y);c.rotate(p.r);c.scale(1,Math.abs(Math.cos(p.t*.04+p.r))*.8+.2);c.beginPath();c.ellipse(0,0,p.sz,p.sz*.55,0,0,6.283);c.fill();c.restore();break;
+      case 'bubble':c.globalAlpha=.35+p.z*.4;c.strokeStyle=p.c;c.lineWidth=.8;c.beginPath();c.arc(p.x,p.y,p.sz,0,6.283);c.stroke();c.globalAlpha*=.6;c.fillStyle='#fff';c.fillRect(p.x-p.sz*.4,p.y-p.sz*.5,1.4,1.4);break;
+      case 'spray':case 'dust':c.globalAlpha=(.25+p.z*.35);c.fillStyle=p.c;c.beginPath();c.arc(p.x,p.y,p.sz,0,6.283);c.fill();break;
+      default:{const fl=p.k==='firefly'||p.k==='wisp'||p.k==='sparkle'||p.k==='gold'?.5+.5*Math.sin(p.t*.07+p.r*3):1,g=p.sz*(p.k==='ember'||p.k==='firefly'||p.k==='wisp'||p.k==='voidp'?5:3.2);
+        c.globalCompositeOperation='lighter';c.globalAlpha=(.35+p.z*.55)*fl;c.drawImage(vpSprite(p.c),p.x-g,p.y-g,g*2,g*2);c.globalCompositeOperation='source-over';}}}
+  c.globalAlpha=1;}
+function vpBolt(){const W=VP.w,x0=W*(.15+Math.random()*.7),pts=[[x0,0]];let x=x0,y=0;while(y<VP.h*.55){y+=10+Math.random()*22;x+=(Math.random()-.5)*34;pts.push([x,y]);}return pts;}
+function vpDrawStorm(c,now){if(!VP.storm)return;if(now>VP.nextBolt){VP.flash=1;VP.bolt=vpBolt();VP.boltT=now;VP.nextBolt=now+5500+Math.random()*9000;try{if(typeof SFX!=='undefined'&&SFX.thunder)SFX.thunder();}catch(e){}}
+  if(VP.flash>0){c.globalAlpha=VP.flash*.32;c.fillStyle='#e8f0ff';c.fillRect(0,0,VP.w,VP.h);if(VP.bolt&&now-VP.boltT<220){c.globalAlpha=VP.flash;c.strokeStyle='#f4f8ff';c.lineWidth=2.2;c.shadowColor='#9ac8ff';c.shadowBlur=14;c.beginPath();VP.bolt.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();c.shadowBlur=0;}
+    VP.flash=Math.max(0,VP.flash-.045);c.globalAlpha=1;}}
+/* combat sparks and kill bursts */
+function vpSparks(n,x,y,cols,spd,grav){if(!visFx()||document.hidden||VP.fx.length>260)return;for(let i=0;i<n;i++){const a=Math.random()*6.283,v=(.6+Math.random())*spd;VP.fx.push({k:'spark',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-spd*.35,g:grav,t:0,life:22+Math.random()*22,c:cols[(Math.random()*cols.length)|0],sz:1+Math.random()*1.8});}vpKick();}
+function vpMonPt(){const mb=$('monBox');if(!mb)return null;return [mb.offsetLeft+mb.offsetWidth*.42,mb.offsetTop+mb.offsetHeight*.55];}
+function vpDrawFx(c,dt){const out=[];c.globalCompositeOperation='lighter';
+  for(const f of VP.fx){f.t+=dt;
+    if(f.k==='spark'){f.vy+=f.g*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.y>VP.gy&&f.vy>0){f.vy*=-.35;f.vx*=.6;f.y=VP.gy;}const l=1-f.t/f.life;if(l<=0)continue;c.globalAlpha=l;c.strokeStyle=f.c;c.lineWidth=f.sz;c.beginPath();c.moveTo(f.x,f.y);c.lineTo(f.x-f.vx*2.2,f.y-f.vy*2.2);c.stroke();out.push(f);}
+    else if(f.k==='splash'){const l=1-f.t/16;if(l<=0)continue;c.globalCompositeOperation='source-over';c.globalAlpha=l*.5;c.strokeStyle=f.c;c.lineWidth=.8;c.beginPath();c.ellipse(f.x,f.y,2+f.t*.55,.8+f.t*.16,0,0,6.283);c.stroke();c.globalCompositeOperation='lighter';out.push(f);}}
+  VP.fx=out;c.globalCompositeOperation='source-over';c.globalAlpha=1;}
+function vpFrame(now){VP.raf=0;if(!visOn()||document.hidden){if(VP.ctx)VP.ctx.clearRect(0,0,VP.w,VP.h);return;}if(!vpEnsure())return;
+  const dt=Math.min(3,VP.last?(now-VP.last)/16.67:1);VP.last=now;const k=vpKind();if(k!==VP.kind||!VP.ps.length)vpSetKind(k);
+  const c=VP.ctx;c.clearRect(0,0,VP.w,VP.h);vpDrawStorm(c,now);vpDrawWeather(c,dt,now);vpDrawFx(c,dt);VP.raf=requestAnimationFrame(vpFrame);}
+function vpKick(){if(!VP.raf&&visOn()&&!document.hidden){VP.last=0;VP.raf=requestAnimationFrame(vpFrame);}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)vpKick();});
+{const f=updateStage;updateStage=function(){const r=f.apply(this,arguments);try{vpKick();const mk=UI.monKey;if(VP.mon&&mk&&mk!==VP.mon){const pt=vpMonPt();if(pt)vpSparks(26,pt[0],pt[1],['#fff6c0','#ffd86a','#ffb040','#ffffff'],3.6,.16);}VP.mon=mk;}catch(e){}return r;};}
+{const f=floatNow;floatNow=function(who,text,cls){const r=f.apply(this,arguments);try{if(who==='m'&&cls&&/dmg/.test(cls)&&!/miss|heal/.test(cls)){const pt=vpMonPt();if(pt){const crit=/crit/.test(cls);vpSparks(crit?16:5,pt[0]+(Math.random()-.5)*30,pt[1]+(Math.random()-.5)*30,crit?['#fff6c0','#ffe070','#ffffff']:['#ffffff','#ffe8b0'],crit?3.4:2.2,.12);}}}catch(e){}return r;};}
+NEWS.unshift(['Visual pass 2','New weather engine: every region now has layered weather drawn in one pass (far, mid and near layers), rain that splashes on the ground, storms with lightning, snow, embers, petals, fireflies, sea spray and desert dust. Hits throw sparks, crits throw more, and every kill bursts. Weather follows Reduce effects; sparks follow Battle effects.']);
 
 </script>
 </body>
