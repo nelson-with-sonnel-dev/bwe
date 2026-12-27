@@ -1297,6 +1297,21 @@ body.hicon #log{background:#0a0a12!important}body.hicon #log .ln{color:#f4f4ff!i
 .dmg.crit span::before{content:"✦ ";font-size:.7em;vertical-align:.15em}
 .pettools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 6px;padding:6px 8px;border-radius:12px;background:linear-gradient(#fff6e8,#ffe9c8);border:1px solid #e0b060;font-size:11.5px}.pettools .pcl{display:flex;align-items:center;gap:4px;margin-left:auto}.pettools select{font-size:11px}
 #lootBox.loot{top:36px;bottom:auto;transform-origin:right top}@media (max-width:820px){#lootBox.loot{top:30px}}
+
+/* ===== Visual pass 1: grounding and light ===== */
+#vclouds{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+#vclouds i{position:absolute;left:0;width:200%;background-repeat:repeat-x;background-size:50% 100%;will-change:transform;animation:vcd 170s linear infinite}
+#vclouds i.c3{filter:blur(1px)}
+@keyframes vcd{to{transform:translate3d(-50%,0,0)}}
+.gshd{position:absolute;left:20%;width:60%;bottom:-8px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.46),rgba(0,0,0,.2) 58%,rgba(0,0,0,0));pointer-events:none;z-index:-1;transition:opacity .3s}
+#petBox .gshd{left:14%;width:72%;height:11px;bottom:-4px}#monBox.boss .gshd{height:26px;bottom:-11px;left:16%;width:68%}
+#monBox.matk .gshd{animation:mlunge .35s}#monBox.die .gshd,#monBox.gone .gshd{opacity:0}#monBox.enter .gshd{animation:gshdIn .4s}
+@keyframes gshdIn{from{opacity:0;transform:scale(.4)}}
+body.vlit #heroArt>svg,body.vlit #monArt>svg,body.vlit #petArt>svg{filter:url(#bweLit) drop-shadow(0 3px 2px #0003)}
+body:not(.lowfx) #vfx,body:not(.lowfx) .vfxh{filter:drop-shadow(0 0 6px rgba(255,242,214,.42))}
+.bloomfx{position:absolute;z-index:8;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,var(--bc) 0,color-mix(in srgb,var(--bc) 55%,transparent) 22%,color-mix(in srgb,var(--bc) 18%,transparent) 55%,transparent 100%);mix-blend-mode:screen;animation:bloomfx .5s ease-out forwards}
+@keyframes bloomfx{0%{opacity:0;transform:scale(.55)}18%{opacity:.7}100%{opacity:0;transform:scale(1.25)}}
+body.lowfx #vclouds,body.lowfx .gshd,body.lowfx .bloomfx{display:none}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="stickerOL" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="d"/><feFlood flood-color="#3a2418"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
@@ -1315,7 +1330,7 @@ body.hicon #log{background:#0a0a12!important}body.hicon #log .ln{color:#f4f4ff!i
  <circle cx="60" cy="58" r="10" fill="url(#slgJ)"/></g><circle cx="56" cy="54" r="3" fill="#fff" opacity=".85"/>
  <path class="lgshine" d="M60 30 L82 42 L80 70 L60 88 L40 70 L38 42Z" fill="#fff" opacity="0"/></svg><div class="lgword"><b>BATTLE</b><i>without</i><b class="end">END</b></div></div><div class="spb"><i></i></div><small>LOADING</small></div></div>
 <div id="app">
-  <header id="top"><div class="logo" title="build Dec 27, 06:03 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 27, 06:03 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
+  <header id="top"><div class="logo" title="build Dec 27, 12:52 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 27, 12:52 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
   <main id="main">
     <aside id="left" class="win"><div class="wt">CHARACTER</div><div id="charBody"></div></aside>
     <section id="center"><div id="stage"></div><div id="chat"><div class="ct">BATTLE LOG</div><div id="log"></div></div></section>
@@ -6490,7 +6505,7 @@ function heroSVG(race,eq,look,opt={}){
      (hatMask?`<mask id="${id}hm" maskUnits="userSpaceOnUse" x="-60" y="-60" width="240" height="270"><rect x="-60" y="-60" width="240" height="270" fill="#000"/><path d="M-60 210 L-60 57.5 L27.5 57.5 L28 55 Q46 46 64 43 Q84 42 102 47 L102.5 56.5 L180 56.5 L180 210 Z" fill="#fff"/></mask>`:'')+`</defs>`;
   if(auraC)s+=auraSVG(auraC);
   else{const asc=SLOTS_A.filter(k=>eq[k]&&!eq[k].cos&&eq[k].t>=16).length;if(asc>=4)s+=auraSVG({shape:asc>=7?'holy':'sparkle',pal:['#fff6c0','#ffe070','#c8a030','#ffffff','#9a7a20','#ffffff']});}
-  const SH=P.sh||[0,1,1];s+=`<ellipse cx="${65+SH[0]}" cy="145" rx="${30*SH[1]}" ry="${4.8*Math.min(1,SH[1]*1.1)}" fill="#000" opacity="${.22*SH[2]}"/>`;
+  const SH=P.sh||[0,1,1];s+=`<ellipse cx="${65+SH[0]}" cy="145.5" rx="${41*SH[1]}" ry="${7.5*Math.min(1,SH[1]*1.1)}" fill="#000" opacity="${.13*SH[2]}"/><ellipse cx="${65+SH[0]}" cy="145" rx="${28*SH[1]}" ry="${4.6*Math.min(1,SH[1]*1.1)}" fill="#000" opacity="${.3*SH[2]}"/>`;
   const WT=P.w?`translate(${n0(P.w.dx)} ${n0(P.w.dy)}) rotate(${n0(P.w.r)} ${P.w.cx||62} ${P.w.cy||143})`:'';
   s+=`<g transform="translate(62 145) ${big} translate(-62 -145)"><g transform="${WT}"${P.flash?' style="filter:brightness(1.35) sepia(.35) saturate(1.6) hue-rotate(-18deg)"':''}><g class="ch" filter="url(#${id}ol)">`;
   if(wingC)s+=U(`<g transform="translate(${lagX} ${6+lagY})">${wingsSVG(wingC)}</g>`);
@@ -7965,7 +7980,7 @@ window.addEventListener('beforeunload',saveGame);window.addEventListener('pagehi
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 /* ---------- updates: ask the server which build is current (bypassing every cache) ---------- */
-const BWE_BUILD='20261227-060359',BWE_BUILD_LABEL='build Dec 27, 06:03 PT';
+const BWE_BUILD='20261227-125227',BWE_BUILD_LABEL='build Dec 27, 12:52 PT';
 const ONLINE_COPY=/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'||location.hostname==='localhost';
 let UPD_SHOWN=false;
 async function checkUpdate(manual){
@@ -9187,6 +9202,80 @@ const FL_LANE={m:0,p:0,pet:0};
 /* tower button shows when Auto Tower will try again */
 {const f=renderRail;renderRail=function(){f();const b=document.querySelector('#qrail [data-v="growth:tower"]');if(!b)return;const w=towerNextTry(),em=b.querySelector('em');if(w>0&&!(B.sp&&B.sp.type==='tower')){const t=w>3600e3?Math.ceil(w/3600e3)+'h':Math.ceil(w/60e3)+'m';if(em&&em.textContent!==t)em.textContent=t;b.title='Auto Tower retries in '+t;}};}
 NEWS.unshift(['Board update 3','Damage numbers stack in tidy lanes (no more overlapping crits), one compact pet tools bar, the loot pile moved to the top corner so it never covers the monster\'s name, Auto Tower waits an hour after losing the same floor three times so your Depth farming isn\'t interrupted.']);
+/* ===== Visual pass 1: grounding and light ===== */
+/* contact shadows, scene light with rim light (2D "global illumination"), bloom, drifting volumetric-style clouds */
+var VIS={key:'',ck:'',tex:{},bt:0};
+function visOn(){return !!(G&&G.opts&&!G.opts.lowfx&&G.opts.vfx!==false);}
+function visRGB(h){h=(h||'#ffffff').replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return [n>>16&255,n>>8&255,n&255];}
+function visHex(c){return '#'+c.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');}
+function visMix(a,b,t){const A=visRGB(a),Bc=visRGB(b);return visHex(A.map((v,i)=>v+(Bc[i]-v)*t));}
+function visLum(h){const c=visRGB(h);return (.2126*c[0]+.7152*c[1]+.0722*c[2])/255;}
+function visDefs(){if(document.getElementById('bweDefs'))return;document.body.insertAdjacentHTML('beforeend',`<svg id="bweDefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<filter id="bweLit" x="-50%" y="-35%" width="200%" height="170%" color-interpolation-filters="sRGB">
+<feColorMatrix id="bweLitM" in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0" result="t"/>
+<feOffset id="bweLitO" in="SourceAlpha" dx="2" dy="2.5" result="o"/>
+<feComposite in="SourceAlpha" in2="o" operator="out" result="e"/>
+<feComponentTransfer in="e" result="e2"><feFuncA type="linear" slope="1.7" intercept="-.55"/></feComponentTransfer>
+<feGaussianBlur in="e2" stdDeviation=".6" result="eb"/>
+<feFlood id="bweLitC" flood-color="#ffffff" flood-opacity=".5"/>
+<feComposite in2="eb" operator="in" result="rim"/>
+<feMerge><feMergeNode in="t"/><feMergeNode in="rim"/></feMerge></filter></defs></svg>`);}
+/* which light the current scene casts */
+function visScene(){const st=$('stage');const th=(UI.sceneKey||'').split('|')[0]||(MAPS[G.map.cur]||{}).theme;const T=(ART.TH&&ART.TH[th])||{};
+  const sky=T.sky||['#8fd0ff','#e6f6ff'],gr=T.ground||['#7fd05a','#c9925a'];const nightL=visLum(sky[0]);
+  const cave=!!(T.far&&T.far[0]==='stal'),night=nightL<.22&&!cave;
+  let light=cave?visMix(sky[1],'#9adcff',.75):visMix(sky[1],T.sun||T.moon||sky[1],.5),rim=cave?'#bff0ff':T.moon||T.sun||visMix(sky[1],'#ffffff',.5),k=night?.26:cave?.2:.16,bright=night?.94:cave?.96:1,ro=night?.72:cave?.55:.42,mood='';
+  const cl=st?st.classList:{contains:()=>false};
+  if(cl.contains('deep')){light='#b89aff';rim='#d8c0ff';k=.3;bright=.9;ro=.7;mood='deep';}
+  if(cl.contains('intower')){light='#8ab8ff';rim='#a8e0ff';k=.3;bright=.9;ro=.65;mood='tower';}
+  if(cl.contains('ingate')){light='#ffb070';rim='#ffc890';k=.28;bright=.92;ro=.6;mood='gate';}
+  if(cl.contains('wbfight')){light='#ff7a5a';rim='#ffa080';k=.3;bright=.92;ro=.65;mood='wb';}
+  if(cl.contains('altered')||cl.contains('inspd')){const a=st.style.getPropertyValue('--altc').trim();if(/^#[0-9a-f]{3,6}$/i.test(a)){light=visMix(light,a,.6);rim=visMix(a,'#ffffff',.35);ro=Math.max(ro,.6);}}
+  return {th,T,sky,gr,night,cave,light,rim,k,bright,ro,mood};}
+function visLight(S){const m=document.getElementById('bweLitM');if(!m)return;const L=visRGB(S.light),mx=Math.max(1,...L),f=L.map(v=>S.bright*((1-S.k)+S.k*v/mx));
+  m.setAttribute('values',`${f[0].toFixed(3)} 0 0 0 0 0 ${f[1].toFixed(3)} 0 0 0 0 0 ${f[2].toFixed(3)} 0 0 0 0 0 1 0`);
+  const c=document.getElementById('bweLitC');c.setAttribute('flood-color',S.rim);c.setAttribute('flood-opacity',S.ro.toFixed(2));}
+/* procedural cloud texture: tileable value noise, lit from above so the puffs read as volume */
+function visCloudTex(o){const w=o.w||420,h=o.h||128,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),im=x.createImageData(w,h),d=im.data,sd=o.seed||1;
+  const hs=(i,j)=>{const s=Math.sin(i*127.1+j*311.7+sd*74.7)*43758.5453;return s-Math.floor(s);};
+  const vn=(u,v,per)=>{const i=Math.floor(u),j=Math.floor(v),fu=u-i,fv=v-j,su=fu*fu*fu*(fu*(fu*6-15)+10),sv=fv*fv*fv*(fv*(fv*6-15)+10),i0=((i%per)+per)%per,i1=(i0+1)%per;
+    const a=hs(i0,j),b=hs(i1,j),cc=hs(i0,j+1),dd=hs(i1,j+1);return a+(b-a)*su+(cc-a)*sv+(a-b-cc+dd)*su*sv;};
+  const fbm=(px,py)=>{let s=0,amp=.6,per=o.cells||6;for(let k=0;k<4;k++){s+=amp*vn(px/w*per,py/w*per,per);amp*=.42;per*=2;}return s/1.05;};
+  const lit=visRGB(o.lit),sh=visRGB(o.shade),band=o.band||[0,1],thr=o.thr||.5,gain=o.gain||3.2,al=o.alpha||1;
+  const row=new Float32Array(w*(h+3));for(let y=-3;y<h;y++)for(let px=0;px<w;px++)row[(y+3)*w+px]=fbm(px,y);
+  for(let y=0;y<h;y++){const t=y/h,vm=t<band[0]||t>band[1]?0:Math.sin(Math.PI*(t-band[0])/(band[1]-band[0]));
+    for(let px=0;px<w;px++){const n=row[(y+3)*w+px],na=row[y*w+px];let a=Math.max(0,Math.min(1,(n-thr)*gain))*vm*al;
+      const l=Math.max(0,Math.min(1,.72-(na-n)*7)),p=(y*w+px)*4;d[p]=sh[0]+(lit[0]-sh[0])*l;d[p+1]=sh[1]+(lit[1]-sh[1])*l;d[p+2]=sh[2]+(lit[2]-sh[2])*l;d[p+3]=a*255;}}
+  x.putImageData(im,0,0);try{const c2=document.createElement('canvas');c2.width=w;c2.height=h;const y2=c2.getContext('2d');y2.filter='blur(1.6px)';for(const dx of [-w,0,w])y2.drawImage(c,dx,0);if(y2.filter==='blur(1.6px)')return c2.toDataURL('image/png');}catch(e){}return c.toDataURL('image/png');}
+function visClouds(S){const box=$('vclouds');if(!box)return;const key=S.th+'|'+S.mood;if(VIS.ck===key)return;VIS.ck=key;
+  const T=S.T,mist=/mist|ghost|forest|darkcoast|storm|cave|nightmare|crimson|sunken/.test(S.th)||S.cave||S.mood==='deep';
+  const lit=S.night||S.cave?visMix(S.rim,S.sky[1],.45):visMix('#ffffff',S.light,.12),shade=S.night||S.cave?visMix(S.sky[0],'#000000',.25):visMix(S.sky[0],'#7a8aa6',.55);
+  const mk=(k,o)=>VIS.tex[key+k]||(VIS.tex[key+k]=visCloudTex(o));const L=[];
+  if(!S.cave&&S.mood!=='deep'&&S.mood!=='tower'){
+    L.push(['c1',mk('c1',{seed:3,cells:5,lit,shade,band:[0,.95],thr:.46,gain:3.2,alpha:1}),'top:0;height:42%',S.night?.5:.72,170]);
+    L.push(['c2',mk('c2',{seed:9,cells:9,lit:visMix(lit,shade,.25),shade,band:[.1,.9],thr:.52,gain:3.4,alpha:.9}),'top:14%;height:26%',S.night?.3:.38,290]);}
+  const mcol=S.mood==='deep'?'#8a6ac8':visMix(S.gr[0],S.sky[1],.6);
+  L.push(['c3',mk('c3',{seed:17,cells:4,lit:visMix(mcol,'#ffffff',.35),shade:mcol,band:[.05,1],thr:.42,gain:2.2,alpha:.85}),'bottom:6%;height:30%',mist?.5:.2,110]);
+  box.innerHTML=L.map(([c,u,pos,op,dur])=>`<i class="${c}" style="${pos};background-image:url(${u});opacity:${op};animation-duration:${dur}s"></i>`).join('');}
+/* stage additions: shadow discs under the monster and pet, the cloud layer */
+function visStage(){const st=$('stage');if(!st||!$('monBox'))return;visDefs();
+  if(!$('vclouds')){const bg=$('bg');if(bg)bg.insertAdjacentHTML('afterend','<div id="vclouds"></div>');VIS.ck='';}
+  for(const id of ['monBox','petBox']){const b=$(id);if(b&&!b.querySelector('.gshd'))b.insertAdjacentHTML('afterbegin','<div class="gshd"></div>');}}
+{const f=buildStage;buildStage=function(){const r=f.apply(this,arguments);try{visStage();}catch(e){}return r;};}
+function visUpdate(){const st=$('stage');if(!st)return;const on=visOn();document.body.classList.toggle('vlit',on);if(!on)return;
+  if(!$('vclouds')||!document.getElementById('bweDefs'))visStage();
+  const cl=st.classList,key=(UI.sceneKey||'')+'|'+['deep','intower','ingate','wbfight','altered','inspd'].filter(c=>cl.contains(c)).join(',')+'|'+st.style.getPropertyValue('--altc');
+  if(key===VIS.key)return;VIS.key=key;const S=visScene();VIS.S=S;visLight(S);try{visClouds(S);}catch(e){}}
+{const f=updateStage;updateStage=function(){const r=f.apply(this,arguments);try{visUpdate();}catch(e){}return r;};}
+/* bloom: big hits spill light onto the scene */
+function visBloom(sz,col){if(!visOn()||document.hidden)return;const now=performance.now();if(now-VIS.bt<140)return;VIS.bt=now;const st=$('stage'),mb=$('monBox');if(!st||!mb)return;
+  const x=mb.offsetLeft+mb.offsetWidth*.45,y=mb.offsetTop+mb.offsetHeight*.5,e=document.createElement('div');e.className='bloomfx';
+  e.style.cssText=`left:${x}px;top:${y}px;width:${sz}px;height:${sz}px;margin:${-sz/2}px 0 0 ${-sz/2}px;--bc:${col||visMix((VIS.S&&VIS.S.rim)||'#fff6d8','#fff4d0',.5)}`;st.appendChild(e);setTimeout(()=>e.remove(),520);}
+const VIS_BIG={fireball:[340,'#ffb060'],thunder:[400,'#fff6a0'],smash:[300,'#ffd090'],bolt:[260,'#fff6a0'],fire:[240,'#ffb060'],ice:[240,'#bff0ff'],magic:[240,'#d8b8ff']};
+{const f=HOOK.vfx;HOOK.vfx=function(k,d){const r=f.apply(this,arguments);const b=VIS_BIG[k];if(b)setTimeout(()=>visBloom(b[0],b[1]),k==='bolt'||k==='thunder'?220:360);return r;};}
+{const f=floatNow;floatNow=function(who,text,cls){const r=f.apply(this,arguments);if(who==='m'&&cls&&/crit/.test(cls))visBloom(200);return r;};}
+try{visStage();}catch(e){}
+NEWS.unshift(['Visual pass 1','Fighters now stand on the ground: soft contact shadows under the hero, monsters and pets. Every region lights its fighters in its own colours with a rim of moon, sun or crystal light, big hits spill a glow of light onto the scene, and slow clouds and ground mist drift through each region. All of it switches off with Reduce effects.']);
 
 </script>
 </body>
