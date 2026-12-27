@@ -1288,7 +1288,7 @@ body.hicon #log{background:#0a0a12!important}body.hicon #log .ln{color:#f4f4ff!i
  <circle cx="60" cy="58" r="10" fill="url(#slgJ)"/></g><circle cx="56" cy="54" r="3" fill="#fff" opacity=".85"/>
  <path class="lgshine" d="M60 30 L82 42 L80 70 L60 88 L40 70 L38 42Z" fill="#fff" opacity="0"/></svg><div class="lgword"><b>BATTLE</b><i>without</i><b class="end">END</b></div></div><div class="spb"><i></i></div><small>LOADING</small></div></div>
 <div id="app">
-  <header id="top"><div class="logo" title="build Dec 27, 02:24 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 27, 02:24 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
+  <header id="top"><div class="logo" title="build Dec 27, 02:26 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 27, 02:26 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
   <main id="main">
     <aside id="left" class="win"><div class="wt">CHARACTER</div><div id="charBody"></div></aside>
     <section id="center"><div id="stage"></div><div id="chat"><div class="ct">BATTLE LOG</div><div id="log"></div></div></section>
@@ -7888,7 +7888,7 @@ window.addEventListener('beforeunload',saveGame);window.addEventListener('pagehi
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 /* ---------- updates: ask the server which build is current (bypassing every cache) ---------- */
-const BWE_BUILD='20261227-022415',BWE_BUILD_LABEL='build Dec 27, 02:24 PT';
+const BWE_BUILD='20261227-022656',BWE_BUILD_LABEL='build Dec 27, 02:26 PT';
 const ONLINE_COPY=/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'||location.hostname==='localhost';
 let UPD_SHOWN=false;
 async function checkUpdate(manual){
@@ -8654,7 +8654,7 @@ let FL_I=0;const _flP2=floatNow;floatNow=function(who,text,cls){const box=$(who=
 /* #10–12 depth atmosphere, guardian/depth intro, hue variety; #18 reduce effects; #28 best combo */
 const _renderP2=render;render=function(now){_renderP2(now);if(!G||document.hidden)return;if(now-(UI._p2t||0)<300)return;UI._p2t=now;
   const st=$('stage');if(!st)return;document.body.classList.toggle('lowfx',!!G.opts.lowfx);
-  const d=endlessOn()?deepState().d:0;st.classList.toggle('deep',d>0);if(d)st.style.setProperty('--dd',Math.min(1,.25+d/60).toFixed(2));
+  const d=endlessOn()?deepState().d:0;st.classList.toggle('deep',d>0);if(d)st.style.setProperty('--dd',Math.min(.5,.2+d/150).toFixed(2));
   const ma=$('monArt'),m=B.m;if(ma){const f=m&&m.depth?`hue-rotate(${(m.depth*37)%360}deg) saturate(1.2)`:'';if(ma.style.filter!==f)ma.style.filter=f;}
   if(m&&m!==UI._lastM){UI._lastM=m;if(m.depth&&m.kind==='boss'){let e=$('depthIntro');if(!e){e=document.createElement('div');e.id='depthIntro';st.appendChild(e);}e.innerHTML=`<small>DEPTH ${m.depth}</small><b>${m.guardian?'🛡️ GUARDIAN':esc(m.daff||'')}</b>`;e.className='';void e.offsetWidth;e.className='show';}}
   if((B.combo||0)>(KS().bestCombo||0))KS().bestCombo=B.combo;};
