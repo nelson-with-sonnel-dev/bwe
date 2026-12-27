@@ -1261,6 +1261,15 @@ body.lowfx .coinburst,body.lowfx .lvring,body.lowfx .fztext{display:none}
 .omen{margin:6px 0;padding:6px 10px;border-radius:10px;background:#ffffff14;border:1px solid #ffd66b66;color:#ffe9a8;font-size:11.5px}.omen.lite{background:#fff4d8;color:#5a3a10;border-color:#e0b050}
 body.bigtext{font-size:112%}body.bigtext #log{font-size:110%}body.bigtext .small,body.bigtext small{font-size:105%}
 body.hicon #log{background:#0a0a12!important}body.hicon #log .ln{color:#f4f4ff!important}body.hicon #log .l-loot{color:#9fffb0!important}body.hicon #log .l-enemy{color:#ff9a9a!important}
+
+/* ===== loop 10 ===== */
+.apcount{font-size:11px;padding:1px 8px;border-radius:10px;background:#ffffff33;margin-left:6px;vertical-align:middle}
+.alt .own{font-style:normal;font-size:9px;opacity:.7}
+.wallet>div.clk{cursor:pointer}.wallet>div.clk:hover{border-color:#f08c1a;box-shadow:0 0 8px #f08c1a44}
+#pauseBan{position:absolute;z-index:9;left:50%;top:50%;transform:translate(-50%,-50%);padding:8px 22px;border-radius:14px;background:#000a;color:#fff;font:900 26px Tahoma,Arial,sans-serif;letter-spacing:3px;pointer-events:none}
+#spdBadge{position:absolute;z-index:6;left:8px;bottom:8px;padding:1px 8px;border-radius:9px;background:#f08c1a;color:#fff;font:900 11px Tahoma,Arial,sans-serif;pointer-events:none}
+@media (max-width:820px){#mapBanner small{display:none}#walletBtn{gap:2px;margin-left:3px}.deepbox .btnrow{flex-wrap:wrap}.dins{font-size:10.5px}}
+@media (max-width:820px){#walletBtn button:not(:first-child){display:none}}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="stickerOL" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="d"/><feFlood flood-color="#3a2418"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
@@ -1279,7 +1288,7 @@ body.hicon #log{background:#0a0a12!important}body.hicon #log .ln{color:#f4f4ff!i
  <circle cx="60" cy="58" r="10" fill="url(#slgJ)"/></g><circle cx="56" cy="54" r="3" fill="#fff" opacity=".85"/>
  <path class="lgshine" d="M60 30 L82 42 L80 70 L60 88 L40 70 L38 42Z" fill="#fff" opacity="0"/></svg><div class="lgword"><b>BATTLE</b><i>without</i><b class="end">END</b></div></div><div class="spb"><i></i></div><small>LOADING</small></div></div>
 <div id="app">
-  <header id="top"><div class="logo" title="build Dec 27, 02:07 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 27, 02:07 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
+  <header id="top"><div class="logo" title="build Dec 27, 02:24 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 27, 02:24 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
   <main id="main">
     <aside id="left" class="win"><div class="wt">CHARACTER</div><div id="charBody"></div></aside>
     <section id="center"><div id="stage"></div><div id="chat"><div class="ct">BATTLE LOG</div><div id="log"></div></div></section>
@@ -5311,8 +5320,8 @@ function questReroll(i){const Q=questState();if(Q.rr)return false;const q=Q.list
 
 /* #1 consumables summarised every 30 seconds instead of every kill */
 let LOOT_ACC={n:0,items:{},dust:0,t:0};
-rollUseDrops=(function(f){return function(m,mult){const lg=HOOK.log;let cap=null;HOOK.log=(h,c)=>{if(c==='loot'&&h.startsWith('🎒')){cap=h;return;}lg(h,c);};const u0=Object.assign({},G.use),d0=dust();try{f(m,mult);}finally{HOOK.log=lg;}
-  for(const k in G.use){const dv=(G.use[k]||0)-(u0[k]||0);if(dv>0){LOOT_ACC.items[k]=(LOOT_ACC.items[k]||0)+dv;LOOT_ACC.n+=dv;}}LOOT_ACC.dust+=dust()-d0;};})(rollUseDrops);
+rollUseDrops=(function(f){return function(m,mult){const lg=HOOK.log,au=addUse,d0=dust();HOOK.log=(h,c)=>{if(c==='loot'&&h.startsWith('🎒'))return;lg(h,c);};addUse=function(k,n=1){LOOT_ACC.items[k]=(LOOT_ACC.items[k]||0)+n;LOOT_ACC.n+=n;return au(k,n);};
+  try{f(m,mult);}finally{HOOK.log=lg;addUse=au;}LOOT_ACC.dust+=dust()-d0;};})(rollUseDrops);
 function lootFlush(force){const now=Date.now();if(!LOOT_ACC.t)LOOT_ACC.t=now;if(!force&&now-LOOT_ACC.t<30000)return;const A=LOOT_ACC;LOOT_ACC={n:0,items:{},dust:0,t:now};if(!A.n&&!A.dust)return;if(G.opts.hideUse&&!A.dust)return;
   const top=Object.entries(A.items).sort((a,b)=>b[1]-a[1]).slice(0,5);HOOK.log(`🎒 Last 30s: ${A.n?`${fmt(A.n)} consumables (${top.map(([k,v])=>`${esc(useName(k))}${v>1?' ×'+v:''}`).join(', ')}${Object.keys(A.items).length>5?', …':''})`:''}${A.dust?`${A.n?' · ':''}<span class="dustc">✨ +${fmt(A.dust)} Star Dust</span>`:''}`,'loot');}
 {const t=kTick;kTick=function(now){t(now);if(!G||!S)return;try{lootFlush();}catch(e){}};}
@@ -5530,6 +5539,31 @@ let OMEN_CUR=null,OMEN_E=null;{const t=kTick;kTick=function(now){t(now);if(!G)re
   if(o.autoDaily){const a=dtClaimAll(),b=featClaimAll();if(a||b)HOOK.log(`🤖 Collected ${a?a+' depth reward'+(a>1?'s':''):''}${a&&b?' and ':''}${b?b+' feat'+(b>1?'s':''):''}.`,'sys');}
   const E=expState();for(const s of E.slots){if(s&&!s.noted&&Date.now()-s.t>=s.dur){s.noted=1;if(!o.autoExp)HOOK.toast('🧳 A pet is back from its expedition!');}}
 }catch(e){console.warn(e);}};}
+
+/* =====================================================================
+   Patch loop 10: daily report, feat progress, autopilot master switch,
+   world boss history, quality fixes
+   ===================================================================== */
+/* #3 #4 daily report: what you gained since yesterday */
+function dayStats(){return {t:Date.now(),lv:G.rec.maxLvl||G.char.level,kills:G.rec.kills||0,bosses:G.rec.bosses||0,best:deepState().best,dust:dust(),trans:transTotal(),feats:Object.keys(featState()).length,gold:G.gold};}
+function reportTick(){const k=KS(),d=new Date().toDateString();if(!k.rep){k.rep={day:d,snap:dayStats(),last:null};return null;}if(k.rep.day===d)return null;const prev=k.rep.snap,now=dayStats();k.rep={day:d,snap:now,last:{from:prev,to:now,day:new Date(prev.t).toDateString()}};return k.rep.last;}
+/* #16 feat progress */
+const FEAT_P={k1:()=>[G.rec.kills,1e5],k2:()=>[G.rec.kills,1e6],b1:()=>[G.rec.bosses,1e4],b2:()=>[G.rec.bosses,1e5],l1:()=>[G.rec.maxLvl,1000],l2:()=>[G.rec.maxLvl,3000],l3:()=>[G.rec.maxLvl,5000],l4:()=>[G.rec.maxLvl,1e4],
+ d1:()=>[deepState().best,25],d2:()=>[deepState().best,75],d3:()=>[deepState().best,150],t1:()=>[KS().tower?KS().tower.best:0,1000],t2:()=>[KS().tower?KS().tower.best:0,3000],g1:()=>[KS().gate?KS().gate.best:0,300],g2:()=>[KS().gate?KS().gate.best:0,600],
+ h1:()=>[hardStars(),80],h2:()=>[hardStars(),160],tr1:()=>[transTotal(),100],tr2:()=>[transTotal(),500],m1:()=>[Object.keys(diceState().mon||{}).length,7],m2:()=>[Object.keys(diceState().mon||{}).length,14],
+ p1:()=>[G.rec.captures||0,1e5],p2:()=>[Math.max(0,...G.pets.map(p=>p.fz||0)),20],q1:()=>[KS().qDays||0,7],c1:()=>[KS().bestCombo||0,1000],r1:()=>[G.rebirths||0,5],r2:()=>[G.rebirths||0,10],s1:()=>[G.rec.maxStar||0,22]};
+/* #11 autopilot master pause */
+const AUTO_KEYS=['autoBoss','autoAdvance','autoStage','autoTower','autoGate','autoDun','autoAP','autoTrain','autoJob','autoLab','autoTree','autoSpin','autoDice','autoDaily','autoExp','autoBoost','autoWB','autoFuse','smartDepth','autoFrenzy','petAR','autoPetBest','autoEquip','autoClean'];
+function autoCount(){return AUTO_KEYS.filter(k=>G.opts[k]).length;}
+function autoPause(){const k=KS();if(k.autoSaved){Object.assign(G.opts,k.autoSaved);k.autoSaved=null;return false;}k.autoSaved={};for(const x of AUTO_KEYS){k.autoSaved[x]=!!G.opts[x];G.opts[x]=false;}return true;}
+/* #19 World Boss history */
+{const f=wbFinish;wbFinish=function(died){const m=B.m;const dmg=m&&m.enc==='wboss'?(m.wbDmg||0):null;f(died);if(dmg!=null){const W=wbState();W.hist=(W.hist||[]);W.hist.unshift({t:Date.now(),d:dmg,r:wbTier(dmg)});W.hist=W.hist.slice(0,10);}};}
+/* #27 best depth kill time */
+{const w=win;win=function(){w();const kt=deepKillTime();if(kt!=null&&DEEP_KT.length>=5){const D=deepState();if(!D.bestKt||kt<D.bestKt.t)D.bestKt={t:kt,d:D.d};}};}
+/* #23 do all dailies */
+function doDailies(){const out=[];if(loginReady()&&loginClaim())out.push('login');if(fastCost()===0&&fastState().used<2){while(fastCost()===0&&fastState().used<2&&fastClaim())out.push('Fast Reward');}if(!boostState().used&&boostStart())out.push('Boost');for(let i=0;i<3;i++)if(questClaim(i))out.push('quest');const a=dtClaimAll();if(a)out.push(a+' depth rewards');const b=featClaimAll();if(b)out.push(b+' feats');if(bountyReady()){const n=bountyClaimAll();if(n)out.push(n+' bounties');}return out;}
+/* #34 manual backup */
+function backupNow(){try{const list=backupList();list.unshift({day:'manual '+new Date().toLocaleString(),t:Date.now(),lv:G.char.level,data:serialize()});while(list.length>4)list.pop();localStorage.setItem('bwe_backups',JSON.stringify(list));return true;}catch(e){return false;}}
 
 </script>
 <script>
@@ -7854,7 +7888,7 @@ window.addEventListener('beforeunload',saveGame);window.addEventListener('pagehi
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 /* ---------- updates: ask the server which build is current (bypassing every cache) ---------- */
-const BWE_BUILD='20261227-020700',BWE_BUILD_LABEL='build Dec 27, 02:07 PT';
+const BWE_BUILD='20261227-022415',BWE_BUILD_LABEL='build Dec 27, 02:24 PT';
 const ONLINE_COPY=/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'||location.hostname==='localhost';
 let UPD_SHOWN=false;
 async function checkUpdate(manual){
@@ -8912,6 +8946,50 @@ NEWS.unshift(['Patch 9','Rebirth catch-up (EXP ×5 to half your best level), Sma
 const _apP9b=autopilotModal;autopilotModal=function(){_apP9b();const g=document.querySelector('#mbox .apgrid');if(!g)return;const o=G.opts,tg=(k,l,d)=>`<label class="opt"><input type="checkbox" data-a="optap" data-v="${k}" data-def="0" ${o[k]?'checked':''}><span><b>${l}</b><br><span class="dim small">${d}</span></span></label>`;
   g.insertAdjacentHTML('beforeend',tg('autoWB','Fight the World Boss','Use your three daily World Boss tries when nothing else is happening.')+tg('autoFuse','Fuse duplicate pets','Feed duplicates into your best pet of each species automatically.'));};
 const _aprecP9b=ACT.aprec;ACT.aprec=()=>{G.opts.autoWB=true;G.opts.autoFuse=true;_aprecP9b();};
+
+/* ===== Patch loop 10 UI ===== */
+NEWS.unshift(['Patch 10','Daily report, Feat progress bars, Autopilot pause-all switch, "Do all" dailies, World Boss history, expedition reward previews, shard shop owned counts, clickable wallet, Guardian and best-kill-time notes, PAUSED and speed badges, shortcut help (?), manual backups, phone header tidy-up and many small fixes.']);
+/* #1 What's new for every veteran, not only after the setup card */
+{const t=kTick;kTick=function(now){t(now);if(!G||!S||now<26000)return;const k=KS();if(k.newsSeen!==NEWS[0][0]&&(G.rec.maxLvl||1)>=100&&$('modal').hidden!==false&&!(k.setupSeen===undefined&&(G.ap>=500||treeFree()>=500))){newsModal();}};}
+/* #3 daily report */
+function reportModal(r){const a=r.from,b=r.to,row=(ic,n,x,y)=>y>x?`<div><small>${ic} ${n}</small><b>+${fmt(y-x)}</b></div>`:'';
+  openModal(`<button class="x" data-a="close">✕</button><h3>📊 Yesterday's report</h3><p class="small">What you gained since ${esc(r.day)}:</p><div class="recgrid">${row('⬆️','Levels',a.lv,b.lv)}${row('⚔️','Kills',a.kills,b.kills)}${row('👑','Bosses',a.bosses,b.bosses)}${row('🌌','Depth record',a.best,b.best)}${row('✨','Star Dust',a.dust,b.dust)}${row('🔱','Transcendence',a.trans,b.trans)}${row('🏅','Feats',a.feats,b.feats)}${row('💰','Gold',a.gold,b.gold)}</div><div class="btnrow"><button class="mbtn orange" data-a="ktoday">📅 See today's list</button><button class="mbtn" data-a="close">Close</button></div>`,'kmod');}
+{const t=kTick;kTick=function(now){t(now);if(!G||!S||now<15000)return;if(now-(K_LAST.p10r||0)<20000)return;K_LAST.p10r=now;const r=reportTick();if(r&&(G.rec.maxLvl||1)>=30){if($('modal').hidden!==false)reportModal(r);else UI.pendingRep=r;}else if(UI.pendingRep&&$('modal').hidden!==false){reportModal(UI.pendingRep);UI.pendingRep=null;}};}
+/* #16 feat progress bars */
+const _fmP10=featsModal;featsModal=function(){_fmP10();document.querySelectorAll('#mbox .feat').forEach((el,i)=>{const f=FEATS[i];if(!f||featState()[f[0]]||!FEAT_P[f[0]])return;const [h,n]=FEAT_P[f[0]]();const p=Math.min(100,(h||0)/n*100);el.insertAdjacentHTML('beforeend',`<div class="qbar"><span style="width:${p.toFixed(1)}%"></span></div><small>${fmt(h||0)} / ${fmt(n)}</small>`);});};
+/* #9–11 autopilot: count, pause-all */
+const _apP10=autopilotModal;autopilotModal=function(){_apP10();const h=document.querySelector('#mbox h3');const paused=!!KS().autoSaved;if(h)h.insertAdjacentHTML('beforeend',` <span class="apcount">${paused?'paused':autoCount()+' on'}</span>`);const r=document.querySelector('#mbox .btnrow');if(r)r.insertAdjacentHTML('afterbegin',`<button class="mbtn ${paused?'orange':'red'}" data-a="appause">${paused?'▶ Resume my automations':'⏸ Pause all automations'}</button>`);};
+/* #19 world boss history; #20 expedition previews; #21 shard shop owned */
+const _wbmP10=wbModal;wbModal=function(){_wbmP10();const W=wbState(),t=document.querySelector('#mbox .wstab');if(t&&W.hist&&W.hist.length)t.insertAdjacentHTML('afterend',`<div class="wsub">Recent tries</div><div class="dlog">${W.hist.slice(0,8).map(x=>`<span><b>${x.r}</b> · ${fmt(x.d)} · ${new Date(x.t).toLocaleDateString([],{month:'short',day:'numeric'})}</span>`).join('')}</div>`);};
+const _emP10=expModal;expModal=function(){_emP10();document.querySelectorAll('#mbox [data-a=expsend]').forEach(b=>{const [i,j]=b.dataset.v.split(':').map(Number),sel=$('expPet'+i),p=sel&&G.pets.find(x=>x.id===+sel.value);if(!p)return;const R=expReward({pid:p.id,di:j});b.title=`About ${fmt(R.gold)} gold, ${fmt(R.dust)} Star Dust, ${R.tix} tickets`;});};
+const _smP10=shardModal;shardModal=function(){_smP10();document.querySelectorAll('#mbox [data-a=shbuy]').forEach(b=>{const id=b.dataset.v,own=id==='sbk'?G.use.starbreak||0:id==='shield'?G.use.sfshield||0:id==='key'?KS().chk||0:id==='spin'?KS().wheel||0:id==='tix'?tix():dust();b.insertAdjacentHTML('beforeend',`<em class="own">own ${fmt(own)}</em>`);});};
+/* #22 clickable wallet */
+const _wmP10=walletModal;walletModal=function(){_wmP10();const go=['kgo:growth:trans','kgo:growth:trans','kgo:growth:dice','kshard','kgo:growth:dun','khunt','kwheel','gotab:rebirth','kgo:growth:ws','kgo:growth:ws','gotab:skills','gotab:tree'];document.querySelectorAll('#mbox .wallet>div').forEach((d,i)=>{const g=go[i];if(!g)return;d.classList.add('clk');d.addEventListener('click',()=>{const [a,...v]=g.split(':');closeModal();ACT[a]&&ACT[a](v.join(':')||undefined);});});};
+/* #23 Today: do all */
+const _tdP10=todayModal;todayModal=function(){_tdP10();const r=document.querySelector('#mbox .btnrow');if(r)r.insertAdjacentHTML('afterbegin','<button class="mbtn orange" data-a="dailyall">✅ Do all I can</button>');};
+/* #25 sweep card; #26 #27 depth notes; #7 rebirth keeps */
+const _hsP10=ACT.hsweep;ACT.hsweep=()=>{const n0=hardStars();_hsP10();const n=hardStars()-n0;if(n)bigCard('🔴',`+${n} red stars`,`+${(n*.25).toFixed(2)}% Final Damage, +${n}% drops`,'unlock');};
+const _tmP10=tabMap;tabMap=function(){const h=_tmP10();if(!(G.map.bossWins[LASTMI]>0))return h;const D=deepState(),ng=Math.ceil((D.d+1)/10)*10;return h.replace('<div class="dins">',`<div class="dins"><span>🛡️ Next Guardian: <b>Depth ${ng}</b></span>${D.bestKt?`<span>🏁 Fastest pace: <b>${D.bestKt.t.toFixed(1)}s</b> at depth ${D.bestKt.d}</span>`:''}</div><div class="dins">`);};
+const _trbP10=tabRebirth;tabRebirth=function(){return _trbP10().replace('<div class="leghead">','<div class="rbadv">♻️ A rebirth also keeps your Depths record, Transcendence, Star Dust, Feats, quests, pets and expeditions, cosmetics, monuments and all daily progress.</div><div class="leghead">');};
+/* #28 #29 PAUSED and speed badges; #31 #32 hover help */
+const _rP10=render;render=function(now){_rP10(now);if(!G||document.hidden)return;if(now-(UI._p10t||0)<250)return;UI._p10t=now;const st=$('stage');if(!st)return;let p=$('pauseBan');if(G.opts.paused){if(!p){p=document.createElement('div');p.id='pauseBan';p.textContent='⏸ PAUSED';st.appendChild(p);}}else if(p)p.remove();
+  let s=$('spdBadge');const sp=G.opts.speed||1;if(sp>1){if(!s){s=document.createElement('div');s.id='spdBadge';st.appendChild(s);}if(s.textContent!==sp+'×')s.textContent=sp+'×';}else if(s)s.remove();
+  const tg=$('monTag');if(tg&&B.m&&B.m.daff&&AFF_FX[B.m.daff]){const t=`${B.m.name} · ${B.m.daff}: ${AFF_FX[B.m.daff].d}`;if(tg.title!==t)tg.title=t;}
+  const pt=$('portrait');if(pt&&!pt.title)pt.title=`${G.char.name} · ${jobName(S.cls)}${G.titles.active?' · '+TITLE[G.titles.active].n:''}`;};
+/* #34 #35 backups: back up now, copy code */
+const _rcP10=recordsModal;recordsModal=function(){_rcP10();const bl=document.querySelector('#mbox .bklist');if(bl)bl.insertAdjacentHTML('afterend','<div class="btnrow"><button class="mbtn" data-a="bknow">💾 Back up now</button><button class="mbtn" data-a="bkcopy">📋 Copy save code</button></div>');};
+/* #36 cap the big-card queue */
+const _bcP10=bigCard;bigCard=function(ic,t,s,k){if(BIGQ.length>=3){const last=BIGQ[BIGQ.length-1];if(last&&last.merge){last.n++;last.sub=`…and ${last.n} more moments`;return;}BIGQ.push({ic:'✨',title:'Big moments',sub:'…and 1 more moment',kind:'unlock',merge:1,n:1});return;}_bcP10(ic,t,s,k);};
+/* #40 shortcut help */
+function keysModal(){openModal(`<button class="x" data-a="close">✕</button><h3>⌨️ Keyboard shortcuts</h3><table class="wstab">${[['Space','Pause'],['1 / 2 / 4','Battle speed'],['G','Guard a boss wind-up'],['F','Frenzy'],['Q','Daily quests'],['P','Power breakdown'],['A','Autopilot'],['T','World Boss'],['E','Expeditions'],['W','Workshop'],['?','This list'],['Esc','Close a window or card']].map(([k,d])=>`<tr><td><b>${k}</b></td><td>${d}</td></tr>`).join('')}</table><div class="btnrow"><button class="mbtn orange" data-a="close">Close</button></div>`,'kmod');}
+document.addEventListener('keydown',e=>{if(!G||e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target;if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'||tg.tagName==='SELECT'))return;if(e.key==='?'&&$('modal').hidden!==false)keysModal();});
+Object.assign(ACT,{appause:()=>{const p=autoPause();HOOK.toast(p?'⏸ All automations paused':'▶ Automations restored');recalc();autopilotModal();},
+  dailyall:()=>{const r=doDailies();HOOK.toast(r.length?`✅ ${r.length} done`:'Nothing left to collect');todayModal();},
+  bknow:()=>{HOOK.toast(backupNow()?'💾 Backup saved':'Could not save a backup (storage full?)');recordsModal();},
+  bkcopy:async()=>{try{const c=await packSave();await navigator.clipboard.writeText(c);HOOK.toast('📋 Save code copied');}catch(e){HOOK.toast('Copy failed: use System → Export instead');}},kkeys:()=>keysModal()});
+const _apP10b=autopilotModal;autopilotModal=function(){_apP10b();const r=document.querySelector('#mbox .btnrow');if(r)r.insertAdjacentHTML('beforeend','<button class="mbtn" data-a="kkeys">⌨️ Shortcuts</button>');};
+/* #39 low-HP pulse respects Reduce effects */
+const _rP10b=render;render=function(now){_rP10b(now);if(G&&G.opts.lowfx){const st=$('stage');if(st)st.classList.remove('lowhp');}};
 
 </script>
 </body>
