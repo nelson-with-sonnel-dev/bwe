@@ -1279,7 +1279,7 @@ body.hicon #log{background:#0a0a12!important}body.hicon #log .ln{color:#f4f4ff!i
  <circle cx="60" cy="58" r="10" fill="url(#slgJ)"/></g><circle cx="56" cy="54" r="3" fill="#fff" opacity=".85"/>
  <path class="lgshine" d="M60 30 L82 42 L80 70 L60 88 L40 70 L38 42Z" fill="#fff" opacity="0"/></svg><div class="lgword"><b>BATTLE</b><i>without</i><b class="end">END</b></div></div><div class="spb"><i></i></div><small>LOADING</small></div></div>
 <div id="app">
-  <header id="top"><div class="logo" title="build Dec 27, 02:04 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 27, 02:04 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
+  <header id="top"><div class="logo" title="build Dec 27, 02:07 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 27, 02:07 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
   <main id="main">
     <aside id="left" class="win"><div class="wt">CHARACTER</div><div id="charBody"></div></aside>
     <section id="center"><div id="stage"></div><div id="chat"><div class="ct">BATTLE LOG</div><div id="log"></div></div></section>
@@ -5523,6 +5523,13 @@ function omenStats(){return endlessOn()?Object.assign({},omen().me):{};}
 {const mk=makeMonster;makeMonster=function(mi,kind){const m=mk(mi,kind);if(m.depth){const O=omen().mon;if(O.hp){m.hp=m.hpMax=Math.round(m.hpMax*O.hp);}if(O.atk){m.atkMin*=O.atk;m.atkMax*=O.atk;}if(O.gold)m.gold=Math.round(m.gold*O.gold);}return m;};}
 {const f=addDust;addDust=function(n){return f(endlessOn()&&omen().dust?Math.round(n*omen().dust):n);};}
 let OMEN_CUR=null,OMEN_E=null;{const t=kTick;kTick=function(now){t(now);if(!G)return;const e=endlessOn();if(e!==OMEN_E){OMEN_E=e;recalc();}const o=omen().id;if(OMEN_CUR!==o){if(OMEN_CUR)HOOK.log(`${omen().ic} A new week in the Depths: <b>${omen().n}</b>. ${omen().d}`,'title');OMEN_CUR=o;recalc();}};}
+/* extra: World Boss on autopilot, auto-fuse, collect depth rewards and feats, pet-back notice */
+{const t=kTick;kTick=function(now){t(now);if(!G||!S)return;if(now-(K_LAST.p9x||0)<6000)return;K_LAST.p9x=now;const o=G.opts;try{
+  if(o.autoWB&&(G.rec.maxLvl||1)>=100&&wbState().tries<3&&!B.sp&&!B.dun&&!B.trial&&!(B.m&&(B.m.kind==='boss'||B.m.enc)))wbStart();
+  if(o.autoFuse&&fusable())fuseAll();
+  if(o.autoDaily){const a=dtClaimAll(),b=featClaimAll();if(a||b)HOOK.log(`🤖 Collected ${a?a+' depth reward'+(a>1?'s':''):''}${a&&b?' and ':''}${b?b+' feat'+(b>1?'s':''):''}.`,'sys');}
+  const E=expState();for(const s of E.slots){if(s&&!s.noted&&Date.now()-s.t>=s.dur){s.noted=1;if(!o.autoExp)HOOK.toast('🧳 A pet is back from its expedition!');}}
+}catch(e){console.warn(e);}};}
 
 </script>
 <script>
@@ -7847,7 +7854,7 @@ window.addEventListener('beforeunload',saveGame);window.addEventListener('pagehi
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 /* ---------- updates: ask the server which build is current (bypassing every cache) ---------- */
-const BWE_BUILD='20261227-020450',BWE_BUILD_LABEL='build Dec 27, 02:04 PT';
+const BWE_BUILD='20261227-020700',BWE_BUILD_LABEL='build Dec 27, 02:07 PT';
 const ONLINE_COPY=/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'||location.hostname==='localhost';
 let UPD_SHOWN=false;
 async function checkUpdate(manual){
@@ -8902,6 +8909,9 @@ const _apP9=autopilotModal;autopilotModal=function(){_apP9();const g=document.qu
 const _aprecP9=ACT.aprec;ACT.aprec=()=>{G.opts.smartDepth=true;_aprecP9();};
 const _rP9=render;render=function(now){_rP9(now);if(!G)return;document.body.classList.toggle('bigtext',!!G.opts.bigText);document.body.classList.toggle('hicon',!!G.opts.hiContrast);};
 NEWS.unshift(['Patch 9','Rebirth catch-up (EXP ×5 to half your best level), Smart depth, weekly Omens in the Depths, tidier quick bar with a ⋯ menu, dice odds, Combat Damage explained, larger-text and high-contrast options, shift-buy 10 at the Altar.']);
+const _apP9b=autopilotModal;autopilotModal=function(){_apP9b();const g=document.querySelector('#mbox .apgrid');if(!g)return;const o=G.opts,tg=(k,l,d)=>`<label class="opt"><input type="checkbox" data-a="optap" data-v="${k}" data-def="0" ${o[k]?'checked':''}><span><b>${l}</b><br><span class="dim small">${d}</span></span></label>`;
+  g.insertAdjacentHTML('beforeend',tg('autoWB','Fight the World Boss','Use your three daily World Boss tries when nothing else is happening.')+tg('autoFuse','Fuse duplicate pets','Feed duplicates into your best pet of each species automatically.'));};
+const _aprecP9b=ACT.aprec;ACT.aprec=()=>{G.opts.autoWB=true;G.opts.autoFuse=true;_aprecP9b();};
 
 </script>
 </body>
