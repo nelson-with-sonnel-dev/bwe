@@ -1292,6 +1292,10 @@ body.hicon #log{background:#0a0a12!important}body.hicon #log .ln{color:#f4f4ff!i
 #mbox .btnrow{flex-wrap:wrap;gap:6px}
 .qrow,.feat,.exs,.alt,.trc,.mg,.wallet>div{transition:transform .12s,box-shadow .12s}.alt:not(:disabled):hover,.trc.ok:hover,.mg:hover{transform:translateY(-1px)}
 @media (min-width:700px) and (max-width:1100px){#qrail .qr{min-width:46px}.recgrid,.featgrid{grid-template-columns:repeat(2,1fr)}.trgrid{grid-template-columns:repeat(4,1fr)}}
+
+/* ===== board loop 13 ===== */
+.dmg.crit span::before{content:"✦ ";font-size:.7em;vertical-align:.15em}
+.pettools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 6px;padding:6px 8px;border-radius:12px;background:linear-gradient(#fff6e8,#ffe9c8);border:1px solid #e0b060;font-size:11.5px}.pettools .pcl{display:flex;align-items:center;gap:4px;margin-left:auto}.pettools select{font-size:11px}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="stickerOL" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="d"/><feFlood flood-color="#3a2418"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
@@ -1310,7 +1314,7 @@ body.hicon #log{background:#0a0a12!important}body.hicon #log .ln{color:#f4f4ff!i
  <circle cx="60" cy="58" r="10" fill="url(#slgJ)"/></g><circle cx="56" cy="54" r="3" fill="#fff" opacity=".85"/>
  <path class="lgshine" d="M60 30 L82 42 L80 70 L60 88 L40 70 L38 42Z" fill="#fff" opacity="0"/></svg><div class="lgword"><b>BATTLE</b><i>without</i><b class="end">END</b></div></div><div class="spb"><i></i></div><small>LOADING</small></div></div>
 <div id="app">
-  <header id="top"><div class="logo" title="build Dec 27, 05:37 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 27, 05:37 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
+  <header id="top"><div class="logo" title="build Dec 27, 05:55 PT">Battle <i>without</i> End<span id="bver" style="display:block;font:600 10px system-ui;letter-spacing:0;color:#fff;opacity:.75;-webkit-text-stroke:0;text-shadow:0 1px 2px #0008">build Dec 27, 05:55 PT</span></div><div id="mapBanner"></div><div id="ctrls"></div></header>
   <main id="main">
     <aside id="left" class="win"><div class="wt">CHARACTER</div><div id="charBody"></div></aside>
     <section id="center"><div id="stage"></div><div id="chat"><div class="ct">BATTLE LOG</div><div id="log"></div></div></section>
@@ -5627,6 +5631,11 @@ function histPush(){const k=KS(),d=new Date().toDateString();if(!k.hist)k.hist=[
 
 /* playtime tracking for the data panel */
 {const t=kTick;kTick=function(now){t(now);if(!G||document.hidden)return;const k=KS();const d=new Date().toDateString();if(!k.play||k.play.d!==d)k.play={d,ms:0,total:(k.play&&k.play.total)||0};const dt=Math.min(2000,now-(K_LAST.p11p||now));K_LAST.p11p=now;k.play.ms+=dt;k.play.total+=dt;};}
+/* ===== Board loop 13: auto tower and gate back off after repeated losses ===== */
+{const f=spFail;spFail=function(){const P=B.sp;const r=f.apply(this,arguments);try{if(P&&P.type==='tower'){const T=KS().tower;if(T.failFloor===P.L)T.failN=(T.failN||0)+1;else{T.failFloor=P.L;T.failN=1;}
+  if(T.failN>=3){T.fail=Date.now()+50*60e3;HOOK.log(`🗼 Floor ${fmt(P.L)} has beaten you ${T.failN} times. Auto Tower will try again in an hour, so you keep farming in the meantime.`,'sys');}}}catch(e){}return r;};}
+{const f=spComplete;spComplete=function(P){const r=f.apply(this,arguments);try{if(P&&P.type==='tower'){const T=KS().tower;T.failN=0;}}catch(e){}return r;};}
+function towerNextTry(){const T=KS().tower;return Math.max(0,(T.fail||0)+600e3-Date.now());}
 
 </script>
 <script>
@@ -7955,7 +7964,7 @@ window.addEventListener('beforeunload',saveGame);window.addEventListener('pagehi
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 /* ---------- updates: ask the server which build is current (bypassing every cache) ---------- */
-const BWE_BUILD='20261227-053704',BWE_BUILD_LABEL='build Dec 27, 05:37 PT';
+const BWE_BUILD='20261227-055513',BWE_BUILD_LABEL='build Dec 27, 05:55 PT';
 const ONLINE_COPY=/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'||location.hostname==='localhost';
 let UPD_SHOWN=false;
 async function checkUpdate(manual){
@@ -9164,6 +9173,19 @@ const NOTE={sent:{},send(key,title,body){if(!G||!G.opts.notify||!document.hidden
 ACT.optnotify=async(v,el)=>{const on=!!(el&&el.checked);if(on&&typeof Notification!=='undefined'&&Notification.permission!=='granted'){try{const p=await Notification.requestPermission();if(p!=='granted'){G.opts.notify=false;if(el)el.checked=false;HOOK.toast('Notifications were not allowed by the browser');return;}}catch(e){}}G.opts.notify=on;};
 {const f=autopilotModal;autopilotModal=function(){f();const g=document.querySelector('#mbox .apgrid');if(!g)return;g.insertAdjacentHTML('beforeend',`<label class="opt"><input type="checkbox" data-a="optnotify" ${G.opts.notify?'checked':''}><span><b>Notifications</b><br><span class="dim small">While the game runs in the background: expedition returns, a full Idle Chest, finished quests.</span></span></label><label class="opt"><input type="checkbox" data-a="optap" data-v="emojiIcons" data-def="0" ${G.opts.emojiIcons?'checked':''}><span><b>Emoji icons</b><br><span class="dim small">Use emoji on the quick bar instead of the painted icon set.</span></span></label>`);};}
 NEWS.unshift(['Board update 2','Web app split into code and long-cached art (updates download about 1.2 MB instead of 5 MB), a matching painted icon set for the quick bar and top buttons, tap AP to spend it, optional background notifications, tablet layout fixes and a visual consistency pass on every new window.']);
+/* ===== Board loop 13 UI: damage numbers in lanes, pet tools bar, tower wait ===== */
+/* Art: numbers stack in four lanes and never pile on top of each other; at most five per side */
+const FL_LANE={m:0,p:0,pet:0};
+{const f=floatNow;floatNow=function(who,text,cls){const id=who==='m'?'flM':who==='p'?'flP':'flPet',box=$(id);if(box)while(box.childNodes.length>=5)box.firstChild.remove();f(who,text,cls);if(!box)return;const el=box.lastChild;if(!el||!el.classList||!el.classList.contains('dmg'))return;
+  const k=who==='m'?'m':who==='p'?'p':'pet',ln=FL_LANE[k]=(FL_LANE[k]+1)%4;el.style.left=(who==='m'?[22,40,30,48][ln]:[18,36,26,44][ln])+'%';el.style.marginLeft='0px';el.style.marginTop='0px';el.style.top=(4+ln*30)+'px';el.style.animationDelay='0s';const t=el.querySelector('.ctag');if(t)t.remove();};}
+/* UI: one compact pet tools bar instead of three stacked boxes */
+{const f=tabPets;tabPets=function(){let h=f();const E=expState(),busy=E.slots.filter(Boolean).length,ready=E.slots.some(s=>s&&Date.now()-s.t>=s.dur),n=fusable(),free=subSlots()-subPets().length;
+  h=h.replace(/<div class="expbar fuse">[\s\S]*?<\/div><div class="expbar">[\s\S]*?<\/div>(<div class="expbar">[\s\S]*?Release the rest<\/button><\/div>)?<div class="expbar">[\s\S]*?data-a="kexp">Open<\/button><\/div>/,'');
+  h=h.replace(/<div class="expbar"><span>🐾 \d+ empty companion[\s\S]*?<\/button><\/div>/,'');
+  return `<div class="pettools"><button class="mbtn sm ${n?'orange':''}" data-a="fuseall" ${n?'':'disabled'} title="Fuse duplicates into your best pet of each species (+3% quality each, up to ✦20)">✦ Fuse ${n}</button><button class="mbtn sm ${ready?'orange':''}" data-a="kexp" title="Pet Expeditions">🧳 Trips ${busy}/3${ready?' · back!':''}</button>${free>0?`<button class="mbtn sm orange" data-a="fillsubs">🐾 Fill ${free} sub-slot${free>1?'s':''}</button>`:''}<span class="pcl">Keep best <select id="pcKeep"><option>1</option><option selected>2</option><option>3</option><option>5</option></select> per species <button class="mbtn sm" data-a="petclean" title="Active, sub-slot, locked and travelling pets are always safe">Release rest</button></span></div>`+h;};}
+/* tower button shows when Auto Tower will try again */
+{const f=renderRail;renderRail=function(){f();const b=document.querySelector('#qrail [data-v="growth:tower"]');if(!b)return;const w=towerNextTry(),em=b.querySelector('em');if(w>0&&!(B.sp&&B.sp.type==='tower')){const t=w>3600e3?Math.ceil(w/3600e3)+'h':Math.ceil(w/60e3)+'m';if(em&&em.textContent!==t)em.textContent=t;b.title='Auto Tower retries in '+t;}};}
+NEWS.unshift(['Board update 3','Damage numbers stack in tidy lanes (no more overlapping crits), one compact pet tools bar, Auto Tower waits an hour after losing the same floor three times so your Depth farming isn\'t interrupted.']);
 
 </script>
 </body>
